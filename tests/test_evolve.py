@@ -111,15 +111,14 @@ class Evolve(unittest.TestCase):
             self.go(intention="", jobs=[], add=True, pick=["7a"])
 
     def test_the_right_one_is_in_sight(self):
-        """Over goals with several jobs. A floor, not a goal."""
-        jobs = [j for g in json.loads((ROOT / "tests/data/goals.json").read_text("utf-8")) for j in g["jobs"]]
-        seen = alone = right = 0
-        for job, good in jobs:
-            options, sure, _ = e.slate(job, set(), {})
-            hit = [x["id"].startswith(tuple(good)) for x in options]
-            seen, alone, right = seen + any(hit), alone + sure, right + (sure and hit[0])
-        self.assertGreaterEqual(seen / len(jobs), .8)
-        self.assertGreaterEqual(right / max(alone, 1), .85)
+        """Over goals with several jobs, with the count that tests/measure_evolve.py makes over every labelled case. A
+        floor, not a goal."""
+        sys.path.insert(0, str(ROOT / "tests"))
+        import measure_evolve as m
+        r = m.count(m.goals())
+        self.assertGreaterEqual(r["seen"] / r["n"], .8)
+        self.assertGreaterEqual(r["right"] / max(r["alone"], 1), .85)
+        self.assertIn("python tests/measure_evolve.py", (ROOT / "docs/evolve.md").read_text("utf-8"))
 
     def test_a_right_one_in_sight_over_jobs_judged_blind(self):
         """Grades by a judge that did not know where each method came from: 2 serves, 1 helps in part, 0 does not. What
