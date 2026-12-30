@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Draws an ontology in Turtle or N-Triples for whoever knows the subject and does not read Turtle.
 
-As a Mermaid diagram, that GitHub and many chats show. Or, with --page, as a web page with a link that opens it in Sirdar
-Studio, a free editor in the browser, where they can correct it by drawing and give it back in Turtle."""
+As a Mermaid diagram; or, with --page, as a web page that opens it in Sirdar Studio, an editor in the browser where
+they correct it and give it back in Turtle."""
 import argparse
 import base64
 import html
 import json
+import math
 import re
 import sys
 from bisect import bisect_left
 from collections import Counter, defaultdict, namedtuple
+from itertools import permutations
 from pathlib import Path
 
 # --- The reader. It is the same text in the tools of ontologies: a test compares them ---
@@ -339,9 +341,9 @@ class Model:
 NOT_WITH, INVERSE = OWL + "disjointWith", OWL + "inverseOf"
 COMMENT = RDFS + "comment"
 SITE = "https://studio.sirdar.se/"
-# What each restriction asks for, as a diagram writes it
+# What each restriction asks for, in a diagram
 MANY = {OWL + k: v for k, v in dict(someValuesFrom="1..*", allValuesFrom="", hasValue="1", cardinality="{}", qualifiedCardinality="{}", minCardinality="{}..*", minQualifiedCardinality="{}..*", maxCardinality="0..{}", maxQualifiedCardinality="0..{}").items()}
-LONGEST = 60000  # characters of a link that every browser opens
+LONGEST = 60000  # characters of a link any browser opens
 
 
 def parents(m, x):
@@ -349,12 +351,12 @@ def parents(m, x):
 
 
 def ends(m, p, side):
-    """The classes that a property joins on one side: its domain or its range, or what schema.org says in their place."""
+    """The classes on one side of a property, or what schema.org says in its place."""
     return [c for q, os in m.out[p].items() if q == side or split(q)[1] == split(side)[1] + "Includes" for o in os for c in m.parts(o, UNION)]
 
 
 def asked(m, x):
-    """What a class asks for in its restrictions: property, class and how many."""
+    """What the restrictions of a class ask: property, class, how many."""
     for o in m.get(x, SUB, SAME):
         for r in [o, *(i for b in m.get(o, BOTH) for i in m.items(b) or ())]:
             for p in {*MANY} & {*m.out.get(r, ())}:
@@ -379,17 +381,17 @@ def choose(m, wanted, limit):
     if not every:
         raise Wrong("it declares no classes to draw")
     if len(every) > limit:
-        raise Wrong(f"{len(every)} classes are too many for a drawing: say with --of which one to draw, with what is around it. The ones with most under them: " + some((m.title(x) for x, _ in Counter(y for x in every for y in m.above[x]).most_common(12)), 12))
+        raise Wrong(f"{len(every)} classes are too many to draw: say with --of which one to draw, with what is around it. Those with most under them: " + some((m.title(x) for x, _ in Counter(y for x in every for y in m.above[x]).most_common(12)), 12))
     return every
 
 
-# --- Mermaid ------------------------------------------------------------------------------------
+# --- Mermaid ---
 
 def mermaid(m, nodes):
     ids, text = {}, lambda x: re.sub(r'["\n`{}<>]', " ", x)
     for x in nodes:
         name = split(x)[1]
-        ids[x] = name if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name) and name not in ids.values() and name.lower() not in ("class", "end", "style", "note", "direction", "click") else f"c{len(ids)}"
+        ids[x] = name if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name) and name not in ids.values() and name.lower() not in "class end style note direction click".split() else f"c{len(ids)}"
     has, arrows, done = defaultdict(list), {}, []
     for p in m.properties:
         if any(p in m.get(q, INVERSE) or q in m.get(p, INVERSE) for q in done):
@@ -419,16 +421,24 @@ def mermaid(m, nodes):
         print(f"  {ids[x]} --> {many + ' ' if many else ''}{ids[y]} : {text(m.label(p) or split(p)[1])}")
 
 
-# --- Sirdar Studio ------------------------------------------------------------------------------
+# --- Sirdar Studio ---
 
-STYLE = {"font-family": "Nunito Sans", "node-color": "#EEF2F5", "border-width": 2, "border-color": "#73879A", "radius": 80, "caption-font-size": 20, "arrow-width": 2, "arrow-color": "#8A93A6", "detail-orientation": "parallel", "type-font-size": 16, "property-position": "outside", "property-font-size": 16}
+STYLE = {"font-family": "Nunito Sans", "node-color": "#EEF2F5", "border-width": 2, "border-color": "#73879A", "radius": 80, "caption-font-size": 20, "arrow-width": 2, "arrow-color": "#8A93A6"}
 
 
-def places(m, nodes, height):
-    """Each tree with its top above, one beside another, in rows."""
+def tangle(spots, size, arrows, t=None):
+    """Lines over boxes not at their ends, far above their length; with t, what t changes."""
+    def cross(a, b, z):
+        c, (w, h) = complex(*spots[z]), size[z]
+        return any(abs(d.real) < w and abs(d.imag) < h for d in (a + (b - a) * i / 32 - c for i in range(33)))
+    return sum(abs(a - b) + 1e4 * sum(cross(a, b, z) for z in (spots if t in (None, x, y) else [t]) if z not in (x, y)) for x, y in arrows if x in spots and y in spots for a, b in [(complex(*spots[x]), complex(*spots[y]))])
+
+
+def places(m, nodes, things, height, width, size, arrows):
+    """Trees side by side in rows, each thing under its class, in the order where fewest lines cross a box."""
     kids, seen, blocks = defaultdict(list), set(), []
-    for x in nodes:
-        for y in parents(m, x)[:1]:
+    for x in things + nodes:  # its things before its subclasses, which bring their own
+        for y in (parents(m, x) if x in nodes else [c for c in nodes if c in m.kinds[x]])[:1]:
             kids[y].append(x)
 
     def grow(x, at, top, block):
@@ -436,31 +446,35 @@ def places(m, nodes, height):
         left = at
         for y in kids[x]:
             if y not in seen:
-                at = grow(y, at, top + height(x) + 110, block)
-        width = max(at - left, 270)
-        block[x] = left + width / 2, top + height(x) / 2
-        return left + width
+                at = grow(y, at, top + height(x) + 170, block)
+        wide = max(at - left, width(x))
+        block[x] = left + wide / 2, top + height(x) / 2
+        return left + wide
     for x in [x for x in nodes if not set(parents(m, x)) & set(nodes)] + nodes:
         if x not in seen:
             block = {}
             blocks.append((grow(x, 0, 0, block), max(y + height(z) / 2 for z, (_, y) in block.items()), block))
-    row, found, x, y, tall = max(1100, *(w for w, _, _ in blocks), (sum(w * (h + 150) for w, h, _ in blocks) * 1.8) ** .5), {}, 0, 0, 0
-    for width, high, block in blocks:
-        if x and x + width > row:
-            x, y, tall = 0, y + tall + 150, 0
-        found.update({z: (x + a, y + b) for z, (a, b) in block.items()})
-        x, tall = x + width + 60, max(tall, high)
-    return found, y + tall
+    row = max(1300, *(w for w, _, _ in blocks), (sum(w * (h + 150) for w, h, _ in blocks) * 1.8) ** .5)
+
+    def pack(order):
+        found, x, y, tall = {}, 0, 0, 0
+        for wide, high, block in order:
+            if x and x + wide > row:
+                x, y, tall = 0, y + tall + 200, 0
+            found.update({z: (x + a, y + b) for z, (a, b) in block.items()})
+            x, tall = x + wide + 60, max(tall, high)
+        return found
+    return min(map(pack, permutations(blocks) if math.factorial(len(blocks)) * (len(arrows) + 1) * len(size) < 1e5 else [blocks]), key=lambda f: tangle(f, size, arrows))
 
 
 def sirdar(m, nodes, things):
-    """The model as that editor keeps it, with the statements that it keeps without drawing them."""
-    known = {space: name for space, name in PREFIXES.items() if name in ("rdf", "rdfs", "owl", "xsd")}
+    """The model as that editor keeps it, and what it keeps without drawing."""
+    known = {space: name for space, name in PREFIXES.items() if name in "rdf rdfs owl xsd".split()}
     named = {name: space for name, (space, _) in m.spaces.items() if re.fullmatch(r"[A-Za-z][\w-]*", name) and name not in known.values() and space not in known and re.fullmatch(r"[A-Za-z][\w+.-]*:[^\s<>\"{}|^`\\]+[/#:]", space)}
     names = {**{space: name for name, space in named.items()}, **known}
 
     def tag(iri):
-        """The name as that editor writes it, or nothing if it cannot."""
+        """The name as that editor writes it, or nothing."""
         space, local = split(iri)
         if space not in names and space != m.home or not re.fullmatch(r"[\w.-]+", local):
             return iri if re.match(r"https?://|urn:", iri) else ""
@@ -469,7 +483,7 @@ def sirdar(m, nodes, things):
     ids, drawn, arrows, rows, settings, left = {x: f"n{i}" for i, x in enumerate([*nodes, *things])}, set(), [], defaultdict(dict), [], []
 
     def side(p, which):
-        """The classes of a domain or a range, if it is said once and it is a class or a union of classes that are drawn."""
+        """A domain or range said once: a class, or a union of classes, that are drawn."""
         said = m.get(p, which)
         if len(said) != 1 or said[0] in ids:
             return said if len(said) == 1 else []
@@ -477,7 +491,7 @@ def sirdar(m, nodes, things):
         return joined if joined and all(x in ids for x in joined) else []
 
     def take(s, p, o):
-        """This statement comes back from the drawing, with the pieces of its union."""
+        """It comes back from the drawing, with its union."""
         drawn.add((s, p, o))
         if isinstance(o, str) and o[:2] == "_:":
             for q in m.out[o]:
@@ -487,7 +501,7 @@ def sirdar(m, nodes, things):
         kinds, of, to, name, ranges = m.kinds[p], side(p, DOMAIN), side(p, RANGE), tag(p), m.get(p, RANGE)
         if OBJECT in kinds and of and to and name and len(of) * len(to) <= 12:
             arrows += [(name, x, y) for x in of for y in to]
-            flags = {k: f"{OWL}{k.capitalize()}Property" for k in ("functional", "transitive", "symmetric")}
+            flags = {k: f"{OWL}{k.capitalize()}Property" for k in "functional transitive symmetric".split()}
             links = {k: next((o for o in m.get(p, q) if tag(o)), "") for k, q in (("subPropertyOf", SUBP), ("inverseOf", INVERSE))}
             settings.append({"name": name, **{k: x in kinds for k, x in flags.items()}, **{k: o and tag(o) for k, o in links.items()}})
             keep = [(TYPE, OBJECT), *((TYPE, x) for x in flags.values() if x in kinds), (SUBP, links["subPropertyOf"]), (INVERSE, links["inverseOf"])]
@@ -516,23 +530,24 @@ def sirdar(m, nodes, things):
                     drawn.add((x, p, y))
             if len(os) == 1 and isinstance(os[0], Lit) and split(p)[0] not in PREFIXES and tag(p):
                 o = os[0]
-                rows[x][tag(p)] = f'"{o.text}"@{o.lang}' if o.lang else o.text if o.type == XSD + "string" and not o.text.startswith('"') and m.get(p, RANGE) in ([], [o.type]) else f'"{o.text}"^^{tag(o.type)}'
+                kind = next(filter(None, (rows[c].get(tag(p)) for c in nodes)), "xsd:string")
+                rows[x][tag(p)] = f'"{o.text}"@{o.lang}' if o.lang else o.text if kind == tag(o.type) and not o.text.startswith('"') else f'"{o.text}"^^{tag(o.type)}'
                 drawn.add((x, p, o))
-    labels, value = {}, lambda o: f'"{o.text}"@{o.lang}' if o.lang else o.text
+    labels = {}
     for x in ids:
         for p in (LABEL, SKOS + "prefLabel", COMMENT):
             said = [o for o in m.get(x, p) if isinstance(o, Lit) and o.text.strip()]
             o = next((o for o in said if o.lang[:2] == m.lang[:2]), said[0] if said else None)
             if o and p == COMMENT:
-                rows[x] = {"rdfs:comment": value(o), **rows[x]}
+                rows[x] = {"rdfs:comment": f'"{o.text}"@{o.lang}' if o.lang else o.text, **rows[x]}
             elif o:
                 labels.setdefault(x, o)
-            if p.startswith(RDFS):  # the other one comes back as rdfs:label, so its own statement is kept too
+            if p.startswith(RDFS):  # the other comes back as rdfs:label, so keep its own
                 drawn.add((x, p, o))
-    height = lambda x: max(160, 40 + 28 * len(rows[x]) + 85 * ("rdfs:comment" in rows[x]))
-    spots, bottom = places(m, nodes, height)
-    for i, x in enumerate(things):
-        spots[x] = 135 + i % 8 * 260, bottom + 200 + i // 8 * 230
+    height = lambda x: 164 if x in things else max(160, 40 + 28 * len(rows[x]) + 20 * -(-len(rows[x].get("rdfs:comment", "")) // 13))
+    width = lambda x: 320 if x in nodes else min(700, max(300, 130 + 18 * max(map(len, (f"{k}: {v}" for k, v in rows[x].items())), default=0)))  # with its values beside it
+    size = {x: (92, 12 + height(x) / 2) for x in ids}
+    spots = places(m, nodes, things, height, width, size, [(x, y) for _, x, y in arrows])
 
     def term(x):
         if isinstance(x, Lit):
@@ -540,17 +555,17 @@ def sirdar(m, nodes, things):
         return {"node": ids[x]} if x in ids else {"blank": x[2:]} if x[:2] == "_:" else {"iri": x}
     hidden = [[term(x) for x in key] for key in m.place if key not in drawn]
     graph = {"notation": "RDF", "style": STYLE, "rdf": {"baseIri": m.home, "prefixes": [{"prefix": n, "namespace": s} for n, s in named.items()], "objectProperties": settings, "followsClassStyle": True, "nodeLabels": True, "classTables": True},
-             "nodes": [{"id": n, "position": {"x": round(spots[x][0]), "y": round(spots[x][1])}, "caption": labels.get(x, Lit("", "", "")).text, "language": labels.get(x, Lit("", "", "")).lang, "iri": tag(x) or x, "layer": "assets" if x in things else "ontology", "properties": rows[x]} for x, n in ids.items()],
+             "nodes": [{"id": n, "position": {"x": round(spots[x][0]), "y": round(spots[x][1])}, "caption": (o := labels.get(x, Lit("", "", ""))).text, "language": o.lang, "iri": tag(x) or x, "layer": "assets" if x in things else "ontology", "properties": rows[x]} for x, n in ids.items()],
              "relationships": [{"id": f"r{i}", "type": name, "fromId": ids[x], "toId": ids[y]} for i, (name, x, y) in enumerate(arrows)]}
     return graph, hidden, left
 
 
-SAYS = {"en": ("Open the drawing", "It opens in Sirdar Studio, a free editor in your browser, with no account. The whole drawing goes inside the link.",
-               "To correct it: change whatever is wrong, then Download / Export, Turtle, and send the file back.",
-               "Not in the drawing, although it is kept with it: ", "This is a part of the model: look at it and say what is wrong. What you export from it is only this part."),
-        "es": ("Abrir el dibujo", "Se abre en Sirdar Studio, un editor gratuito en tu navegador, sin cuenta. El dibujo entero va dentro del enlace.",
-               "Para corregirlo: cambia lo que esté mal, después Download / Export, Turtle, y devuelve el fichero.",
-               "No sale en el dibujo, aunque va guardado con él: ", "Esto es una parte del modelo: míralo y di qué está mal. Lo que exportes de aquí es solo esta parte.")}
+SAYS = {"en": ("Open the drawing", "It opens in Sirdar Studio, a free editor in the browser, with no account. The drawing goes inside the link.",
+               "To correct it, change what is wrong, then Download / Export, Turtle, and send back the file.",
+               "Not drawn, but kept with it: ", "This is a part of the model: say what is wrong. What you export from it is only this part."),
+        "es": ("Abrir el dibujo", "Se abre en Sirdar Studio, un editor gratuito en el navegador, sin cuenta. El dibujo va dentro del enlace.",
+               "Para corregirlo, cambia lo que esté mal, después Download / Export, Turtle, y devuelve el fichero.",
+               "No se dibuja, pero va guardado con él: ", "Esto es una parte del modelo: di qué está mal. Lo que exportes de aquí es solo esta parte.")}
 
 
 def page(m, nodes, things, title, site, part):
@@ -568,7 +583,7 @@ def page(m, nodes, things, title, site, part):
     print(f"""<!doctype html>
 <html lang="{m.lang[:2] or 'en'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>{html.escape(title)}</title>
-<style>body{{font:17px/1.6 system-ui;max-width:34em;margin:12vh auto;padding:0 1.2em}}a{{display:inline-block;padding:.6em 1.2em;border-radius:.5em;background:#2f4858;color:#fff;text-decoration:none}}</style>
+<style>body{{font:17px/1.6 system-ui;max-width:34em;margin:12vh auto;padding:0 1em}}a{{padding:.6em 1em;border-radius:.5em;background:#2f4858;color:#fff;text-decoration:none}}</style>
 <h1>{html.escape(title)}</h1>
 <p><a href="{link(graph)}" target="_blank" rel="noopener">{button}</a></p>
 <p>{where}</p>""", *(f"<p>{html.escape(n)}</p>" for n in notes), "</html>", sep="\n")
@@ -576,13 +591,14 @@ def page(m, nodes, things, title, site, part):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("files", nargs="+", metavar="FILE", help="Turtle or N-Triples; - is the standard input")
-    a.add_argument("--of", metavar="CLASS", help="only that class, with what is around it")
-    a.add_argument("--lang", default="", metavar="CODE", help="language of the labels and of the page, as in es")
-    a.add_argument("--page", action="store_true", help="the page for Sirdar Studio, to send to a file, instead of Mermaid")
-    a.add_argument("--things", action="store_true", help="with --page, also the things of each class")
-    a.add_argument("--site", default=SITE, metavar="URL", help="with --page, another copy of Sirdar Studio, as http://localhost:4200")
-    a.add_argument("--limit", type=int, default=60, metavar="N", help="classes and things that a drawing takes (60)")
+    add = a.add_argument
+    add("files", nargs="+", metavar="FILE", help="Turtle or N-Triples; - is the standard input")
+    add("--of", metavar="CLASS", help="only that class, with what is around it")
+    add("--lang", default="", metavar="CODE", help="language of the labels and of the page, as in es")
+    add("--page", action="store_true", help="a page for Sirdar Studio instead of Mermaid, to send to a file")
+    add("--things", action="store_true", help="with --page, also the things of each class")
+    add("--site", default=SITE, metavar="URL", help="with --page, another copy of Sirdar Studio, as http://localhost:4200")
+    add("--limit", type=int, default=60, metavar="N", help="classes and things that a drawing takes (60)")
     a = a.parse_args()
     try:
         m = Model(a.files, a.lang)

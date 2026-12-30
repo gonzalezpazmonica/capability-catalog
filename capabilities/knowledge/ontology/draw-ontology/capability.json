@@ -78,7 +78,7 @@
   },
   "evidence": {
     "status": "partial",
-    "scope": "The sample gives the expected output, twice, in every build. In the test suite of the W3C for Turtle 1.1 it gets 312 of 313 right; the other one differs in the capitals of a language tag, which RDF takes for the same. Its diagrams were seen drawn with Mermaid 13.0.0. The format of the link was read in the code of Sirdar Studio at commit 3c11578, of 29 December 2026, and a test checks that everything the file says comes back from it; it has not been opened on its site, which refused the browser it was tried from. Measured by its author.",
+    "scope": "The sample gives the expected output, twice, in every build. In the test suite of the W3C for Turtle 1.1 it gets 312 of 313 right; the other one differs in the capitals of a language tag, which RDF takes for the same. Its diagrams were seen drawn with Mermaid 13.0.0. The format of the link was read in the code of Sirdar Studio at commit 3c11578, of 29 December 2026, and a test checks that everything the file says comes back from it. On 30 December 2026 the page of the sample, opened on studio.sirdar.se from a phone, showed its six classes and four things; what that screen showed out of place, a line hidden behind a box and the values of things on top of each other, was corrected, and a test checks that no line of the sample crosses a box. Measured by its author.",
     "resources": [
       "expected.txt"
     ]

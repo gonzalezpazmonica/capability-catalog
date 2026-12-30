@@ -1,5 +1,5 @@
 """The four tools of ontologies: what they read, what they find, and that nothing is lost on the way to a drawing and back."""
-import base64, json, os, re, subprocess, sys, tempfile, unittest
+import base64, json, os, re, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -241,6 +241,30 @@ de casa\"\"\"@es ;; rdfs:comment "a\\tb \\u00f1 \\"c\\"" .   # a comment, with <
         self.assertEqual((len(graph["nodes"]), "hidden" in graph["rdf"]), (2, False))
         self.write("m.ttl", ":A a owl:Class ; rdfs:label \"</a><script>x</script>\" .\n<https://example.org/m> a owl:Ontology ; rdfs:label \"<script>y</script>\" .")
         self.assertNotIn("<script", self.link(file)[0])
+
+    def test_each_thing_hangs_under_its_class_and_no_line_crosses_a_box(self):
+        graph = self.link(HERE / "draw-ontology/sample/clinic.ttl", "--things", "--lang", "es")[1]
+        at = {n["id"]: (n["position"]["x"], n["position"]["y"]) for n in graph["nodes"]}
+        name = {n["id"]: n["iri"] for n in graph["nodes"]}
+        # Half sides as the editor draws them: a circle of radius 82, a table at least as tall as it is wide
+        half = {n["id"]: (82, 82 if n["layer"] == "assets" else 82 + 14 * max(0, len(n["properties"]) - 2)) for n in graph["nodes"]}
+        for r in graph["relationships"]:
+            (a, b), (c, d) = at[r["fromId"]], at[r["toId"]]
+            for z in set(at) - {r["fromId"], r["toId"]}:
+                (x, y), (w, h) = at[z], half[z]
+                self.assertFalse(any(abs(a + (c - a) * i / 64 - x) < w and abs(b + (d - b) * i / 64 - y) < h for i in range(65)), f"{r['type']} from {name[r['fromId']]} crosses {name[z]}")
+            if r["type"] == "rdf:type":  # below its class, beside its subclasses
+                self.assertLess(abs(at[r["fromId"]][0] - at[r["toId"]][0]), 400, name[r["fromId"]])
+                self.assertGreater(at[r["fromId"]][1], at[r["toId"]][1])
+        values = {n["iri"]: n["properties"] for n in graph["nodes"] if n["layer"] == "assets"}
+        # A value with the type that its property asks for is written plain, and the editor gives it that type back
+        self.assertEqual((values["rex"]["weight"], values["visit1"]["date"]), ("12.5", "2026-12-30T10:30:00"))
+
+    def test_a_drawing_of_many_loose_classes_does_not_try_every_order(self):
+        file = self.write("loose.ttl", "".join(f":C{i} a owl:Class .\n" for i in range(16)))
+        started = time.time()
+        self.run_tool("draw-ontology", file, "--page")
+        self.assertLess(time.time() - started, 20)
 
     def test_rdf_xml_says_the_same_in_turtle(self):
         xml = (HERE / "convert-rdf-xml-to-turtle/sample/clinic.owl").read_text("utf-8")
