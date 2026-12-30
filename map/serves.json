@@ -248,7 +248,8 @@
    "catalogue with metadata": ["trade-librarian"],
    "weed a collection": ["practice-collection-weeding-rationale", "trade-librarian"],
    "teach information literacy": ["trade-librarian"],
-   "manage references": ["k-dense-pyzotero"]
+   "manage references": ["k-dense-pyzotero"],
+   "build a thesaurus or taxonomy": ["design-ontology", "check-ontology", "read-ontology"]
   },
   "archivist": {
    "write an archival finding aid": ["practice-archival-finding-aid"],
@@ -1411,7 +1412,8 @@
    "dbt model": ["practice-dbt-model-spec", "testland-dbt-testing"],
    "streaming data": ["confluent-kafka-streams-programming", "confluent-cloud-flink-sql", "headcount-data-engineering", "aws-managing-amazon-kinesis-data-streams"],
    "data quality tests": ["practice-data-quality-checks", "headcount-data-engineering"],
-   "data lakehouse": ["copilot-fabric-lakehouse", "headcount-data-engineering"]
+   "data lakehouse": ["copilot-fabric-lakehouse", "headcount-data-engineering"],
+   "ontology or knowledge graph": ["design-ontology", "check-ontology", "read-ontology", "draw-ontology"]
   },
   "ml-engineer": {
    "fine-tune a language model": ["train-models", "microsoft-finetuning"],

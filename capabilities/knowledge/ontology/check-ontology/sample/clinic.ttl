@@ -1,0 +1,22 @@
+@prefix : <https://example.org/clinic#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# It can be read and nothing in it is false, but it does not say what its author meant
+:Animal a owl:Class ; owl:disjointWith :Person .
+:Dog a owl:Class ; rdfs:subClassOf :Animal .
+:Cat a owl:Class , :Animal .
+:Person a owl:Class .
+:Visit a owl:Class .
+
+:patient a owl:ObjectProperty ; rdfs:domain :Visit ; rdfs:range :Animal .
+:owner a owl:ObjectProperty ; rdfs:domain :Animal , :Visit ; rdfs:range :Person .
+:pays a owl:ObjectProperty ; rdfs:domain :Person ; rdfs:range :Visit ; owl:inverseOf :paidBy .
+:paidBy a owl:ObjectProperty ; rdfs:domain :Animal ; rdfs:range :Person .
+:date a owl:DatatypeProperty ; rdfs:domain :Visit ; rdfs:range xsd:date .
+:isA a owl:ObjectProperty .
+
+:VisitShape a sh:NodeShape ; sh:property [ sh:path :date ; sh:minCount 1 ] .
+:visit1 a :Visit ; :patient :rex .

@@ -1,0 +1,104 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "read-ontology",
+  "version": "1.0.0",
+  "name": "Read an ontology without reading it whole",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "ontology",
+    "rdf",
+    "turtle",
+    "owl",
+    "skos",
+    "taxonomy",
+    "diff",
+    "documentation"
+  ],
+  "tool": {
+    "usage": "FILE… [--of NAME] [--against OLD] [--lang CODE] [--limit N]",
+    "sample": [
+      "clinic.ttl",
+      "--lang",
+      "es"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Leer una ontología sin leerla entera",
+      "purpose": "Imprime en unas cuarenta líneas lo que dice una ontología o un vocabulario en Turtle o N-Triples: sus clases o conceptos en árbol con sus propiedades, y lo que le falta a su documentación. También lo cuenta todo de un nombre, y qué ha cambiado desde una versión anterior. Úsala para conocer una ontología antes de usarla o cambiarla, o para revisar una versión nueva."
+    }
+  },
+  "family": {
+    "purpose": "Prints what an ontology or a vocabulary in Turtle or N-Triples says in some forty lines: its classes or concepts as a tree with their properties, and what its documentation lacks. It also tells everything about one name, and what changed since an older version. Use it to know an ontology before using or changing it, to answer what a class has, or to review a new version (OWL, RDFS, SKOS, thesaurus, taxonomy, knowledge graph, ontology diff).",
+    "inputs": [
+      "An ontology, a vocabulary or a thesaurus in Turtle or N-Triples",
+      "For what changed, the older version too"
+    ],
+    "outputs": [
+      "The tree of classes or concepts with their properties, opened from the top as far as it fits",
+      "What its documentation lacks: labels, definitions, version, licence",
+      "With --of, everything about one name; with --against, what is gone, new or changed"
+    ],
+    "exclusions": [
+      "Knowing whether it is right: use check-ontology",
+      "Asking questions of a large graph: use SPARQL on a store"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. In the test suite of the W3C for Turtle 1.1 it gets 312 of 313 right; the other one differs in the capitals of a language tag, which RDF takes for the same. On 30 December 2026 it read 32 files of published ontologies; schema.org 30.1, of 1 MB and 1,016 classes, comes out in 48 lines and half a second. The changes between two versions of Core Person were compared by hand with the files. Measured by its author.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  },
+  "related": [
+    "design-ontology",
+    "check-ontology",
+    "draw-ontology",
+    "convert-rdf-xml-to-turtle",
+    "code-outline"
+  ]
+}

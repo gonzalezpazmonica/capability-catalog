@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!DOCTYPE rdf:RDF [ <!ENTITY owl "http://www.w3.org/2002/07/owl#"> <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#"> ]>
+<rdf:RDF xmlns="https://example.org/clinic#"
+     xml:base="https://example.org/clinic"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="&owl;" xmlns:xsd="&xsd;"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="https://example.org/clinic">
+        <owl:versionInfo>1.1</owl:versionInfo>
+    </owl:Ontology>
+
+    <owl:Class rdf:about="#Animal">
+        <rdfs:label xml:lang="en">Animal</rdfs:label>
+        <rdfs:comment xml:lang="es">Un paciente de la clínica.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="#Dog"/>
+                    <rdf:Description rdf:about="#Cat"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    <owl:Class rdf:about="#Dog"><rdfs:subClassOf rdf:resource="#Animal"/></owl:Class>
+    <owl:Class rdf:about="#Cat"><rdfs:subClassOf rdf:resource="#Animal"/></owl:Class>
+    <owl:Class rdf:about="#Visit">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#patient"/>
+                <owl:onClass rdf:resource="#Animal"/>
+                <owl:qualifiedCardinality rdf:datatype="&xsd;nonNegativeInteger">1</owl:qualifiedCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:ObjectProperty rdf:about="#patient"/>
+
+    <Dog rdf:about="#rex"><weight rdf:datatype="&xsd;decimal">12.5</weight></Dog>
+</rdf:RDF>
