@@ -1,0 +1,98 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "score-transcripts",
+  "version": "1.0.0",
+  "name": "Score transcripts",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "speech-recognition",
+    "word-error-rate",
+    "transcription",
+    "subtitles"
+  ],
+  "related": [
+    "transcribe-speech-locally",
+    "compare-and-validate-models"
+  ],
+  "tool": {
+    "usage": "REFERENCE HYPOTHESIS [--lines] [--strip-accents] [--no-brackets] [--drop WORDS] [--max PERCENT]",
+    "sample": [
+      "reference",
+      "hypothesis",
+      "--no-brackets",
+      "--drop",
+      "eh,em",
+      "--max",
+      "25"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Puntuar transcripciones",
+      "purpose": "Compara transcripciones de una máquina con las que escribió una persona: tasa de error por palabras y por caracteres (WER, CER), los errores que se repiten y las rachas de palabras añadidas o perdidas, que pueden ser texto inventado o habla saltada. Texto, SRT y WebVTT, un fichero o carpetas emparejadas por nombre. Para elegir un motor de reconocimiento de voz con tus propias grabaciones o revisar una transcripción antes de fiarte de ella (voz a texto, ASR, subtítulos)."
+    }
+  },
+  "family": {
+    "purpose": "Scores machine transcripts against references written by a person: word and character error rates (WER, CER), the errors that repeat, and runs of added or missing words that may be invented text or skipped speech. Plain text, SRT and WebVTT, one file or folders paired by name. Use it to choose a speech recognition engine on your own recordings or to check a transcript before relying on it (speech-to-text, ASR, subtitles).",
+    "inputs": [
+      "A reference transcript written by a person and the engine's transcript, as text, SRT or WebVTT; or two folders of them"
+    ],
+    "outputs": [
+      "WER and CER in total and per recording, the repeated errors and the runs of added or missing words; exit 1 above --max"
+    ],
+    "exclusions": [
+      "Transcribing audio: it compares texts",
+      "Judging meaning: another word with the same meaning counts as an error"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build, and a test checks its counts against a plain dynamic programme. Its counts agreed with jiwer 4.0.0 on the sample. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

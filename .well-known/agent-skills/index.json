@@ -1206,6 +1206,13 @@
    "digest": "sha256:a2bca116a8b8094477fbd3cda4d809541a4c97ad2a2eb08427af785f2301d9c9"
   },
   {
+   "name": "transcribe-speech-locally",
+   "type": "skill-md",
+   "description": "Chooses, measures and sets up an engine that turns speech into text on the person's own computer or device, so the audio does not leave it: what the job needs, a short list with its licences, a test on their own recordings, settings against invented text, and a check before relying on the transcript. Use it for dictation, interviews, meetings, voice notes, subtitles or voice commands without a cloud service (speech-to-text, offline ASR, Whisper, Vosk).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/ai/applications/transcribe-speech-locally/SKILL.md",
+   "digest": "sha256:b3b872a2675b145bf1ebc131a30f4afdb1db0f144c33d852e91705bb5d4b88e9"
+  },
+  {
    "name": "triage-and-prevent-regressions",
    "type": "skill-md",
    "description": "Sorts incoming failures, removes duplicates, assigns severity and turns each fixed bug into a guard that stops it coming back, choosing which regression tests to run. Use it for bug backlogs, red or flaky CI, escaped defects or releases that break what worked (bug triage, regression testing, flaky tests, QA, test impact analysis).",

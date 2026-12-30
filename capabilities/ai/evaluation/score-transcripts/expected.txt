@@ -1,0 +1,12 @@
+3 recordings, 102 reference words: WER 19.6 % (20 errors: 5 substituted, 6 missing, 9 added), CER 18.5 %
+compared with: lower case; no punctuation, symbols apart; accents kept; no text in brackets; without eh, em
+  recording    words      WER      CER  sub  mis  add
+  dictado         38   18.4 %   18.7 %    2    5    0
+  nota-de-voz     25   40.0 %   43.8 %    0    1    9
+  reunion         39    7.7 %    3.6 %    3    0    0
+repeated: está → esta ×2
+added runs of 4 words or more, maybe text that was never said:
+  nota-de-voz, after "día hasta mañana": "gracias por ver el vídeo y no olvides suscribirte" (9 words)
+missing runs of 4 words or more, maybe speech that was skipped:
+  dictado, after "a perder agua": "recoger el paquete en correos" (5 words)
+within the limit of 25 %

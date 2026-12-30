@@ -1,0 +1,21 @@
+1
+00:00:00,000 --> 00:00:03,200
+Buenos días a todos.
+
+2
+00:00:03,200 --> 00:00:08,900
+Hoy revisamos el presupuesto del trimestre
+y la fecha de entrega del proyecto.
+
+3
+00:00:08,900 --> 00:00:12,400
+<i>Si alguien tiene dudas, eh, que las plantee al final.</i>
+
+4
+00:00:12,400 --> 00:00:16,000
+Esta previsto terminar el 15 de marzo,
+y la presentación esta casi lista.
+
+5
+00:00:20,000 --> 00:00:23,000
+[Música]

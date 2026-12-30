@@ -1,0 +1,168 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "transcribe-speech-locally",
+  "version": "1.0.0",
+  "name": "Transcribe speech locally",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "speech-recognition",
+    "transcription",
+    "offline",
+    "privacy"
+  ],
+  "related": [
+    "score-transcripts",
+    "orchestra-whisper",
+    "moonshine-voice",
+    "journalism-interview-transcription",
+    "cursor-add-dictation",
+    "microsoft-azure-ai-transcription-py",
+    "compare-and-validate-models",
+    "serve-models"
+  ],
+  "sources": [
+    {
+      "name": "openai/whisper",
+      "url": "https://github.com/openai/whisper/tree/86098128c0b4f24f0e2aa2994de830614b474227",
+      "commit": "86098128c0b4f24f0e2aa2994de830614b474227",
+      "license": "MIT",
+      "contributes": "Licence of code and weights, audio format, language detection, previous text and initial prompt"
+    },
+    {
+      "name": "SYSTRAN/faster-whisper",
+      "url": "https://github.com/SYSTRAN/faster-whisper/tree/619594221564e7928c830db85773aa407a047dcc",
+      "commit": "619594221564e7928c830db85773aa407a047dcc",
+      "license": "MIT",
+      "contributes": "Silence removed with a voice activity detector"
+    },
+    {
+      "name": "ggml-org/whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp/tree/c331e9ca30b539cb5104150cabd654b6d6cd011c",
+      "commit": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+      "license": "MIT",
+      "contributes": "The platforms it runs on"
+    },
+    {
+      "name": "snakers4/silero-vad",
+      "url": "https://github.com/snakers4/silero-vad/tree/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4",
+      "commit": "446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4",
+      "license": "MIT",
+      "contributes": "A voice activity detector"
+    },
+    {
+      "name": "nvidia/parakeet-tdt-0.6b-v3",
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+      "license": "CC-BY-4.0",
+      "contributes": "European languages with punctuation and timings"
+    },
+    {
+      "name": "moonshine-ai/moonshine",
+      "url": "https://github.com/moonshine-ai/moonshine/tree/d8d8fa29d05ca67441a7719e70099f9f48917a93",
+      "commit": "d8d8fa29d05ca67441a7719e70099f9f48917a93",
+      "license": "MIT",
+      "contributes": "Licence of its models, key terms and provisional live text"
+    },
+    {
+      "name": "alphacep/vosk-api",
+      "url": "https://github.com/alphacep/vosk-api/tree/62eff59f481bed86f32c16f0b5748902fee6a8f6",
+      "commit": "62eff59f481bed86f32c16f0b5748902fee6a8f6",
+      "license": "Apache-2.0",
+      "contributes": "Small offline models with a licence each, and their error rates"
+    },
+    {
+      "name": "TelegramMessenger/TinyASR",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "license": "Apache-2.0",
+      "contributes": "Small language packs for live recognition"
+    },
+    {
+      "name": "Koenecke et al. 2024, Careless Whisper: Speech-to-Text Hallucination Harms",
+      "url": "https://arxiv.org/abs/2402.08021",
+      "license": "Cited, nothing copied",
+      "contributes": "How often Whisper invented phrases, where and with what harm"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Transcribir voz en local",
+      "purpose": "Elige, mide y pone en marcha un motor que pasa la voz a texto en el ordenador o el dispositivo de la persona, sin que el audio salga de él: qué necesita el trabajo, una lista corta con sus licencias, una prueba con sus propias grabaciones, ajustes contra el texto inventado y una revisión antes de fiarse de la transcripción. Para dictado, entrevistas, reuniones, notas de voz, subtítulos u órdenes de voz sin un servicio en la nube (voz a texto, reconocimiento de voz sin conexión, Whisper, Vosk)."
+    }
+  },
+  "family": {
+    "purpose": "Chooses, measures and sets up an engine that turns speech into text on the person's own computer or device, so the audio does not leave it: what the job needs, a short list with its licences, a test on their own recordings, settings against invented text, and a check before relying on the transcript. Use it for dictation, interviews, meetings, voice notes, subtitles or voice commands without a cloud service (speech-to-text, offline ASR, Whisper, Vosk).",
+    "inputs": [
+      "What has to be transcribed, where it will run and what the text needs",
+      "A sample of recordings like the real ones"
+    ],
+    "outputs": [
+      "An engine chosen on their recordings, with its settings, licences and measured error rate"
+    ],
+    "exclusions": [
+      "Transcribing through a cloud service: use one of its own skills",
+      "Editing or cleaning the audio itself"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "determinism": {
+    "tools": [
+      {
+        "name": "score-transcripts",
+        "run": "python3 tool.py <references> <transcripts> --no-brackets --max <percent>",
+        "does": "computes WER and CER per recording and in total, the repeated errors and the runs of added or missing words",
+        "instead_of": "judging a transcript or comparing engines by reading them",
+        "checks": "it exits with 1 if WER is above --max or a reference has no transcript"
+      }
+    ],
+    "model_for": "what the job needs, the choice among licences, and listening to what the counts point at"
+  },
+  "limits": {
+    "effects": [
+      "Installs programs and downloads models with the permissions of the harness."
+    ],
+    "stop_conditions": [
+      "The people recorded did not know, or their consent is unclear",
+      "The model's licence does not allow the intended use",
+      "There is no reference written by a person to measure against"
+    ],
+    "prohibitions": [
+      "Sending the audio to a cloud service when the job said local",
+      "Delivering a transcript for a record, a quotation or evidence as final without a person checking it against the audio",
+      "Cloning a voice without the consent of its owner"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "A synthesis of the cited sources, with its figures and licences read in them on 30 December 2026. It has not been followed on real recordings.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}
