@@ -1,0 +1,39 @@
+{
+ "note": "Invented rules for two invented origins, as a knowledge base would hand them over. The criterion of each origin is kept there, not in this tool.",
+ "rules": [
+  {
+   "id": "A-v1",
+   "origin": "A",
+   "format": "v1",
+   "ignore": [
+    "case",
+    "spaces",
+    "-"
+   ],
+   "state": "withdrawn",
+   "review_by": "2027-06-30",
+   "source": "specification A/v1, invented",
+   "why": "its source was withdrawn"
+  },
+  {
+   "id": "B-v1",
+   "origin": "B",
+   "format": "v1",
+   "ignore": [],
+   "state": "in force",
+   "source": "specification B/v1, invented"
+  },
+  {
+   "id": "A-v2",
+   "origin": "A",
+   "format": "v2",
+   "ignore": [
+    "case",
+    "spaces",
+    "-"
+   ],
+   "state": "proposed",
+   "source": "nobody has checked it against A/v2"
+  }
+ ]
+}

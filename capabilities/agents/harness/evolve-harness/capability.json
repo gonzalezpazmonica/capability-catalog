@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "evolve-harness",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "Evolve the harness",
   "kind": "skill",
   "license": "MIT",
@@ -18,7 +18,8 @@
     "evaluate-agents",
     "learn-from-work",
     "manage-context",
-    "orchestrate-agents"
+    "orchestrate-agents",
+    "turn-a-consultation-into-a-capability"
   ],
   "sources": [
     {

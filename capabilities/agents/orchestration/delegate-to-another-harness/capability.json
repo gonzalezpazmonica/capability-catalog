@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "delegate-to-another-harness",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "name": "Delegate to another harness or provider",
   "kind": "skill",
   "license": "MIT",
@@ -17,7 +17,8 @@
     "orchestrate-agents",
     "isolate-third-party-tool",
     "stand-in-for-external-services",
-    "savia-skill-savia-dual"
+    "savia-skill-savia-dual",
+    "turn-a-consultation-into-a-capability"
   ],
   "sources": [
     {

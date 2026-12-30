@@ -1,0 +1,8 @@
+policy.json, sha256 80381c322ac2: 3 rules, 2 in force
+1  A/v1  “ab-001 7” “AB0017”  same: case, spaces and “-” do not count in A/v1
+2  A/v1  “AB-0017” “AB-17”  different: they differ only in leading zeros, which count in A/v1
+3  B/v1  “AB-0017” “AB0017”  different: they differ only in “-”, which counts in B/v1
+4  A/v2  “AB-0017” “AB0017”  review: the rule for A/v2 is proposed, not in force
+5  B/v1  “AB0017 ” “AB0017”  review: they differ only in what cannot be seen: a space at one end
+same 1, different 2, review 2
+against what was expected, 5 of 5 right: 0 wrong joins, 0 wrong splits, 0 reviews missed, 0 reviews not needed

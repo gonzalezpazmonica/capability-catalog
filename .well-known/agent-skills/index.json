@@ -1213,6 +1213,13 @@
    "digest": "sha256:6451f9aaf90392c4b89d8c6e904bf6fbf3b677929822ce6f12a575391503a0f6"
   },
   {
+   "name": "turn-a-consultation-into-a-capability",
+   "type": "skill-md",
+   "description": "Turns what an outside help solved once, such as a frontier model, a paid service or a specialist, into a cheaper route of your own, proven on new cases, kept with its scope and withdrawn when its conditions change. Use it when a task that needed that help will come back, or before the subscription or the budget runs out (organic harness, depend less on a provider, distil a solution).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/agents/skills/turn-a-consultation-into-a-capability/SKILL.md",
+   "digest": "sha256:43feac74d646531f486bb7f1e2b9e8c3a71c1d0a4763456323f8e8c9fd9bfc69"
+  },
+  {
    "name": "validate-eforms-notice",
    "type": "skill-md",
    "description": "Checks a public procurement notice for the Official Journal of the EU before sending it: structure, code lists and business rules of the exact eForms version it declares, with the path of each error. Use it when preparing or receiving a tender or award notice (eForms, TED, XML, Schematron, contract notice).",
