@@ -1,0 +1,122 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "turn-a-consultation-into-a-capability",
+ "version": "1.0.0",
+ "name": "Turn a consultation into a capability of your own",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "organic-harness",
+  "frontier-models",
+  "distillation",
+  "dependence",
+  "transfer",
+  "cost"
+ ],
+ "related": [
+  "learn-a-missing-capability",
+  "delegate-to-another-harness",
+  "evolve-harness",
+  "check-what-was-learned",
+  "learn-from-work",
+  "compare-references",
+  "evaluate-agents"
+ ],
+ "sources": [
+  {
+   "name": "The maintainer's architecture decision on Savia2 as an organic harness, 30 December 2026",
+   "contributes": "The cycle from an exceptional consultation to a capability of one's own, what may change by itself and what may not, the three questions with the comparison each needs, the cost, and the trial of invented references"
+  },
+  {
+   "name": "Exogenous Training, the thesis in this catalogue",
+   "url": "https://github.com/gonzalezpazmonica/open-capability-catalog/blob/main/docs/thesis/Exogenous_Training_EN_revision_2026-12-26.md",
+   "contributes": "What counts as acquisition, and the control that tells it from automation",
+   "license": "CC-BY-4.0"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Convertir una consulta en una capacidad propia",
+   "purpose": "Convierte lo que una ayuda de fuera resolvió una vez, como un modelo de frontera, un servicio de pago o una especialista, en una vía propia y más barata, probada en casos nuevos, guardada con su alcance y retirada cuando cambian sus condiciones. Úsala cuando una tarea que necesitó esa ayuda vaya a volver, o antes de que se acaben la suscripción o el presupuesto."
+  }
+ },
+ "family": {
+  "purpose": "Turns what an outside help solved once, such as a frontier model, a paid service or a specialist, into a cheaper route of your own, proven on new cases, kept with its scope and withdrawn when its conditions change. Use it when a task that needed that help will come back, or before the subscription or the budget runs out (organic harness, depend less on a provider, distil a solution).",
+  "inputs": [
+   "The task, the errors that cannot be admitted and the limits of time, money and data",
+   "The local attempt and its failure",
+   "Cases reserved to judge it",
+   "The permissions for each use: consulting, keeping, deriving, reusing, publishing"
+  ],
+  "outputs": [
+   "What was learned, with its scope, exceptions and what would invalidate it, kept where its owner decides",
+   "A cheaper route, or the part that transfers, with its way back",
+   "The result on reserved cases in a clean session, its cost and the counterexample that makes it stop"
+  ],
+  "exclusions": [
+   "A problem that will not come back: solve it and close",
+   "Learning a program nobody has used: learn-a-missing-capability",
+   "Sending a bounded draft to another provider: delegate-to-another-harness"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The next step spends, sends data to a provider, publishes or cannot be undone, and nobody has said yes",
+   "Whoever wrote the solution has seen the reserved cases",
+   "There is no permission for the use in question"
+  ],
+  "prohibitions": [
+   "Approving its own variant, touching the reserved cases, granting itself permissions, raising its budget or lowering the criterion of acceptance",
+   "Putting the criterion of one client into a method that others use",
+   "Keeping whole conversations as what was learned"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Written from the maintainer's architecture decision and the methods it combines. It has not been tried: its first trial, with invented references, is pending.",
+  "resources": []
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "compare-references",
+    "run": "python3 tool.py <policy.json> <pairs.csv>",
+    "does": "decides each pair of references by the rule of its origin, and counts wrong joins, wrong splits and needless reviews against the answers expected",
+    "instead_of": "reading pair by pair whether two references are the same",
+    "checks": "it ends with the four counts against what was expected"
+   }
+  ],
+  "model_for": "what the consultation taught, where it holds, and what would make it stop being used"
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

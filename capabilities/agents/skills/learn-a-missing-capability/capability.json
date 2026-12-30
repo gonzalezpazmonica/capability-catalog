@@ -2,7 +2,7 @@
  "profile": "octp/0.2-draft",
  "publisher": "gonzalezpazmonica",
  "id": "learn-a-missing-capability",
- "version": "1.1.0",
+ "version": "1.1.1",
  "name": "Learn a capability that is missing",
  "kind": "skill",
  "license": "MIT",
@@ -21,7 +21,8 @@
   "stand-in-for-external-services",
   "isolate-third-party-tool",
   "ask-for-a-decision",
-  "nvidia-noca-cli"
+  "nvidia-noca-cli",
+  "turn-a-consultation-into-a-capability"
  ],
  "sources": [
   {

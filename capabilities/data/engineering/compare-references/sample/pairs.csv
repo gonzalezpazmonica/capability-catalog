@@ -1,0 +1,6 @@
+id,origin,format,left,right,expected
+1,A,v1,ab-001 7,AB0017,same
+2,A,v1,AB-0017,AB-17,different
+3,B,v1,AB-0017,AB0017,different
+4,A,v2,AB-0017,AB0017,review
+5,B,v1,AB0017 ,AB0017,review

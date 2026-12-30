@@ -1,0 +1,114 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "compare-references",
+  "version": "1.0.0",
+  "name": "Compare references by the rule of their origin",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "reconciliation",
+    "identifiers",
+    "references",
+    "normalisation",
+    "policy",
+    "data-quality"
+  ],
+  "tool": {
+    "usage": "POLICY [PAIRS] [--pair ORIGIN FORMAT LEFT RIGHT] [--today YYYY-MM-DD] [--json] [--limit N]",
+    "sample": [
+      "policy.json",
+      "pairs.csv",
+      "--today",
+      "2026-12-30"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Comparar referencias con la regla de su origen",
+      "purpose": "Decide si dos referencias, códigos o identificadores son el mismo según la regla que su origen guarda para su formato, y dice qué regla decidió y por qué: lo que no cuenta (mayúsculas, espacios, algunos caracteres, los ceros delante de un número) y lo que sí. Sin una regla vigente manda el par a revisión en lugar de adivinar. Úsala para conciliar referencias entre dos sistemas, facturas, pedidos o piezas, y para medir una regla con casos cuya respuesta se conoce."
+    }
+  },
+  "sources": [
+    {
+      "name": "Unicode Standard Annex #15, Unicode Normalization Forms",
+      "url": "https://unicode.org/reports/tr15/",
+      "contributes": "Each reference is written in the same form, NFC, before comparing",
+      "license": "Cited, nothing copied"
+    },
+    {
+      "name": "The maintainer's architecture decision on Savia2 as an organic harness, 30 December 2026",
+      "contributes": "A comparator that takes an explicit policy, keeps the zeros and leaves the criterion of each origin out of it; the cases of its first trial, which are invented"
+    }
+  ],
+  "family": {
+    "purpose": "Decides whether two references, codes or identifiers are the same by the rule that their origin keeps for its format, and says which rule decided and why: what does not count (case, spaces, some characters, the zeros in front of a number) and what does. Without a rule in force it sends the pair to review instead of guessing. Use it to reconcile references between two systems, invoices, orders or parts, and to measure a rule against cases whose answer is known (reconciliation, identifier matching, normalisation, record linkage with exact rules).",
+    "inputs": [
+      "The policy: the rules of each origin and version of its format, as JSON",
+      "The pairs as CSV, or each one with --pair; if you like, with the answer expected"
+    ],
+    "outputs": [
+      "For each pair, same, different or review, with the rule and the reason",
+      "Against what was expected: wrong joins, wrong splits, reviews missed and reviews not needed; exit code 1 if one is wrong"
+    ],
+    "exclusions": [
+      "Finding records of the same person without a shared identifier: use match-records",
+      "Deciding the rule of an origin: that belongs to its owner",
+      "Pairs from two different origins, without a rule of their own"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network",
+      "Keeping the policy or the criterion of an origin: it is given each time"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample, with the invented cases of the first trial of the maintainer's architecture decision, gives the expected output twice in every build, and tests check a withdrawn rule, a review date that has passed, two rules in force at once, invisible characters and characters that look like others. It has not been tried on real references, nor on the cases reserved to judge it. Measured by its author.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  },
+  "related": [
+    "match-records",
+    "turn-a-consultation-into-a-capability",
+    "check-data-contract-change"
+  ]
+}

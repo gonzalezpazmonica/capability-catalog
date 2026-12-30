@@ -114,6 +114,7 @@ savia2: basic harness for claude code, install a harness, download a harness, my
 write-capabilities: create a skill, write a capability, turn a process into a skill, make a skill from what we just did, let the assistant repeat this procedure by itself; crear una skill, escribir una capability, convertir un proceso en skill, haz una skill con lo que acabamos de hacer, que el asistente repita este procedimiento solo
 learn-a-missing-capability: learn to use a program nobody has a skill for, learn unknown software by itself, there is no skill for this so work one out; aprende a manejar este programa nuevo, no hay ninguna skill para esto, averigua tú cómo se usa
 check-what-was-learned: which claims of this draft skill are proven, is this draft skill ready to propose; qué está probado de este borrador de skill
+turn-a-consultation-into-a-capability: the subscription runs out and the same problem will come back, do it locally next time, keep what the big model solved, stop paying twice for the same answer, depend less on the provider; se acaba la suscripción y el problema volverá, que lo resuelva en local la próxima vez, quedarme con lo que resolvió el modelo grande, no pagar dos veces por lo mismo, depender menos del proveedor
 adopt-external-skill: install a skill from the internet, can I trust this skill, third party skill, is it safe to use this skill someone published, check a server before installing it; instalar una skill de internet, me fío de esta skill, skill de terceros, es seguro usar esta skill que alguien publicó, revisa un servidor antes de instalarlo
 isolate-third-party-tool: try a plugin safely, install someone else's agent, sandbox for a tool; probar un plugin sin riesgo, instalar un agente ajeno, sandbox para una herramienta
 route-capabilities: which skill to use, what should I load, choose the right skill, route skills, skill index; qué skill uso, qué debo cargar, elegir la habilidad adecuada, enrutar skills, índice de capacidades
@@ -184,6 +185,7 @@ compare-json: differences between two json files, what changed in this configura
 
 # data/engineering
 match-records: who is repeated in this list, find duplicate customers in a csv, join two lists without a common id, same person with a typo in the name; quién está repetido en esta lista, buscar clientes duplicados en un csv, cruzar dos listas sin un identificador común, la misma persona con una errata en el nombre
+compare-references: are these two references the same, reconcile codes between two systems, the zeros of the code matter, each supplier writes its references differently, AB-0017 and AB17; son la misma referencia, conciliar códigos entre dos sistemas, los ceros del código cuentan, cada proveedor escribe sus referencias a su manera
 merge-duplicate-records: merge duplicate customers, one record per patient, which address do I keep, join the customer files of two companies; unificar clientes duplicados, una sola ficha por paciente, con qué dirección me quedo, juntar los clientes de dos empresas
 
 # operations/kubernetes
