@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,718 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,721 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 **[Without a terminal: the site, in Spanish and English](https://gonzalezpazmonica.github.io/open-capability-catalog/)** · [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -23,9 +23,9 @@ Classified by 25 domains and 191 subdomains of knowledge, and reachable by [prof
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 240 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
+| This catalogue | 242 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | Savia | 933 | Skills, commands, agents and guardrails of the workspace where this catalogue began. Their texts live here now. Cards in English; the instructions of 740 are in Spanish |
-| 539 external repositories | 10,545 | Under their author's licence. Downloaded from the original repository only when used, at a pinned commit. Unchanged, except where a text was wrong and this catalogue [corrects it](docs/amendments.md) |
+| 540 external repositories | 10,546 | Under their author's licence. Downloaded from the original repository only when used, at a pinned commit. Unchanged, except where a text was wrong and this catalogue [corrects it](docs/amendments.md) |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -47,7 +47,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 502 of the 539 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,866 of the 11,718 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. Two things always wait, even from an approved source. One is a skill that tells the agent to download a program and run it as it is that day, because nobody here can have read what it holds. The other is what is not under an open licence: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, and the 123 MATLAB skills can only be used with MathWorks products, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 503 of the 540 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,869 of the 11,721 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. Two things always wait, even from an approved source. One is a skill that tells the agent to download a program and run it as it is that day, because nobody here can have read what it holds. The other is what is not under an open licence: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, and the 123 MATLAB skills can only be used with MathWorks products, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
 **A wrong text is corrected here, and its author's repository is left alone.** 81 external Capabilities carry an [amendment](docs/amendments.md): the place is marked, the reason and the official source open the text, and the original stays as it came. They began with Spanish deadlines and rates that a reader found out of date.
 
@@ -122,6 +122,7 @@ does by construction. It costs more, it cannot be repeated and nobody can check 
 | Reading an ontology whole, to know what it says or what is wrong with it | [`read-ontology`](capabilities/knowledge/ontology/read-ontology/), [`check-ontology`](capabilities/knowledge/ontology/check-ontology/) |
 | Explaining a model in words to whoever knows the subject | [`draw-ontology`](capabilities/knowledge/ontology/draw-ontology/) |
 | Reading a log | [`group-log-lines`](capabilities/operations/observability/group-log-lines/) |
+| Reading transcripts to see which speech engine errs less | [`score-transcripts`](capabilities/ai/evaluation/score-transcripts/) |
 | Reading the output of a test suite | [`summarise-test-results`](capabilities/testing/automation/summarise-test-results/) |
 | Comparing two JSON files by eye | [`compare-json`](capabilities/data/analysis/compare-json/) |
 | Checking links or looking for secrets page by page | [`check-markdown-links`](capabilities/software/documentation/check-markdown-links/), [`scan-secrets`](capabilities/security/application/scan-secrets/) |
@@ -212,7 +213,7 @@ The weight of each voice was chosen on this same sample, so the last rows are op
 
 ## How an agent decides what to load
 
-The agent does not read 11,718 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 11,721 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|

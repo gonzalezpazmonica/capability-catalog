@@ -1,0 +1,11 @@
+{
+ "repository": "https://github.com/moonshine-ai/moonshine",
+ "commit": "d8d8fa29d05ca67441a7719e70099f9f48917a93",
+ "skills": {
+  "moonshine-voice": {"license": "LICENSE", "basis": "file", "files": [".agents/skills/moonshine-voice/SKILL.md", "LICENSE"]}
+ },
+ "files": {
+  ".agents/skills/moonshine-voice/SKILL.md": {"size": 6803, "sha256": "bb59f760dda0b4644fd97c8a3e0f06204a979a646849e20354fccf0826d8a3c9"},
+  "LICENSE": {"size": 14180, "sha256": "fa7d1174dd8af6a7cd280be20b80d10095ed4c19b5b20b61a7715c3ad790dc5f"}
+ }
+}

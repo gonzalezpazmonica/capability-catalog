@@ -249,6 +249,46 @@ class Tests(unittest.TestCase):
         code, text = self.run_tool("scan-secrets", ".")
         self.assertEqual((code, "2 possible secrets" in text, value in text), (1, True, False))
 
+    def test_a_transcript_is_scored_by_its_fewest_edits(self):
+        def fewest(a, b):
+            prev = list(range(len(b) + 1))
+            for i in range(1, len(a) + 1):
+                cur = [i] + [0] * len(b)
+                for j in range(1, len(b) + 1):
+                    cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] != b[j - 1]))
+                prev = cur
+            return prev[-1]
+        rnd = random.Random(5)
+        refs = [[rnd.choice("abcde") for _ in range(rnd.randint(1, 30))] for _ in range(40)]
+        hyps = [[rnd.choice("abcde") for _ in range(rnd.randint(1, 30))] for _ in range(40)]
+        hyps[3] = []
+        self.write(r__txt="\n".join(map(" ".join, refs)) + "\n", h__txt="\n".join(map(" ".join, hyps)) + "\n")
+        out = self.run_tool("score-transcripts", "r.txt", "h.txt", "--lines")[1]
+        errors = sum(fewest(a, b) for a, b in zip(refs, hyps))
+        chars = sum(fewest(" ".join(a), " ".join(b)) for a, b in zip(refs, hyps)) / sum(len(" ".join(a)) for a in refs)
+        m = re.search(r"(\d+) reference words: WER [\d.]+ % \((\d+) errors: (\d+) substituted, (\d+) missing, (\d+) added\), CER ([\d.]+) %", out)
+        self.assertEqual((int(m[1]), int(m[2]), int(m[3]) + int(m[4]) + int(m[5])), (sum(map(len, refs)), errors, errors))
+        self.assertEqual(m[6], f"{100 * chars:.1f}")
+        # What a subtitle file says, without its numbers, timings, tags or notes
+        self.write(ref__txt="Está lista.\n", hyp__srt="1\n00:00:00,000 --> 00:00:02,000\n<i>Está lista, eh.</i>\n\n2\n00:00:02,500 --> 00:00:04,000\n[Música]\n")
+        self.assertIn("WER 0.0 %", self.run_tool("score-transcripts", "ref.txt", "hyp.srt", "--no-brackets", "--drop", "Eh")[1])
+        self.assertIn("2 added", self.run_tool("score-transcripts", "ref.txt", "hyp.srt")[1])
+        # A lost accent repeats, and counts unless it is asked not to
+        self.write(a__txt="Está aquí y está allí.\n", b__txt="esta aquí y esta allí\n")
+        self.assertIn("repeated: está → esta ×2", self.run_tool("score-transcripts", "a.txt", "b.txt")[1])
+        self.assertIn("WER 0.0 %", self.run_tool("score-transcripts", "a.txt", "b.txt", "--strip-accents")[1])
+        # Words nobody said, after the speech
+        self.write(c__txt="hasta mañana\n", d__txt="hasta mañana gracias por ver el vídeo\n")
+        code, out = self.run_tool("score-transcripts", "c.txt", "d.txt", "--max", "50")
+        self.assertIn('after "hasta mañana": "gracias por ver el vídeo" (5 words)', out)
+        self.assertEqual(code, 1)
+        for folder, name, body in (("R", "uno.txt", "hola"), ("R", "dos.txt", "adiós"), ("H", "uno.vtt", "WEBVTT\n\n00:00.000 --> 00:01.000\nhola\n")):
+            (self.tmp / folder).mkdir(exist_ok=True)
+            (self.tmp / folder / name).write_text(body, "utf-8")
+        code, out = self.run_tool("score-transcripts", "R", "H")
+        self.assertEqual(code, 1)
+        self.assertIn("no transcript for: dos", out)
+
     def test_broken_links_are_named(self):
         self.write(a__md="# Café & té\n[x](gone.md) [y](#café--té) [z](#nope) `[w](no.md)`\n```\n[v](no.md)\n```\n")
         code, text = self.run_tool("check-markdown-links", ".")

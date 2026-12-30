@@ -14871,5 +14871,13 @@
    "migrating-pi-to-pydantic-ai": "skills/migrating-pi-to-pydantic-ai/SKILL.md",
    "migrating-vercel-ai-sdk-and-eve-to-pydantic-ai": "skills/migrating-vercel-ai-sdk-and-eve-to-pydantic-ai/SKILL.md"
   }
+ },
+ "moonshine-ai/moonshine": {
+  "commit": "d8d8fa29d05ca67441a7719e70099f9f48917a93",
+  "license": "MIT",
+  "prefix": "moonshine",
+  "skills": {
+   "moonshine-voice": ".agents/skills/moonshine-voice/SKILL.md"
+  }
  }
 }
