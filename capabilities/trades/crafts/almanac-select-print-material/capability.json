@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "pjt222",
+ "id": "almanac-select-print-material",
+ "version": "1.0.0",
+ "name": "select-print-material",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/pjt222/agent-almanac",
+  "commit": "1e3697e34537ac0755a669ee0ec364f879b69163",
+  "path": "skills/select-print-material/SKILL.md"
+ },
+ "family": {
+  "purpose": "Choose 3D printing materials based on mechanical, thermal, and chemical requirements. Covers PLA, PETG, ABS, ASA, TPU, Nylon, and resin variants with property comparisons. Use when selecting material for parts with specific mechanical or thermal requirements, choosing for outdoor or chemical exposure, evaluating food-safe or biocompatible applications, balancing printability vs. performance, or troubleshooting material-related print failures.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/select-print-material/SKILL.md"
+ ],
+ "procedure": [
+  "skills/select-print-material/SKILL.md"
+ ],
+ "judgment": [
+  "skills/select-print-material/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/select-print-material/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/select-print-material/SKILL.md"
+ },
+ "related": [
+  "almanac-prepare-print-model",
+  "almanac-troubleshoot-print-issues"
+ ]
+}

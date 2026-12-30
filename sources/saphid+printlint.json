@@ -1,0 +1,12 @@
+{
+ "repository": "https://github.com/saphid/printlint",
+ "commit": "a1c30a234339417263542da1567eac4c87f5910e",
+ "skills": {
+  "printlint-check": {"license": "LICENSE", "basis": "header", "files": ["LICENSE", "skills/printlint/SKILL.md", "skills/printlint/references/report-format.md"]}
+ },
+ "files": {
+  "LICENSE": {"size": 1079, "sha256": "f45923e150bfeb17a24fb95eba936e0abbfbf30a54b781ac6f960fda20bbb2da"},
+  "skills/printlint/SKILL.md": {"size": 14613, "sha256": "2b5aec866e9e828d231d7231e85bc813e3acfe69449b7609d15805e338d742cc"},
+  "skills/printlint/references/report-format.md": {"size": 9031, "sha256": "d1fce0db681c155e0825fcfc4de975c471827dabae82040ee63a38e5528f2c22"}
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bpolania",
+ "id": "gpio-config",
+ "version": "1.0.0",
+ "name": "gpio-config",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bpolania/embedded-agent-skills",
+  "commit": "51039fe6400b91e792ff723879a68134ceac75ff",
+  "path": "embedded-agent-skills/gpio-config/SKILL.md"
+ },
+ "family": {
+  "purpose": "Assigns, validates, and generates code for GPIO pin configurations on Raspberry Pi and ESP32 embedded projects. Activates for queries about GPIO pins, wiring, pin mapping, pin conflicts, I2C, SPI, UART, PWM, 1-Wire, CAN, ADC configuration, device tree overlays, config.txt, sdkconfig, strapping pins, boot pins, flash voltage, or connecting sensors, displays, and modules such as BME280, SSD1306, DHT22, LoRa, GPS, MCP2515, and NeoPixels. Covers Pi 3, Pi 4, Pi 5, Zero 2W, ESP32, ESP32-S2, ESP32-S3, ESP32-C3, and ESP32-C6. Produces platform-specific config files and initialization code for Python gpiozero, RPi.GPIO, Arduino, and ESP-IDF frameworks. Also activates when a device and board are named without mentioning GPIO, e.g. 'BME280 on a Pi 4' or 'connect a GPS to my ESP32', or when pin selection or pin safety questions arise.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "embedded-agent-skills/gpio-config/SKILL.md"
+ ],
+ "procedure": [
+  "embedded-agent-skills/gpio-config/SKILL.md"
+ ],
+ "judgment": [
+  "embedded-agent-skills/gpio-config/SKILL.md",
+  "embedded-agent-skills/gpio-config/references/common-devices.md",
+  "embedded-agent-skills/gpio-config/references/electrical-constraints.md",
+  "embedded-agent-skills/gpio-config/references/platforms/esp32-pins.md",
+  "embedded-agent-skills/gpio-config/references/platforms/esp32-specifics.md",
+  "embedded-agent-skills/gpio-config/references/platforms/rpi-overlays.md",
+  "embedded-agent-skills/gpio-config/references/platforms/rpi-pins.md",
+  "embedded-agent-skills/gpio-config/references/protocol-quick-ref.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "embedded-agent-skills/gpio-config/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "embedded-agent-skills/gpio-config/SKILL.md"
+ }
+}

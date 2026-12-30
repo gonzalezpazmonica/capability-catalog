@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "pjt222",
+ "id": "almanac-troubleshoot-print-issues",
+ "version": "1.0.0",
+ "name": "troubleshoot-print-issues",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/pjt222/agent-almanac",
+  "commit": "1e3697e34537ac0755a669ee0ec364f879b69163",
+  "path": "skills/troubleshoot-print-issues/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnose and fix common 3D printing failures through systematic symptom analysis. Covers adhesion, stringing, layer shifts, warping, and under/over-extrusion issues. Use when a print fails during the first layer or partway through, finished prints have quality defects (stringing, blobs, gaps), dimensional accuracy issues occur (warping, elephant foot), layer adhesion fails, or new material or hardware changes are causing inconsistent results.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/troubleshoot-print-issues/SKILL.md"
+ ],
+ "procedure": [
+  "skills/troubleshoot-print-issues/SKILL.md"
+ ],
+ "judgment": [
+  "skills/troubleshoot-print-issues/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/troubleshoot-print-issues/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/troubleshoot-print-issues/SKILL.md"
+ },
+ "related": [
+  "almanac-prepare-print-model",
+  "almanac-select-print-material"
+ ]
+}

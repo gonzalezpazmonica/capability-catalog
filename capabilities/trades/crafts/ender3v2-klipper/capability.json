@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "oscarolar",
+ "id": "ender3v2-klipper",
+ "version": "1.0.0",
+ "name": "ender3v2-klipper",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/oscarolar/ender3v2-klipper",
+  "commit": "77333b9c83ace444f7d8fe3b0859fbf610405fd1",
+  "path": "skills/ender3v2-klipper/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when moving a Creality Ender 3 V2 from Marlin to Klipper on a Raspberry Pi, a Linux PC or a Mac (UTM VM, no Pi), when moving a Klipper Ender 3 V2 to another host or sharing a server with it, when recalibrating an Ender 3 V2 on Klipper, when a CR Touch or BLTouch clone fails at print start, when \"Timer too close\", \"Lost communication with MCU\" or \"Communication timeout during homing\" stop homing or a long print, or when a stopped Klipper print must be resumed after a shutdown or power loss.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ender3v2-klipper/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ender3v2-klipper/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ender3v2-klipper/SKILL.md",
+  "skills/ender3v2-klipper/references/calibration.md",
+  "skills/ender3v2-klipper/references/firmware-and-cutover.md",
+  "skills/ender3v2-klipper/references/go-no-go-and-rollback.md",
+  "skills/ender3v2-klipper/references/host-mac-vm-bridge.md",
+  "skills/ender3v2-klipper/references/host-migration.md",
+  "skills/ender3v2-klipper/references/host-setup.md",
+  "skills/ender3v2-klipper/references/power-loss-and-monitoring.md",
+  "skills/ender3v2-klipper/references/print-start-and-probe.md",
+  "skills/ender3v2-klipper/references/printer-config.md",
+  "skills/ender3v2-klipper/references/slicer-orca.md",
+  "skills/ender3v2-klipper/references/troubleshooting.md",
+  "skills/ender3v2-klipper/references/upgrades.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ender3v2-klipper/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ender3v2-klipper/SKILL.md"
+ }
+}

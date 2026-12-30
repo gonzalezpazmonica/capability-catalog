@@ -1,0 +1,15 @@
+{
+ "repository": "https://github.com/pjt222/agent-almanac",
+ "commit": "1e3697e34537ac0755a669ee0ec364f879b69163",
+ "skills": {
+  "almanac-prepare-print-model": {"license": "LICENSE", "basis": "header", "files": ["LICENSE", "skills/prepare-print-model/SKILL.md", "skills/select-print-material/SKILL.md", "skills/troubleshoot-print-issues/SKILL.md"]},
+  "almanac-select-print-material": {"license": "LICENSE", "basis": "header", "files": ["LICENSE", "skills/prepare-print-model/SKILL.md", "skills/select-print-material/SKILL.md", "skills/troubleshoot-print-issues/SKILL.md"]},
+  "almanac-troubleshoot-print-issues": {"license": "LICENSE", "basis": "header", "files": ["LICENSE", "skills/prepare-print-model/SKILL.md", "skills/select-print-material/SKILL.md", "skills/troubleshoot-print-issues/SKILL.md"]}
+ },
+ "files": {
+  "LICENSE": {"size": 1087, "sha256": "7dd87c12a1f01f17cdb288f58bee125f9e214e6a36d327c7e241ff481d93587a"},
+  "skills/prepare-print-model/SKILL.md": {"size": 14296, "sha256": "82954b383a7fca6d0fd93bb3b188579625787dbccbc0a69edc386d092edb3153"},
+  "skills/select-print-material/SKILL.md": {"size": 13883, "sha256": "cad261b80ff7102987f9ce57c9061ce90371b45905fb946b4401a6b64f663177"},
+  "skills/troubleshoot-print-issues/SKILL.md": {"size": 14927, "sha256": "c82dd16e3644148f7ae7868c880eb90628a4aaaaafc3cd765f5665d9f75c5bd5"}
+ }
+}

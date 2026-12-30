@@ -1,0 +1,101 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wedsamuel1230",
+ "id": "embedded-quality-and-testing",
+ "version": "1.0.0",
+ "name": "quality-and-testing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wedsamuel1230/embedded-engineering-skills",
+  "commit": "74a744030161e6c974ac34bf60b2622927fef0b8",
+  "path": "skills/quality-and-testing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Own code review, host and off-target test strategy, simulation tiers, hardware acceptance, and claim auditing for embedded firmware. Use when a request asks for a review, a test plan, a simulation check, or evidence that a feature is actually done.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/quality-and-testing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/quality-and-testing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/quality-and-testing/SKILL.md",
+  "skills/quality-and-testing/references/code-review-rubric.md",
+  "skills/quality-and-testing/references/hardware-acceptance.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/quality-and-testing/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/quality-and-testing/SKILL.md"
+ },
+ "related": [
+  "embedded-analog-front-end-design",
+  "embedded-arduino-cli-skill",
+  "embedded-board-bringup-and-production-test",
+  "embedded-bom-and-enclosure",
+  "embedded-build-and-project-workflow",
+  "embedded-connectivity-and-deployment",
+  "embedded-documentation-and-diagrams",
+  "embedded-emc-precompliance",
+  "embedded-fault-and-boot-recovery",
+  "embedded-hardware-selection-and-layout",
+  "embedded-industrial-fieldbus",
+  "embedded-interface-and-bus-debugging",
+  "embedded-linux-sbc-runtime",
+  "embedded-micropython-development",
+  "embedded-pico-sdk-development",
+  "embedded-power-and-battery-systems",
+  "embedded-power-rail-design",
+  "embedded-project-router",
+  "embedded-runtime-and-control",
+  "embedded-runtime-and-error-diagnostics",
+  "embedded-safety-hazard-analysis",
+  "embedded-secure-update-and-keys",
+  "embedded-sensing-and-measurement",
+  "embedded-signal-integrity-review",
+  "embedded-stm32-development",
+  "embedded-zephyr-development"
+ ]
+}

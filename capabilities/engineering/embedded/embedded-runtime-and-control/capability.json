@@ -1,0 +1,135 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wedsamuel1230",
+ "id": "embedded-runtime-and-control",
+ "version": "1.0.0",
+ "name": "runtime-and-control",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wedsamuel1230/embedded-engineering-skills",
+  "commit": "74a744030161e6c974ac34bf60b2622927fef0b8",
+  "path": "skills/runtime-and-control/SKILL.md"
+ },
+ "family": {
+  "purpose": "Own code generation, non-blocking scheduling, RTOS task design, and control-loop deadline budgets for embedded firmware. Use when a request needs firmware structure, timing behavior, task and queue ownership, or generated code for a specific board pattern.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/runtime-and-control/SKILL.md"
+ ],
+ "procedure": [
+  "skills/runtime-and-control/SKILL.md"
+ ],
+ "judgment": [
+  "skills/runtime-and-control/SKILL.md",
+  "skills/runtime-and-control/references/README.md",
+  "skills/runtime-and-control/references/code-generation.md",
+  "skills/runtime-and-control/references/freertos-patterns.md",
+  "skills/runtime-and-control/references/non-blocking-patterns.md",
+  "skills/runtime-and-control/references/patterns-advanced.md",
+  "skills/runtime-and-control/references/patterns-buttons.md",
+  "skills/runtime-and-control/references/patterns-config.md",
+  "skills/runtime-and-control/references/patterns-csv.md",
+  "skills/runtime-and-control/references/patterns-data-logging.md",
+  "skills/runtime-and-control/references/patterns-filtering.md",
+  "skills/runtime-and-control/references/patterns-hardware-detection.md",
+  "skills/runtime-and-control/references/patterns-i2c.md",
+  "skills/runtime-and-control/references/patterns-memory.md",
+  "skills/runtime-and-control/references/patterns-queues.md",
+  "skills/runtime-and-control/references/patterns-scheduler.md",
+  "skills/runtime-and-control/references/patterns-state-machine.md",
+  "skills/runtime-and-control/references/patterns-synchronization.md",
+  "skills/runtime-and-control/references/patterns-task-creation.md",
+  "skills/runtime-and-control/references/realtime-control.md",
+  "skills/runtime-and-control/references/timing-and-overload.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-pwsh",
+   "description": "Run `pwsh` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/runtime-and-control/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-pwsh",
+   "resolved_by": "requirement:program-pwsh"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/runtime-and-control/SKILL.md"
+ },
+ "related": [
+  "embedded-analog-front-end-design",
+  "embedded-arduino-cli-skill",
+  "embedded-board-bringup-and-production-test",
+  "embedded-bom-and-enclosure",
+  "embedded-build-and-project-workflow",
+  "embedded-connectivity-and-deployment",
+  "embedded-documentation-and-diagrams",
+  "embedded-emc-precompliance",
+  "embedded-fault-and-boot-recovery",
+  "embedded-hardware-selection-and-layout",
+  "embedded-industrial-fieldbus",
+  "embedded-interface-and-bus-debugging",
+  "embedded-linux-sbc-runtime",
+  "embedded-micropython-development",
+  "embedded-pico-sdk-development",
+  "embedded-power-and-battery-systems",
+  "embedded-power-rail-design",
+  "embedded-project-router",
+  "embedded-quality-and-testing",
+  "embedded-runtime-and-error-diagnostics",
+  "embedded-safety-hazard-analysis",
+  "embedded-secure-update-and-keys",
+  "embedded-sensing-and-measurement",
+  "embedded-signal-integrity-review",
+  "embedded-stm32-development",
+  "embedded-zephyr-development"
+ ]
+}
