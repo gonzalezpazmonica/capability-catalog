@@ -7,7 +7,7 @@ description: "Decides whether training is needed and, if it pays off, prepares d
 
 ## Is it needed?
 
-Try in this order and stop where it is enough: better instruction → examples → tools or retrieval → another model → fine-tuning → training your own.
+Try in this order and stop where it is enough: better instruction → examples → tools or retrieval → another model → fine-tuning → training your own, with `pretrain-a-small-model`.
 
 - **Changing knowledge is missing:** retrieval. Tuning memorises badly and expires.
 - **Format, tone or a constant behaviour is missing:** tuning.

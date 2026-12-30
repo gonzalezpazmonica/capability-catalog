@@ -1,0 +1,7 @@
+model: 124 M parameters, 85 M in 12 layers and 39.4 M of embeddings; MLP of 3072, 12 heads
+tokens: 2.49 B, Chinchilla's compute-optimal point, 20.0 per parameter (beyond its table, its nearest end)
+data: 2 B unique tokens, seen 1.2 times: about as good as new data (Muennighoff et al. 2023)
+compute: 2.13e+18 FLOPs, 13 % of them in attention
+memory per GPU: 10.4 GB of 40, 2.0 of weights, gradients and optimizer (ZeRO 0, 8 GPUs) and 8.4 of activations (micro-batch 16, recomputation selective)
+time on 8 GPUs: 0.5 h at 50 %, 0.6 h at 40 %, 0.8 h at 30 % of MFU. Measure it in a short run and give --throughput
+cost at 40 %: 5 GPU-hours, 7 at 1.5 per GPU-hour

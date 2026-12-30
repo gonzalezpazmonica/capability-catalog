@@ -515,6 +515,27 @@ class Tests(unittest.TestCase):
         out = self.run_tool("resolve-time-window", "el trimestre pasado", "--today", "2026-12-27")[1]
         self.assertIn(">= 2026-07-01T00:00:00+00:00 and < 2026-10-01T00:00:00+00:00", out)
 
+    def test_a_pretraining_plan_is_sized_from_its_sources(self):
+        gpt2 = ("--layers", "12", "--width", "768", "--heads", "12", "--context", "1024", "--learned-positions")
+        code, out = self.run_tool("size-a-pretraining-run", *gpt2, "--json")
+        got = json.loads(out)
+        self.assertEqual((code, round(got["parameters"] / 1e6)), (0, 124))  # GPT-2 small, as nanoGPT counts it
+        self.assertEqual(got["tokens_per_parameter"], 20.0)  # Chinchilla's smallest row, below its table
+        for params, flops in (("400e6", "1.92e+19"), ("1e9", "1.21e+20")):  # Chinchilla's Table 3
+            self.assertIn(f"compute: {flops} FLOPs", self.run_tool("size-a-pretraining-run", "--params", params)[1])
+        # nanoGPT's own run: 295 B tokens in about four days on eight A100
+        code, out = self.run_tool("size-a-pretraining-run", *gpt2, "--tokens", "294.9e9", "--gpus", "8", "--peak", "312", "--throughput", "106700")
+        self.assertIn("4.0 days", out)
+        self.assertIn("29 % of its peak", out)
+        # Mixed precision and Adam: 16 bytes per parameter, and ZeRO 3 splits all of them
+        code, out = self.run_tool("size-a-pretraining-run", *gpt2, "--gpus", "4", "--zero", "3", "--json")
+        self.assertAlmostEqual(json.loads(out)["states_gb"], round(124.37376e6 * 16 / 4 / 1e9, 2), places=2)
+        code, out = self.run_tool("size-a-pretraining-run", *gpt2, "--memory", "8", "--micro-batch", "16")
+        self.assertEqual(code, 1)
+        self.assertIn("it does not fit", out)
+        self.assertIn("seen 20.2 times: it hardly helps", self.run_tool("size-a-pretraining-run", "--params", "1e9", "--unique", "1e9")[1])
+        self.assertIn("give --layers and --width, or --params", self.run_tool("size-a-pretraining-run")[1])
+
     def test_underlined_headings_are_headings(self):
         self.write(a__md="First part\n===========\n\nSecond\n------\n\n[one](#first-part) [two](#second) [no](#third)\n\n- item\n---\n")
         out = self.run_tool("check-markdown-links", "a.md")[1]

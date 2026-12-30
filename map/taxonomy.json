@@ -1732,6 +1732,7 @@
    "^train-models$",
    "ai/training"
   ],
+  ["^(pretrain-a-small-model|size-a-pretraining-run)$", "ai/training"],
   [
    "^compare-and-validate-models$",
    "ai/evaluation"

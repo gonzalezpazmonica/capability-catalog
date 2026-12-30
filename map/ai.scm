@@ -1,7 +1,7 @@
 # AI models
-> 0fd3dfda5b4b | 595 Capabilities | entry points only; `map ai/<subdomain>` lists the rest
+> 9c10acd6e398 | 597 Capabilities | entry points only; `map ai/<subdomain>` lists the rest
 
-## ai/training (206) — Training and tuning
+## ai/training (208) — Training and tuning
 train-models — Decides whether training is needed and, if it pays off, prepares data, baseline, tuning and leak-free…
 ## ai/inference (112) — Serving, gateways and optimisation
 serve-models — Puts language models into service and controls their access: engine, sizing, quantisation, gateway with…
