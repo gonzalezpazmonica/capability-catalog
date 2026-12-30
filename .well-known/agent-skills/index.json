@@ -426,7 +426,7 @@
    "type": "skill-md",
    "description": "Moves an agent's harness from its current state to the one a new goal needs, with the least context, without touching the person's work and with a way back. Use it when the goal changes, when the context fills with methods no longer needed, or to improve a harness from what failed (evolve, adapt, self-improving, reconfigure).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/agents/harness/evolve-harness/SKILL.md",
-   "digest": "sha256:8e0aae473ac17143394a86a35ee86ebb1ad8ba24de1d7879992cb8c79c2050c3"
+   "digest": "sha256:2cc63ed9f34d2303e5de504b7fc9a0672c116588a648f26f414f7aabb0752b28"
   },
   {
    "name": "examine-a-document-for-tampering",
