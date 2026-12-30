@@ -14916,5 +14916,100 @@
   "skills": {
    "npm-supply-chain-check": "outreach/skill-contrib/npm-supply-chain-check/SKILL.md"
   }
+ },
+ "pjt222/agent-almanac": {
+  "commit": "1e3697e34537ac0755a669ee0ec364f879b69163",
+  "license": "MIT",
+  "prefix": "almanac",
+  "skills": {
+   "troubleshoot-print-issues": "skills/troubleshoot-print-issues/SKILL.md",
+   "select-print-material": "skills/select-print-material/SKILL.md",
+   "prepare-print-model": "skills/prepare-print-model/SKILL.md"
+  }
+ },
+ "saphid/printlint": {
+  "commit": "a1c30a234339417263542da1567eac4c87f5910e",
+  "license": "MIT",
+  "prefix": "printlint",
+  "skills": {
+   "printlint-check": "skills/printlint/SKILL.md"
+  }
+ },
+ "oscarolar/ender3v2-klipper": {
+  "commit": "77333b9c83ace444f7d8fe3b0859fbf610405fd1",
+  "license": "MIT",
+  "prefix": "ender3v2",
+  "skills": {
+   "ender3v2-klipper": "skills/ender3v2-klipper/SKILL.md"
+  }
+ },
+ "wedsamuel1230/embedded-engineering-skills": {
+  "commit": "74a744030161e6c974ac34bf60b2622927fef0b8",
+  "license": "MIT",
+  "prefix": "embedded",
+  "skills": {
+   "analog-front-end-design": "skills/analog-front-end-design/SKILL.md",
+   "arduino-cli-skill": "skills/arduino-cli-skill/SKILL.md",
+   "board-bringup-and-production-test": "skills/board-bringup-and-production-test/SKILL.md",
+   "bom-and-enclosure": "skills/bom-and-enclosure/SKILL.md",
+   "build-and-project-workflow": "skills/build-and-project-workflow/SKILL.md",
+   "connectivity-and-deployment": "skills/connectivity-and-deployment/SKILL.md",
+   "documentation-and-diagrams": "skills/documentation-and-diagrams/SKILL.md",
+   "embedded-project-router": "skills/embedded-project-router/SKILL.md",
+   "emc-precompliance": "skills/emc-precompliance/SKILL.md",
+   "fault-and-boot-recovery": "skills/fault-and-boot-recovery/SKILL.md",
+   "hardware-selection-and-layout": "skills/hardware-selection-and-layout/SKILL.md",
+   "industrial-fieldbus": "skills/industrial-fieldbus/SKILL.md",
+   "interface-and-bus-debugging": "skills/interface-and-bus-debugging/SKILL.md",
+   "linux-sbc-runtime": "skills/linux-sbc-runtime/SKILL.md",
+   "micropython-development": "skills/micropython-development/SKILL.md",
+   "pico-sdk-development": "skills/pico-sdk-development/SKILL.md",
+   "power-and-battery-systems": "skills/power-and-battery-systems/SKILL.md",
+   "power-rail-design": "skills/power-rail-design/SKILL.md",
+   "quality-and-testing": "skills/quality-and-testing/SKILL.md",
+   "runtime-and-control": "skills/runtime-and-control/SKILL.md",
+   "runtime-and-error-diagnostics": "skills/runtime-and-error-diagnostics/SKILL.md",
+   "safety-hazard-analysis": "skills/safety-hazard-analysis/SKILL.md",
+   "secure-update-and-keys": "skills/secure-update-and-keys/SKILL.md",
+   "sensing-and-measurement": "skills/sensing-and-measurement/SKILL.md",
+   "signal-integrity-review": "skills/signal-integrity-review/SKILL.md",
+   "stm32-development": "skills/stm32-development/SKILL.md",
+   "zephyr-development": "skills/zephyr-development/SKILL.md"
+  }
+ },
+ "beriberikix/zephyr-agent-skills": {
+  "commit": "ed63cdfb8cdfbeb5946ea39c33f4aa6bcf3a5cce",
+  "license": "Apache-2.0",
+  "prefix": "zephyr",
+  "skills": {
+   "board-bringup": "skills/board-bringup/SKILL.md",
+   "build-system": "skills/build-system/SKILL.md",
+   "connectivity-ble": "skills/connectivity-ble/SKILL.md",
+   "connectivity-ip": "skills/connectivity-ip/SKILL.md",
+   "connectivity-usb-can": "skills/connectivity-usb-can/SKILL.md",
+   "devicetree": "skills/devicetree/SKILL.md",
+   "hardware-io": "skills/hardware-io/SKILL.md",
+   "industrial": "skills/industrial/SKILL.md",
+   "iot-protocols": "skills/iot-protocols/SKILL.md",
+   "kernel-basics": "skills/kernel-basics/SKILL.md",
+   "kernel-services": "skills/kernel-services/SKILL.md",
+   "multicore": "skills/multicore/SKILL.md",
+   "native-sim": "skills/native-sim/SKILL.md",
+   "power-performance": "skills/power-performance/SKILL.md",
+   "security-updates": "skills/security-updates/SKILL.md",
+   "specialized": "skills/specialized/SKILL.md",
+   "storage": "skills/storage/SKILL.md",
+   "testing-debugging": "skills/testing-debugging/SKILL.md",
+   "zephyr-foundations": "skills/zephyr-foundations/SKILL.md",
+   "zephyr-module": "skills/zephyr-module/SKILL.md"
+  }
+ },
+ "bpolania/embedded-agent-skills": {
+  "commit": "51039fe6400b91e792ff723879a68134ceac75ff",
+  "license": "MIT",
+  "prefix": "gpio",
+  "skills": {
+   "gpio-config": "embedded-agent-skills/gpio-config/SKILL.md"
+  }
  }
 }

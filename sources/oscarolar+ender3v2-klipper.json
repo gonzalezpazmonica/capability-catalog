@@ -1,0 +1,23 @@
+{
+ "repository": "https://github.com/oscarolar/ender3v2-klipper",
+ "commit": "77333b9c83ace444f7d8fe3b0859fbf610405fd1",
+ "skills": {
+  "ender3v2-klipper": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/ender3v2-klipper/SKILL.md", "skills/ender3v2-klipper/references/calibration.md", "skills/ender3v2-klipper/references/firmware-and-cutover.md", "skills/ender3v2-klipper/references/go-no-go-and-rollback.md", "skills/ender3v2-klipper/references/host-mac-vm-bridge.md", "skills/ender3v2-klipper/references/host-migration.md", "skills/ender3v2-klipper/references/host-setup.md", "skills/ender3v2-klipper/references/power-loss-and-monitoring.md", "skills/ender3v2-klipper/references/print-start-and-probe.md", "skills/ender3v2-klipper/references/printer-config.md", "skills/ender3v2-klipper/references/slicer-orca.md", "skills/ender3v2-klipper/references/troubleshooting.md", "skills/ender3v2-klipper/references/upgrades.md"]}
+ },
+ "files": {
+  "LICENSE": {"size": 1070, "sha256": "b6ceda71f000362f001924d59e54984909c6d45f83284534017958697ca4249e"},
+  "skills/ender3v2-klipper/SKILL.md": {"size": 6995, "sha256": "d2a7cdae1888d0a244c7a63b7fc1b1f33b6e348cb83a645bf4769fbd06d75693"},
+  "skills/ender3v2-klipper/references/calibration.md": {"size": 5932, "sha256": "cff381d4abe2c1ac7c6d09ed07c789675c7e408c6e1016b7b541b0aa7dd87a03"},
+  "skills/ender3v2-klipper/references/firmware-and-cutover.md": {"size": 4408, "sha256": "4a165875c7aef168af139ed58df0f03580ab0f6add93d98790ff0c0e1742b364"},
+  "skills/ender3v2-klipper/references/go-no-go-and-rollback.md": {"size": 3445, "sha256": "5c2420a78ad4b26988856614981b72742d85f0f61c32d456e8efb146c6d4e516"},
+  "skills/ender3v2-klipper/references/host-mac-vm-bridge.md": {"size": 6533, "sha256": "5cd2da2aeba6197752ce1a1960e92e68ca5a2ac98110eba6a4792cd6db2ef700"},
+  "skills/ender3v2-klipper/references/host-migration.md": {"size": 3711, "sha256": "a0c02e3eb780835880d72c1f94c27a25633680346c6cbc4013d7ef516c9e8854"},
+  "skills/ender3v2-klipper/references/host-setup.md": {"size": 9994, "sha256": "a9eb3ffb387622f4e8e5e44c523d6601052724d0781353c61140477ee4d1ae82"},
+  "skills/ender3v2-klipper/references/power-loss-and-monitoring.md": {"size": 4005, "sha256": "1c094731c48889f3bae6bbad1dee54e7845a4cbd65b868bd4bddb15becbf7925"},
+  "skills/ender3v2-klipper/references/print-start-and-probe.md": {"size": 2369, "sha256": "77275df80acd915efa8eb0ee03a65ba026f1c9e355c765ea659307dfbbb88357"},
+  "skills/ender3v2-klipper/references/printer-config.md": {"size": 4064, "sha256": "f1b7b05bfb846517bcd5bedd3451ef30349cc1c91699feb2f183fcc7d1353f50"},
+  "skills/ender3v2-klipper/references/slicer-orca.md": {"size": 4730, "sha256": "a068d68542049f29234d83f09c8c623cb03aa50706acaf06b6b59deb394567e3"},
+  "skills/ender3v2-klipper/references/troubleshooting.md": {"size": 6475, "sha256": "26002d7a40b10d94e4accec8d66410b3379101314313c32dfca5d7b0fa89e9e6"},
+  "skills/ender3v2-klipper/references/upgrades.md": {"size": 2149, "sha256": "7114de1343dfb29d5fe7b005cb4d319ef8402d345aaba23124b2ad399c2d9caa"}
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "saphid",
+ "id": "printlint-check",
+ "version": "1.0.0",
+ "name": "printlint-check",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/saphid/printlint",
+  "commit": "a1c30a234339417263542da1567eac4c87f5910e",
+  "path": "skills/printlint/SKILL.md"
+ },
+ "family": {
+  "purpose": "Lint CAD models, STL/3MF/STEP and G-code for 3D printing.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/printlint/SKILL.md"
+ ],
+ "procedure": [
+  "skills/printlint/SKILL.md"
+ ],
+ "judgment": [
+  "skills/printlint/SKILL.md",
+  "skills/printlint/references/report-format.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Needs Python 3.11+ and the printlint CLI (pip). STEP needs printlint[cad]. MCP server optional."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/printlint/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/printlint/SKILL.md"
+ }
+}

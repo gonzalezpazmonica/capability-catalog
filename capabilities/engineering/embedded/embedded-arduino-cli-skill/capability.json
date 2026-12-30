@@ -1,0 +1,101 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wedsamuel1230",
+ "id": "embedded-arduino-cli-skill",
+ "version": "1.0.0",
+ "name": "arduino-cli-skill",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wedsamuel1230/embedded-engineering-skills",
+  "commit": "74a744030161e6c974ac34bf60b2622927fef0b8",
+  "path": "skills/arduino-cli-skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when users need Arduino CLI commands for board discovery, library installation, compilation, upload, or serial-port troubleshooting on Windows, macOS, or Linux. Use it as the CLI branch of a broader workflow when the project also involves Arduino IDE, PlatformIO, vendor tools, hardware, power, or deployment.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/arduino-cli-skill/SKILL.md"
+ ],
+ "procedure": [
+  "skills/arduino-cli-skill/SKILL.md"
+ ],
+ "judgment": [
+  "skills/arduino-cli-skill/SKILL.md",
+  "skills/arduino-cli-skill/references/commands.md",
+  "skills/arduino-cli-skill/references/serial-ports.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-pwsh",
+   "description": "Run `pwsh` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/arduino-cli-skill/SKILL.md"
+  },
+  {
+   "concept": "program-pwsh",
+   "resolved_by": "requirement:program-pwsh"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/arduino-cli-skill/SKILL.md"
+ },
+ "related": [
+  "embedded-analog-front-end-design",
+  "embedded-board-bringup-and-production-test",
+  "embedded-bom-and-enclosure",
+  "embedded-build-and-project-workflow",
+  "embedded-connectivity-and-deployment",
+  "embedded-documentation-and-diagrams",
+  "embedded-emc-precompliance",
+  "embedded-fault-and-boot-recovery",
+  "embedded-hardware-selection-and-layout",
+  "embedded-industrial-fieldbus",
+  "embedded-interface-and-bus-debugging",
+  "embedded-linux-sbc-runtime",
+  "embedded-micropython-development",
+  "embedded-pico-sdk-development",
+  "embedded-power-and-battery-systems",
+  "embedded-power-rail-design",
+  "embedded-project-router",
+  "embedded-quality-and-testing",
+  "embedded-runtime-and-control",
+  "embedded-runtime-and-error-diagnostics",
+  "embedded-safety-hazard-analysis",
+  "embedded-secure-update-and-keys",
+  "embedded-sensing-and-measurement",
+  "embedded-signal-integrity-review",
+  "embedded-stm32-development",
+  "embedded-zephyr-development"
+ ]
+}

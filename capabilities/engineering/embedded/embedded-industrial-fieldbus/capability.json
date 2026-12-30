@@ -1,0 +1,99 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wedsamuel1230",
+ "id": "embedded-industrial-fieldbus",
+ "version": "1.0.0",
+ "name": "industrial-fieldbus",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wedsamuel1230/embedded-engineering-skills",
+  "commit": "74a744030161e6c974ac34bf60b2622927fef0b8",
+  "path": "skills/industrial-fieldbus/SKILL.md"
+ },
+ "family": {
+  "purpose": "Own CAN/CAN-FD, Modbus RTU/TCP, RS-485 and 4-20 mA interface design for industrial equipment. Use when a device must speak an industrial protocol, a register map or DBC must be defined, a bus needs termination and biasing, or a loop-powered sensor must be read.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/industrial-fieldbus/SKILL.md"
+ ],
+ "procedure": [
+  "skills/industrial-fieldbus/SKILL.md"
+ ],
+ "judgment": [
+  "skills/industrial-fieldbus/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/industrial-fieldbus/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/industrial-fieldbus/SKILL.md"
+ },
+ "related": [
+  "embedded-analog-front-end-design",
+  "embedded-arduino-cli-skill",
+  "embedded-board-bringup-and-production-test",
+  "embedded-bom-and-enclosure",
+  "embedded-build-and-project-workflow",
+  "embedded-connectivity-and-deployment",
+  "embedded-documentation-and-diagrams",
+  "embedded-emc-precompliance",
+  "embedded-fault-and-boot-recovery",
+  "embedded-hardware-selection-and-layout",
+  "embedded-interface-and-bus-debugging",
+  "embedded-linux-sbc-runtime",
+  "embedded-micropython-development",
+  "embedded-pico-sdk-development",
+  "embedded-power-and-battery-systems",
+  "embedded-power-rail-design",
+  "embedded-project-router",
+  "embedded-quality-and-testing",
+  "embedded-runtime-and-control",
+  "embedded-runtime-and-error-diagnostics",
+  "embedded-safety-hazard-analysis",
+  "embedded-secure-update-and-keys",
+  "embedded-sensing-and-measurement",
+  "embedded-signal-integrity-review",
+  "embedded-stm32-development",
+  "embedded-zephyr-development"
+ ]
+}
