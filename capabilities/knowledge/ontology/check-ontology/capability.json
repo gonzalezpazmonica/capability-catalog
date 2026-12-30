@@ -1,0 +1,114 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "check-ontology",
+  "version": "1.0.0",
+  "name": "Check an ontology",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "ontology",
+    "rdf",
+    "turtle",
+    "owl",
+    "shacl",
+    "skos",
+    "validator",
+    "knowledge-graph"
+  ],
+  "tool": {
+    "usage": "FILE… [--limit N]",
+    "sample": [
+      "clinic.ttl"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Comprobar una ontología",
+      "purpose": "Dice qué está mal en una ontología o un vocabulario en Turtle o N-Triples, con su línea y su arreglo y sin instalar nada: lo que no se puede leer, nombres que nadie declara, palabras que OWL, SKOS o SHACL no tienen, clases en las que no cabe nada, valores que no encajan, formas que lo aprueban todo. Úsala antes de publicar o cargar una ontología, o después de escribirla o cambiarla."
+    }
+  },
+  "sources": [
+    {
+      "name": "OOPS! (OntOlogy Pitfall Scanner!)",
+      "url": "https://oops.linkeddata.es/catalogue.jsp",
+      "contributes": "Which mistakes to look for: circles, several domains, wrong inverses, a relation called “is”, names without a declaration. The text and the code are new"
+    },
+    {
+      "name": "SKOS Reference",
+      "url": "https://www.w3.org/TR/skos-reference/",
+      "contributes": "One preferred label per language, and no concept related to one of its broader ones"
+    }
+  ],
+  "family": {
+    "purpose": "Says what is wrong with an ontology or a vocabulary in Turtle or N-Triples, with its line and the remedy, and nothing to install: what cannot be read, names that nobody declares, words that OWL, SKOS or SHACL do not have, classes that can have nothing in them, values that do not fit, shapes that approve everything. Use it before publishing or loading an ontology, or after writing or changing one (RDF validator, OWL, RDFS, SKOS, SHACL, knowledge graph).",
+    "inputs": [
+      "The ontology in Turtle or N-Triples, together with its shapes and its example data if there are any"
+    ],
+    "outputs": [
+      "What is surely wrong and what is allowed and is seldom what was meant, each with its line and its remedy",
+      "Exit code 1 if something is surely wrong"
+    ],
+    "exclusions": [
+      "Checking data against SHACL shapes: use pySHACL",
+      "Everything that a reasoner deduces: use HermiT or ELK, through ROBOT or Protégé",
+      "Knowing what the ontology says: use read-ontology"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network",
+      "Reading what the ontology imports: it says that it was not read"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. In the test suite of the W3C for Turtle 1.1 it gets 312 of 313 right; the other one differs in the capitals of a language tag, which RDF takes for the same. On 30 December 2026, in 25 published ontologies (among them PROV-O, SOSA and SSN, BFO, five of FIBO and three of Brick) it found nothing wrong in 21 and 11 faults in the other four, which were read one by one and are there: two in Core Person 2.1.2, five in QB4ST, two in schema.org 30.1 and two in the Pizza ontology of Manchester, whose authors left them on purpose. The HermiT reasoner finds those same two and none in BFO, PROV-O, SOSA and SSN-System. 1,500 files broken at random did not make it fail. Measured by its author.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  },
+  "related": [
+    "design-ontology",
+    "read-ontology",
+    "draw-ontology",
+    "convert-rdf-xml-to-turtle",
+    "moonweave-ai-ontotect"
+  ]
+}

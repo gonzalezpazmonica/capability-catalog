@@ -1,0 +1,10 @@
+clinic.ttl: 91 statements, 6 classes, 6 properties, 4 things
+classes
+  Animal  owner “dueño” -> Person; name “nombre”: string; weight “peso en kilos”: decimal
+    Dog “Perro”  [1 thing]
+    Cat “Gato”
+  Person “Persona”  name “nombre”: string  [1 thing]
+    Vet “Veterinaria”  [1 thing]
+  Visit “Consulta”  patient “paciente” -> Animal (one); seenBy “atendida por” -> Vet; date “fecha y hora”: dateTime (one); patient exactly 1 Animal  [1 thing]
+it lacks
+  a definition in 8 of 12: Dog, Cat, owner, patient, seenBy, name and 2 more

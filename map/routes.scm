@@ -280,6 +280,10 @@ obsidian-layout-adjustment: change how obsidian looks; cambiar el aspecto de obs
 
 # knowledge/ontology
 design-ontology: shared vocabulary, taxonomy, model concepts, knowledge graph, domain glossary, every department uses a different word for the same thing; vocabulario común, taxonomía, modelar conceptos, grafo de conocimiento, glosario del dominio, cada departamento usa una palabra distinta para lo mismo
+check-ontology: my ontology does not load, what is wrong with this turtle file, validate owl, check a skos thesaurus, my shacl shapes approve everything; la ontología no carga, qué está mal en este turtle, validar owl, revisar un tesauro skos, mis formas shacl lo aprueban todo
+read-ontology: what does this ontology say, classes and properties of an owl file, compare two versions of an ontology, what changed in the vocabulary; qué dice esta ontología, clases y propiedades de un owl, comparar dos versiones de una ontología, qué ha cambiado en el vocabulario
+draw-ontology: draw the ontology, class diagram of an owl file, show the model to someone who does not read turtle, let the expert correct the model; dibujar la ontología, diagrama de clases de un owl, enseñar el modelo a quien no lee turtle, que la experta corrija el modelo
+convert-rdf-xml-to-turtle: rdf xml to turtle, owl file from protégé to ttl, the git diff of an owl file is unreadable; pasar rdf xml a turtle, el owl de protégé a ttl, el diff de un owl no se entiende
 
 # knowledge/heritage
 publish-digital-heritage: digitise an archive, manuscripts, museum, historical collection, old photographs of the village to show online; digitalizar archivo, manuscritos, museo, colección histórica, fotos antiguas del pueblo para enseñarlas en internet

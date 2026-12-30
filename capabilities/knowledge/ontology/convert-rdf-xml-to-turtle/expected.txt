@@ -1,0 +1,29 @@
+@prefix : <https://example.org/clinic#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/clinic> a owl:Ontology ;
+    owl:versionInfo "1.1" .
+
+:Animal a owl:Class ;
+    rdfs:label "Animal"@en ;
+    rdfs:comment "Un paciente de la clínica."@es ;
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( :Dog :Cat ) ] .
+
+:Dog a owl:Class ;
+    rdfs:subClassOf :Animal .
+
+:Cat a owl:Class ;
+    rdfs:subClassOf :Animal .
+
+:Visit a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty :patient ;
+        owl:onClass :Animal ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+:patient a owl:ObjectProperty .
+
+:rex a :Dog ;
+    :weight 12.5 .

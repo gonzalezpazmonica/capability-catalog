@@ -1,0 +1,9 @@
+clinic.ttl: 32 statements, 5 classes, 6 properties
+wrong: nothing
+to look at: 6
+  line 10: :Cat is a class and also a thing of the class :Animal: did you mean rdfs:subClassOf?
+  line 15: :owner has 2 domains, :Animal, :Visit, all at once. If either will do, join them with owl:unionOf
+  line 16: :pays and :paidBy are said to be inverse, and where one has :Visit the other has :Animal
+  line 19: :isA is “is a”: say rdfs:subClassOf between classes, and rdf:type from a thing to its class
+  line 21: :VisitShape is applied to nothing, so it approves everything: say its sh:targetClass
+  line 22: :rex is used and nothing declares it here

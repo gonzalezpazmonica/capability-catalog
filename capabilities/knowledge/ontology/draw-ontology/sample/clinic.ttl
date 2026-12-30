@@ -1,0 +1,50 @@
+# A veterinary clinic: its patients, who brings them and who sees them
+@prefix : <https://example.org/clinic#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/clinic> a owl:Ontology ;
+    dcterms:title "Veterinary clinic"@en, "Clínica veterinaria"@es ;
+    owl:versionInfo "1.1" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+:Animal a owl:Class ;
+    rdfs:label "Animal"@en, "Animal"@es ;
+    rdfs:comment "A patient of the clinic."@en, "Un paciente de la clínica."@es .
+:Dog a owl:Class ; rdfs:subClassOf :Animal ;
+    rdfs:label "Dog"@en, "Perro"@es .
+:Cat a owl:Class ; rdfs:subClassOf :Animal ; owl:disjointWith :Dog ;
+    rdfs:label "Cat"@en, "Gato"@es .
+
+:Person a owl:Class ; owl:disjointWith :Animal ;
+    rdfs:label "Person"@en, "Persona"@es ;
+    rdfs:comment "Somebody who brings an animal or sees it."@en, "Quien trae un animal o lo atiende."@es .
+:Vet a owl:Class ; rdfs:subClassOf :Person ;
+    rdfs:label "Vet"@en, "Veterinaria"@es ;
+    rdfs:comment "A person licensed to treat animals."@en, "Persona con título para tratar animales."@es .
+
+:Visit a owl:Class ;
+    rdfs:label "Visit"@en, "Consulta"@es ;
+    rdfs:comment "One animal seen by one vet on one day."@en, "Un animal atendido por una veterinaria un día."@es ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :patient ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :Animal ] .
+
+:owner a owl:ObjectProperty ; rdfs:domain :Animal ; rdfs:range :Person ;
+    rdfs:label "owner"@en, "dueño"@es .
+:patient a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Visit ; rdfs:range :Animal ;
+    rdfs:label "patient"@en, "paciente"@es .
+:seenBy a owl:ObjectProperty ; rdfs:domain :Visit ; rdfs:range :Vet ;
+    rdfs:label "seen by"@en, "atendida por"@es .
+:name a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Animal :Person ) ] ;
+    rdfs:label "name"@en, "nombre"@es .
+:weight a owl:DatatypeProperty ; rdfs:domain :Animal ; rdfs:range xsd:decimal ;
+    rdfs:label "weight in kilos"@en, "peso en kilos"@es .
+:date a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :Visit ; rdfs:range xsd:dateTime ;
+    rdfs:label "date and time"@en, "fecha y hora"@es .
+
+:rex a :Dog ; :name "Rex" ; :weight 12.5 ; :owner :ana .
+:ana a :Person ; :name "Ana" .
+:luisa a :Vet ; :name "Luisa" .
+:visit1 a :Visit ; :patient :rex ; :seenBy :luisa ; :date "2026-12-30T10:30:00"^^xsd:dateTime .

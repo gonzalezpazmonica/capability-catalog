@@ -44,7 +44,7 @@ sign that this body of skills is being treated as a corpus to learn from rather 
   one vendor's catalogue, not a schema the search uses.
 - **Classification by domain of knowledge**, with 25 domains and their subdomains, and a typed graph with an ontology
   the build enforces. The registries classify by origin, popularity or tags.
-- **Professions.** 216 trades and the 1,079 jobs they ask for, with the Capabilities that serve each one ranked. No
+- **Professions.** 216 trades and the 1,081 jobs they ask for, with the Capabilities that serve each one ranked. No
   registry found organises anything by what the person does for a living.
 - **Synthesis instead of accumulation.** Where sources overlap, one Capability gathers their judgement and search
   offers it in their place. Registries grow by addition; at 600,000 entries, that is the problem.

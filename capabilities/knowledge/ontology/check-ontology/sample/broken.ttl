@@ -1,0 +1,24 @@
+@prefix : <https://example.org/clinic#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Animal a owl:Class ; owl:disjointWith :Person .
+:Dog a owl:Class ; rdfs:subclassOf :Animal .
+:Person a owl:Class .
+:Veterinarian a owl:Class ; rdfs:subClassOf :Person .
+:Centaur a owl:Class ; rdfs:subClassOf :Animal , :Person .
+:Patient a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:unionOf :Animal , :Person ] .
+
+:owner a owl:ObjectProperty ; rdfs:domain :Animal ; rdfs:range :Person .
+:treats a owl:ObjectProperty ; rdfs:domain :Vetrinarian ; rdfs:range :Animal .
+:born a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :Animal ; rdfs:range xsd:date .
+:weight a owl:DatatypeProperty ; rdfs:domain :Animal ; rdfs:range xsd:decimal .
+
+:AnimalShape a sh:NodeShape ; sh:targetClass :Animal ;
+    sh:property [ sh:path :born ; sh:minCounts 1 ] .
+
+:rex a :Dog ; :owner "Ana" ; :born "30/12/2020"^^xsd:date ; :weight "12.5" .
+:ana a :Person ; :weight 61.0 .
+:luisa a :Veterinarian ; :Animal :rex .
