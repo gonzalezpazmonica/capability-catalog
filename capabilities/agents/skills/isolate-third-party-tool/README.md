@@ -1,6 +1,6 @@
 # Try a third-party tool without letting it touch yours
 
-Evaluates and installs a third-party harness, plugin or CLI in a separate environment, with an inventory of what it writes and proof that it touched nothing else. Use it before installing agents, extensions or installers that change configuration (isolation, sandbox, supply chain).
+Evaluates and installs a third-party harness, plugin, MCP server or CLI in a separate environment, with an inventory of what it writes and proof that it touched nothing else. Use it before installing agents, extensions or installers that change configuration (isolation, sandbox, supply chain).
 
 - [Instructions](SKILL.md)
 - [Test cases](cases.md)

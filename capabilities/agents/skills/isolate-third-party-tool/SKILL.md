@@ -1,6 +1,6 @@
 ---
 name: isolate-third-party-tool
-description: "Evaluates and installs a third-party harness, plugin or CLI in a separate environment, with an inventory of what it writes and proof that it touched nothing else. Use it before installing agents, extensions or installers that change configuration (isolation, sandbox, supply chain)."
+description: "Evaluates and installs a third-party harness, plugin, MCP server or CLI in a separate environment, with an inventory of what it writes and proof that it touched nothing else. Use it before installing agents, extensions or installers that change configuration (isolation, sandbox, supply chain)."
 ---
 
 # Try a third-party tool without letting it touch yours
@@ -18,6 +18,7 @@ Compare each path with yours. The variables it offers for relocating usually cov
 - Network closed except to named destinations.
 - Its own session and keys, with the least permission. Never copy yours.
 - Version and digest pinned. Updates and telemetry off.
+- **An MCP server, or any tool that an agent drives, gets the folders it may read and the folders it may write, named one by one.** Prefer one that refuses to start without them and refuses any path outside, links included. One that takes the whole home folder by default is given less. Then check it: ask it to read a file outside and to write one, and see it refuse.
 
 ## 3. Fingerprint before and after
 

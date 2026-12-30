@@ -319,6 +319,7 @@ llm-apps-capture-video: record a demo of a visual change for a pull request, sho
 llm-apps-capture-screenshot: before and after screenshots, compare two versions of a screen in a pull request, highlight what changed in a capture; capturas de antes y después, comparar dos versiones de una pantalla en la pr, señalar en una captura lo que ha cambiado
 kajisho5-ffmpeg-skill: cut a video, join videos, convert video, compress video, burn subtitles, extract audio, join clips and add captions, remove the beginning of the video; cortar vídeo, unir vídeos, convertir vídeo, comprimir vídeo, subtítulos en el vídeo, extraer audio, junta clips y pon rótulos, quita el principio del vídeo
 cli-anything-obs-studio: obs scenes, set up streaming, record screen with obs; escenas de obs, configurar directo, grabar pantalla con obs
+storytold-effectcraft: animate a title in effectcraft, motion graphics with effectcraft, export a composition to lottie; animar un título en effectcraft, gráficos en movimiento con effectcraft, exportar una composición a lottie
 break-down-a-script-to-act-it: I have an audition on Friday and two pages, how do I play this scene, my character is angry the whole time, learn a monologue, record a self-tape; tengo un casting el viernes y dos páginas, cómo interpreto esta escena, mi personaje está enfadado todo el rato, aprenderme un monólogo, grabar un self-tape
 
 # design/interface
@@ -334,6 +335,7 @@ jakubkrehel-state-machine: see all the states of a component at once, how it loo
 
 # design/3d
 blender-core: blender, 3d scene, render, 3d modelling, 3d animation, make a ball bounce realistically, animate an object; blender, escena 3d, renderizar, modelar en 3d, animación 3d, que una pelota rebote de forma realista, animar un objeto
+solidcraft-modeling: model a part in solidcraft, an enclosure, a bracket or a flange with solidcraft, solidcraft through mcp; modelar una pieza en solidcraft, una caja, un soporte o una brida con solidcraft
 
 # design/games
 gamedev-unity-csharp-scripting: unity game, unity script; juego en unity, script de unity

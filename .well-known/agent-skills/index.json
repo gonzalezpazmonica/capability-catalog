@@ -529,9 +529,9 @@
   {
    "name": "isolate-third-party-tool",
    "type": "skill-md",
-   "description": "Evaluates and installs a third-party harness, plugin or CLI in a separate environment, with an inventory of what it writes and proof that it touched nothing else. Use it before installing agents, extensions or installers that change configuration (isolation, sandbox, supply chain).",
+   "description": "Evaluates and installs a third-party harness, plugin, MCP server or CLI in a separate environment, with an inventory of what it writes and proof that it touched nothing else. Use it before installing agents, extensions or installers that change configuration (isolation, sandbox, supply chain).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/agents/skills/isolate-third-party-tool/SKILL.md",
-   "digest": "sha256:e37b4aeb29ff5abb54ed57f85c62dcae7a5e83ee0579417b5aa601aac68ddaa1"
+   "digest": "sha256:63b2e72425ae200db74d30078063febca6ea75858baac222468cd0740c601d7e"
   },
   {
    "name": "keep-a-dnn-site",
