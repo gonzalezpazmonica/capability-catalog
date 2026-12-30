@@ -1,0 +1,28 @@
+{
+ "repository": "https://github.com/trevhud/rote",
+ "commit": "69ce39542ed80f2800bf3a38f493b318476e4ed8",
+ "skills": {
+  "rote-cli-compile": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "plugin/skills/compile/SKILL.md"]},
+  "rote-compile": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/rote-compile/GENERATE.md", "skills/rote-compile/SKILL.md", "skills/rote-compile/SYSTEM1.md", "skills/rote-compile/references/crystallization-heuristics.md", "skills/rote-compile/references/eval-estimates.md", "skills/rote-compile/references/implementation.md", "skills/rote-compile/references/ir-schema.md", "skills/rote-compile/references/llm-judge-extraction.md", "skills/rote-compile/references/node-kinds.md"]},
+  "rote-implement": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "plugin/skills/implement/SKILL.md", "plugin/skills/implement/references/runtimes.md"]},
+  "rote-serve": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "plugin/skills/serve/SKILL.md"]},
+  "rote-setup": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "plugin/skills/setup/SKILL.md"]}
+ },
+ "files": {
+  "LICENSE": {"size": 11344, "sha256": "fa3cd4cc0e71d3946d231d0c63b876e6c3cb85e7540642225cd3c6f20fc39b33"},
+  "plugin/skills/compile/SKILL.md": {"size": 7582, "sha256": "dc25abbe06d62ece74e7f6b84e71b09971f602c462d776a1e908c3b221354e7e"},
+  "plugin/skills/implement/SKILL.md": {"size": 13432, "sha256": "50f6058a0308b2143037e4f2611549239dd0943512fe688ac810d0139c162ec5"},
+  "plugin/skills/implement/references/runtimes.md": {"size": 9075, "sha256": "a6cadf49ae4b2b08e57afc58e050d3213318b679b320dba02af779b57d648a19"},
+  "plugin/skills/serve/SKILL.md": {"size": 4454, "sha256": "ce83b7eff3f0295aee7f83ae2a1f16e4e170bacb74d99142ef59d8b1d942c3a9"},
+  "plugin/skills/setup/SKILL.md": {"size": 3745, "sha256": "5654244bfff058d6bc0d04609f51d6c2b0dc4a9bc376bebac32afbcdce0ea04b"},
+  "skills/rote-compile/GENERATE.md": {"size": 16050, "sha256": "b3dffbe4a21b0b204b47ab0f9265a0ba48a922c105bb4f3467f45df792cebbce"},
+  "skills/rote-compile/SKILL.md": {"size": 17168, "sha256": "9500af3d48d3def7e366ae4a97ee09c4e6562efb94d8324b6c469c8f32ef7106"},
+  "skills/rote-compile/SYSTEM1.md": {"size": 6758, "sha256": "f6b7de17e3a1d2fcca7ee21d913d503f53c790895125dd6487163b94a782dd2b"},
+  "skills/rote-compile/references/crystallization-heuristics.md": {"size": 13568, "sha256": "4a44f101fcc363d6fb818463c616190b910fe38bdadec15be8a2daea183f5321"},
+  "skills/rote-compile/references/eval-estimates.md": {"size": 6638, "sha256": "55a0cfdbad47a82744cc2da7f92c45109f2e65d7fbcd7a454eb6c2784a8ae3a9"},
+  "skills/rote-compile/references/implementation.md": {"size": 22720, "sha256": "3cd037c59fb0c3ddcc3e7495278fc5ccde29e62bbabca8c0490edd34979f697a"},
+  "skills/rote-compile/references/ir-schema.md": {"size": 28290, "sha256": "65d85ba31ac0bab8d0c69ed9eb349487c9cc93e24f195d67cc1f4d0d73ceb432"},
+  "skills/rote-compile/references/llm-judge-extraction.md": {"size": 21415, "sha256": "3223c55650f0ea109c74f2dbf2f463f4073e0eda4a518f6c8c3bb7de0a094560"},
+  "skills/rote-compile/references/node-kinds.md": {"size": 12333, "sha256": "ef9fd117fdb3beb63099a0806c7988d7ca1295210b238956d40dd07c9201e6f0"}
+ }
+}

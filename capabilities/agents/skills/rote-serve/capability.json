@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trevhud",
+ "id": "rote-serve",
+ "version": "1.0.0",
+ "name": "serve",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/trevhud/rote",
+  "commit": "69ce39542ed80f2800bf3a38f493b318476e4ed8",
+  "path": "plugin/skills/serve/SKILL.md"
+ },
+ "family": {
+  "purpose": "Wire a compiled rote pipeline up as an MCP tool so Claude can trigger the deployed workflow directly. Use when the user says \"register my compiled pipeline\", \"serve my pipelines over MCP\", \"trigger the workflow from Claude\", \"hook the pipeline up to Claude\", or asks what to do after `rote compile` and deployment. Covers `rote register` and `rote serve` plus the `claude mcp add` wiring.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/serve/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/serve/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/serve/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/serve/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/serve/SKILL.md"
+ }
+}

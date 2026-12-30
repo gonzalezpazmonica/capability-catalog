@@ -1,12 +1,18 @@
 {
  "repository": "https://github.com/davila7/claude-code-templates",
- "commit": "fba3ae8cc8ea7f928c7cf916f996f1137fec4f02",
+ "commit": "eddb3e287e83e2bf26e9675e9cc7d918b1475003",
  "skills": {
-  "davila7-post-quantum-cryptography-check": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "cli-tool/components/skills/security/post-quantum-cryptography-check/SKILL.md", "cli-tool/components/skills/security/post-quantum-cryptography-check/scripts/pqc_check.py"]}
+  "davila7-mcp-config-guard": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "cli-tool/components/skills/security/mcp-config-guard/SKILL.md"]},
+  "davila7-post-quantum-cryptography-check": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "cli-tool/components/skills/security/post-quantum-cryptography-check/SKILL.md", "cli-tool/components/skills/security/post-quantum-cryptography-check/scripts/pqc_check.py"]},
+  "davila7-readonly-sql-guard": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "cli-tool/components/skills/database/readonly-sql-guard/SKILL.md"]},
+  "davila7-system-prompt-defense-audit": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "cli-tool/components/skills/security/system-prompt-defense-audit/SKILL.md"]}
  },
  "files": {
   "LICENSE": {"size": 1075, "sha256": "15cc073ffa3a01bb7da145aeae2a842b473860d142c92485536ee9c91195a705"},
+  "cli-tool/components/skills/database/readonly-sql-guard/SKILL.md": {"size": 4743, "sha256": "218d4282636cd97fd34757daf7d6bc1188d2c087d692c67c2cd65f57f20f8bde"},
+  "cli-tool/components/skills/security/mcp-config-guard/SKILL.md": {"size": 3831, "sha256": "81e00629c8e4365b1084aad7f1c2570e56be173357e003290c25647a42ca3ab9"},
   "cli-tool/components/skills/security/post-quantum-cryptography-check/SKILL.md": {"size": 8128, "sha256": "3940953f7fde3324ce6c5e32ca2aadb42f901ef6a5a07cf0ff5a9a0ab044bd46"},
-  "cli-tool/components/skills/security/post-quantum-cryptography-check/scripts/pqc_check.py": {"size": 36757, "sha256": "3b77534e8b09efda1cc149fff0595b8f336b6f8da735409be4279d343a29c909"}
+  "cli-tool/components/skills/security/post-quantum-cryptography-check/scripts/pqc_check.py": {"size": 36757, "sha256": "3b77534e8b09efda1cc149fff0595b8f336b6f8da735409be4279d343a29c909"},
+  "cli-tool/components/skills/security/system-prompt-defense-audit/SKILL.md": {"size": 8189, "sha256": "9249bc4c396300af3ef0bf092d994e53cab5f8888be33c9381e1d57f87c6b6b4"}
  }
 }

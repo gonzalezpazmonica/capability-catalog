@@ -1,7 +1,7 @@
 # Security
-> c2d8fab7e885 | 742 Capabilities | entry points only; `map security/<subdomain>` lists the rest
+> b690fcd754c0 | 746 Capabilities | entry points only; `map security/<subdomain>` lists the rest
 
-## security/application (146) — Application and code
+## security/application (147) — Application and code
 review-security — Looks for exploitable vulnerabilities by following data from whoever can attack them, and discards false…
 defense-threat-modeling — Run a structured threat-modeling session for a new feature, system, or architecture — STRIDE, attack trees,…
 cybersecurity-analyzing-email-headers-for-phishing-investigation — Parse and analyze email headers (Received chain, Return-Path, Message-ID) to trace the true origin of a…
@@ -21,11 +21,11 @@ cloudroom-malware-scan — Scan this computer for malware, miners, stealers, hij
 examine-a-document-for-tampering — Examines invoices, contracts, certificates or payslips in PDF or image for signs that they were altered, and…
 ## security/intelligence (19) — Threat intelligence
 ## security/industrial (22) — Industrial and IoT
-## security/supply-chain (31) — Dependencies and supply chain
+## security/supply-chain (32) — Dependencies and supply chain
 defense-dependency-audit — Audit project dependencies, frameworks, languages, and dev tools for known vulnerabilities, CVEs, and…
 hermes-oss-forensics — GitHub supply-chain forensics: recovery, IOCs, reporting.
 ## security/cryptography (29) — Cryptography and secrets
 defense-secrets-audit — Find leaked secrets in source code, Git history, build artifacts, and infrastructure — and audit the…
 ## security/governance (69) — Programme, risk and compliance
 ## security/blockchain (14) — Smart contracts
-## security/ai (10) — Security of AI
+## security/ai (12) — Security of AI

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "davila7",
+ "id": "davila7-system-prompt-defense-audit",
+ "version": "1.0.0",
+ "name": "system-prompt-defense-audit",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/davila7/claude-code-templates",
+  "commit": "eddb3e287e83e2bf26e9675e9cc7d918b1475003",
+  "path": "cli-tool/components/skills/security/system-prompt-defense-audit/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audit a system prompt, agent instructions file or MCP tool descriptions for missing prompt-injection defenses before they ship, using the open-source UltraProbe CLI (MIT, zero dependencies, no API key; the scan itself makes no network calls). Checks 25 defenses mapped to the OWASP LLM Top 10 2026 and the OWASP Agentic Top 10 (ASI01 to ASI09), proposes the missing defensive wording, and rescans. Use when the user writes or edits a system prompt, a chatbot or agent persona, a CLAUDE.md-style instruction file meant for a deployed agent, or the descriptions of tools an agent can call, or asks \"is my prompt safe against prompt injection\", \"harden this system prompt\", or wants a pre-commit or CI gate on prompt files.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "cli-tool/components/skills/security/system-prompt-defense-audit/SKILL.md"
+ ],
+ "procedure": [
+  "cli-tool/components/skills/security/system-prompt-defense-audit/SKILL.md"
+ ],
+ "judgment": [
+  "cli-tool/components/skills/security/system-prompt-defense-audit/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "cli-tool/components/skills/security/system-prompt-defense-audit/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "cli-tool/components/skills/security/system-prompt-defense-audit/SKILL.md"
+ }
+}

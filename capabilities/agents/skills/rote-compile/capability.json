@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trevhud",
+ "id": "rote-compile",
+ "version": "1.0.0",
+ "name": "rote-compile",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/trevhud/rote",
+  "commit": "69ce39542ed80f2800bf3a38f493b318476e4ed8",
+  "path": "skills/rote-compile/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyze an Anthropic-style skill bundle (SKILL.md + references) and produce a compilation plan that separates deterministic work into extracted Python modules, LLM-as-judge work into typed DSPy/BAML signatures, agentic work into bounded agent loops, and human-in-the-loop gates into durable suspend points. Emit the whole pipeline as a runtime-agnostic intermediate representation (pipeline.yaml) plus runnable code for a target workflow engine (Temporal, Inngest, Restate, or plain async) via pluggable adapters. Trigger phrases: \"compile this skill\", \"turn this skill into a workflow\", \"harden this skill\", \"extract deterministic parts of this skill\", \"compile skill to pipeline\", \"make this skill reliable in production\", \"analyze skill for codification\", \"emit this skill as a temporal workflow\", \"rote this skill\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/rote-compile/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rote-compile/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rote-compile/SKILL.md",
+  "skills/rote-compile/references/crystallization-heuristics.md",
+  "skills/rote-compile/references/eval-estimates.md",
+  "skills/rote-compile/references/implementation.md",
+  "skills/rote-compile/references/ir-schema.md",
+  "skills/rote-compile/references/llm-judge-extraction.md",
+  "skills/rote-compile/references/node-kinds.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/rote-compile/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rote-compile/SKILL.md"
+ }
+}

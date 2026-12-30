@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trevhud",
+ "id": "rote-implement",
+ "version": "1.0.0",
+ "name": "implement",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/trevhud/rote",
+  "commit": "69ce39542ed80f2800bf3a38f493b318476e4ed8",
+  "path": "plugin/skills/implement/SKILL.md"
+ },
+ "family": {
+  "purpose": "Fill in the stub modules of a pipeline emitted by rote, so it actually runs. Use after `rote emit` or `rote compile` when the emitted app still has extracted/* stubs that raise a \"[rote stub]\" error or a bare NotImplementedError, or when the user says \"implement the stubs\", \"fill in the extracted modules\", \"make the compiled pipeline run\", \"wire up the real API calls\", or `rote run` fails on a stub. Reads each node's IR contract (inputs, declared output keys, constants, description, source section), writes real code that honors it, leaves rote-owned files alone, and verifies with `rote run`. Spends no compilation tokens.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/implement/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/implement/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/implement/SKILL.md",
+  "plugin/skills/implement/references/runtimes.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/implement/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/implement/SKILL.md"
+ }
+}

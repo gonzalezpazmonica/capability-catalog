@@ -93,6 +93,13 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
     - **Is this server ready for post-quantum cryptography?**, one of [claude-code-templates](https://github.com/davila7/claude-code-templates), whose program was read whole before adopting it. The rest of that collection gathers other people's.
     - [JavaDev Bible](https://github.com/karlete/javadevbible) is written for people, not for agents: 106 pages in English and Spanish, each with the version and the day it was checked. `look-up-java` consults it, and `find-doc-section` was written for that: it finds the section that answers in any folder of documentation and prints only that one.
 
+16. **The authors behind a collection**, on 30 December 2026. Of the skills in [claude-code-templates](https://github.com/davila7/claude-code-templates) that had nothing alike here, the maintainer chose sixteen, taken from where their authors publish them:
+
+    - **Operations**, seven of [Eren Gülmez](https://github.com/gulmezeren2-byte/industrial-engineering-ai-skills): OTIF measured by rungs, forecast accuracy against a naive forecast, ABC-XYZ, safety stock, a Pareto of causes, a weekly report and the method that links them.
+    - **[rote](https://github.com/trevhud/rote)**, which compiles a skill into a pipeline that runs without a model and serves it as an MCP tool, in five. One of them runs its program at whatever version is current that day, so it always waits for a confirmation.
+    - **Before installing an npm package**, the check of [its author](https://github.com/salemalem/npmscan-mcp-plugin): malware, vulnerabilities of that version, changes of maintainer and provenance. It works without the author's service.
+    - **Three published by their authors in the collection itself**: read-only SQL for an agent, which looks at what a query calls; the audit of MCP configurations of [mcp-config-guard](https://github.com/CraftCamp1/mcp-config-guard); and the prompt defences that [UltraProbe](https://github.com/ppcvote/ultraprobe) checks. Their repositories hold the programs, not the skills.
+
 ## Examined and not adopted
 
 Repositories worth a look that gave the catalogue nothing to adopt, so that the decision is not taken twice:
@@ -171,6 +178,7 @@ Repositories worth a look that gave the catalogue nothing to adopt, so that the 
 | [p-e-w/heretic](https://github.com/p-e-w/heretic) | Removes the refusals of a language model, archived, AGPL-3.0 | Out of scope, as obliteratus |
 | [nemegrod/sirdar-studio](https://github.com/nemegrod/sirdar-studio) | Editor of ontologies drawn on a canvas, in the browser, Apache-2.0 | An application: it holds no `SKILL.md`. The format of its links went to `draw-ontology`, and showing the model drawn to whoever knows the subject, to `design-ontology` |
 | [TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) | Speech recognition models of 30 to 38 MiB for 38 languages, live, with punctuation and timings, Apache-2.0 | Models and a library, not methods: no `SKILL.md`. They are one of the engines that `transcribe-speech-locally` weighs |
+| Three skills of [Ansvar](https://ansvar.eu) in claude-code-templates: whom to notify after an incident under NIS2, GDPR, DORA and the Cyber Resilience Act, that act's duties, and a threat model, CC-BY-4.0 | Methods that cite the official text | They work only through one provider's gateway, which needs an account. The catalogue already has skills for the Cyber Resilience Act, DORA and a GDPR breach |
 | Open Infrastructure Map, QLever, rustworkx, deck.gl, funes, inferrax, Graphiti, rustify, grad, open-factory-spec, Fluree, fastsh, sleepytoken, ontology-driven-observability | Maps, graphs, engines and libraries | Programs, not method: they hold no `SKILL.md` |
 | Libraries and engines such as OpenTripPlanner, VROOM, EPUBCheck, Ace, OpenLineage, pySHACL or JHOVE | Programs, not method | Named in the method that needs them, as an optional route |
 
