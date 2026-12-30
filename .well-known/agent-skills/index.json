@@ -849,6 +849,13 @@
    "digest": "sha256:003c304571f780a031820389471dc7826852b74c4517feb2aeb6849286aa6114"
   },
   {
+   "name": "pretrain-a-small-model",
+   "type": "skill-md",
+   "description": "Plans and runs the pretraining of a small language model from scratch: whether it is needed, its size and budget computed before renting anything, the data and how often it repeats, a tokenizer, a known baseline first, a stable run, evaluation without contamination and its card. Use it to train your own model for a language, a domain or a device that no open model serves, or to check such a plan (pretraining, train from scratch, small language model, scaling laws).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/ai/training/pretrain-a-small-model/SKILL.md",
+   "digest": "sha256:2a0e4db11e376404b9c386b54a248e691bad20479ecd32e0e67a0d4c896be9e3"
+  },
+  {
    "name": "program-robots",
    "type": "skill-md",
    "description": "Develops control, perception and tasks for robots, starting in simulation and moving to the machine with limits and permission. Use it with ROS 2, MuJoCo, Isaac, arms, mobile robots, vision or learning (robotics, sim2real, manipulation).",
@@ -1182,7 +1189,7 @@
    "type": "skill-md",
    "description": "Decides whether training is needed and, if it pays off, prepares data, baseline, tuning and leak-free evaluation. Use it for fine-tuning, LoRA, DPO, distillation, pre-training or classical training (SFT, RLHF).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/ai/training/train-models/SKILL.md",
-   "digest": "sha256:97d33576c7960ad0a4d255e7430f89d72c98fd040311b38c5968a422565af0c6"
+   "digest": "sha256:f4433b9f2e6184589aac544976bdd11ebe3a541cb091a80511e14f08b9e40fc4"
   },
   {
    "name": "train-the-body",

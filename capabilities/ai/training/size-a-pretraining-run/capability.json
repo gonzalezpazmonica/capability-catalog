@@ -1,0 +1,166 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "size-a-pretraining-run",
+  "version": "1.0.0",
+  "name": "Size the pretraining of a language model",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "pretraining",
+    "language-models",
+    "scaling-laws",
+    "gpu-memory",
+    "compute-budget",
+    "zero",
+    "fsdp"
+  ],
+  "tool": {
+    "usage": "--layers N --width D [--heads H] [--kv-heads K] [--ffn F] [--swiglu] [--vocab V] [--context S] [--learned-positions] [--untied] [--params N] [--tokens T | --per-param R] [--unique U] [--gpus G] [--peak TFLOPS] [--mfu M | --throughput T] [--memory GB] [--micro-batch B] [--zero 0-3] [--recompute none|selective|full] [--price P] [--power W] [--json]",
+    "sample": [
+      "--layers",
+      "12",
+      "--width",
+      "768",
+      "--context",
+      "1024",
+      "--learned-positions",
+      "--unique",
+      "2e9",
+      "--gpus",
+      "8",
+      "--peak",
+      "312",
+      "--memory",
+      "40",
+      "--micro-batch",
+      "16",
+      "--price",
+      "1.5"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Dimensionar el preentrenamiento de un modelo de lenguaje",
+      "purpose": "Calcula, antes de alquilar ninguna GPU, lo que pide preentrenar un modelo de lenguaje desde cero: parámetros, tokens, cuántas veces se repiten los datos, cómputo, memoria por GPU, tiempo, coste y energía, cada cifra con su fórmula publicada. Úsala para decidir si un modelo cabe en el presupuesto y en las máquinas, para elegir su tamaño o para revisar un plan que te dan."
+    }
+  },
+  "sources": [
+    {
+      "name": "Hoffmann et al. 2022, Training Compute-Optimal Large Language Models",
+      "url": "https://arxiv.org/abs/2203.15556",
+      "contributes": "Compute-optimal tokens for each size (Table 3) and 6·N·D",
+      "license": "Cited, nothing copied"
+    },
+    {
+      "name": "Kaplan et al. 2020, Scaling Laws for Neural Language Models",
+      "url": "https://arxiv.org/abs/2001.08361",
+      "contributes": "Parameters and compute of a transformer per token",
+      "license": "Cited, nothing copied"
+    },
+    {
+      "name": "Rajbhandari et al. 2020, ZeRO",
+      "url": "https://arxiv.org/abs/1910.02054",
+      "contributes": "Bytes per parameter of weights, gradients and optimizer, and how each stage splits them",
+      "license": "Cited, nothing copied"
+    },
+    {
+      "name": "Korthikanti et al. 2022, Reducing Activation Recomputation in Large Transformer Models",
+      "url": "https://arxiv.org/abs/2205.05198",
+      "contributes": "Activation memory with and without recomputation, FLOPs of a model and MFU",
+      "license": "Cited, nothing copied"
+    },
+    {
+      "name": "Muennighoff et al. 2023, Scaling Data-Constrained Language Models",
+      "url": "https://arxiv.org/abs/2305.16264",
+      "contributes": "How much repeated data is worth",
+      "license": "Cited, nothing copied"
+    },
+    {
+      "name": "Sardana et al., Beyond Chinchilla-Optimal",
+      "url": "https://arxiv.org/abs/2401.00448",
+      "contributes": "Smaller models trained longer when the model will be used a lot",
+      "license": "Cited, nothing copied"
+    },
+    {
+      "name": "karpathy/nanoGPT",
+      "url": "https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "commit": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "license": "MIT",
+      "contributes": "A known run to check the formulas against: the configuration, tokens and days of its reproduction of GPT-2 small"
+    }
+  ],
+  "family": {
+    "purpose": "Works out, before any GPU is rented, what pretraining a language model from scratch asks for: parameters, tokens, how many times the data repeat, compute, memory per GPU, time, cost and energy, each from a published formula. Use it to decide whether a model fits the budget and the machines, to choose its size, or to check a plan someone gives you (pretraining budget, scaling laws, compute-optimal, GPU memory, ZeRO, FSDP).",
+    "inputs": [
+      "The architecture of a decoder-only transformer, or its number of parameters",
+      "Tokens of training and of unique data, if known",
+      "GPUs, their peak and memory, and the throughput measured in a short run",
+      "Price and power, if known"
+    ],
+    "outputs": [
+      "Parameters, tokens, repetition, compute, memory per GPU, time, cost and energy, each line with its formula behind it",
+      "Exit code 1 when the plan does not fit in the memory given"
+    ],
+    "exclusions": [
+      "Tensor or pipeline parallelism and mixtures of experts: use the methods of Megatron, torchtitan or NeMo",
+      "What serving the model costs",
+      "Predicting the loss it will reach"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network",
+      "Taking an assumed utilisation for a measured one"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. With the number of parameters it gives the FLOPs of Chinchilla's Table 3 for 400 M and 1 B; the architecture of GPT-2 small gives its 124 M; and the run of nanoGPT that reproduces it, 295 B tokens in about four to five days on eight A100, reads as 23 to 29 % MFU. Tests check those figures. Its time and its cost have not been compared with a run of its own. Measured by its author.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  },
+  "related": [
+    "pretrain-a-small-model",
+    "train-models",
+    "orchestra-nanogpt",
+    "orchestra-distributed-llm-pretraining-torchtitan"
+  ]
+}

@@ -1,0 +1,157 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "pretrain-a-small-model",
+ "version": "1.0.0",
+ "name": "Pretrain a small model",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "pretraining",
+  "language-models",
+  "scaling-laws",
+  "tokenizer",
+  "data",
+  "evaluation"
+ ],
+ "related": [
+  "size-a-pretraining-run",
+  "train-models",
+  "orchestra-nanogpt",
+  "orchestra-implementing-llms-litgpt",
+  "orchestra-distributed-llm-pretraining-torchtitan",
+  "orchestra-huggingface-tokenizers",
+  "orchestra-sentencepiece"
+ ],
+ "sources": [
+  {
+   "name": "Hoffmann et al. 2022, Training Compute-Optimal Large Language Models",
+   "url": "https://arxiv.org/abs/2203.15556",
+   "contributes": "The compute-optimal ratio of tokens to parameters",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Sardana et al., Beyond Chinchilla-Optimal",
+   "url": "https://arxiv.org/abs/2401.00448",
+   "contributes": "A model that will be used a lot, smaller and trained longer",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Muennighoff et al. 2023, Scaling Data-Constrained Language Models",
+   "url": "https://arxiv.org/abs/2305.16264",
+   "contributes": "How much repeated data is worth",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Lee et al. 2022, Deduplicating Training Data Makes Language Models Better",
+   "url": "https://arxiv.org/abs/2107.06499",
+   "contributes": "What duplicates and the overlap with test sets do",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Chowdhery et al. 2022, PaLM",
+   "url": "https://arxiv.org/abs/2204.02311",
+   "contributes": "What was done with the spikes of the loss, and why",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "karpathy/nanoGPT",
+   "url": "https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+   "commit": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+   "license": "MIT",
+   "contributes": "A published small run to reproduce, with the loss it reaches"
+  },
+  {
+   "name": "hmason/pretraining-handbook",
+   "url": "https://github.com/hmason/pretraining-handbook/tree/d6e31b88db1adaafec2bce5c6188493092a8736f",
+   "commit": "d6e31b88db1adaafec2bce5c6188493092a8736f",
+   "contributes": "Writing the prediction and a rival explanation before measuring, metrics that must not get worse, and spending only where a cheap test can change the decision",
+   "license": "No licence: the ideas were read, no text was copied"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Preentrenar un modelo pequeño",
+   "purpose": "Planifica y ejecuta el preentrenamiento de un modelo de lenguaje pequeño desde cero: si hace falta, su tamaño y su presupuesto calculados antes de alquilar nada, los datos y cuántas veces se repiten, un tokenizador, primero una línea base conocida, una ejecución estable, una evaluación sin contaminación y su ficha. Úsala para entrenar un modelo propio para un idioma, un dominio o un aparato que ningún modelo abierto sirve, o para revisar un plan así."
+  }
+ },
+ "family": {
+  "purpose": "Plans and runs the pretraining of a small language model from scratch: whether it is needed, its size and budget computed before renting anything, the data and how often it repeats, a tokenizer, a known baseline first, a stable run, evaluation without contamination and its card. Use it to train your own model for a language, a domain or a device that no open model serves, or to check such a plan (pretraining, train from scratch, small language model, scaling laws).",
+  "inputs": [
+   "What the model is for, and why an open one does not serve",
+   "The data, with their sources and licences",
+   "The machines, the budget and the time",
+   "What must not get worse"
+  ],
+  "outputs": [
+   "The decision written before measuring, and its result",
+   "Size, tokens, compute, memory, time and cost computed",
+   "A reproduced baseline, the run and its evaluation",
+   "A card of the model"
+  ],
+  "exclusions": [
+   "Tuning an open model: train-models",
+   "Large models across many machines: the methods of Megatron, torchtitan or NeMo",
+   "Serving the model: serve-models"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The next step rents machines, spends or publishes, and nobody has said yes",
+   "The rights over the data are not clear",
+   "The baseline has not been reproduced"
+  ],
+  "prohibitions": [
+   "Training on data whose licence or personal data have not been checked",
+   "Reporting a benchmark without checking it against the training data",
+   "Leaving failed runs out of the cost"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "A synthesis of the cited sources, with its figures checked against them. It has not been followed in a pretraining run.",
+  "resources": []
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "size-a-pretraining-run",
+    "run": "python3 tool.py --layers <n> --width <d> --context <s> --unique <tokens> --gpus <g> --peak <tflops> --throughput <measured>",
+    "does": "computes parameters, tokens, repetition, compute, memory per GPU, time and cost, each from its published formula",
+    "instead_of": "estimating the budget and the memory of a run by reasoning",
+    "checks": "it prints one line per figure and exits with 1 if the plan does not fit in memory"
+   }
+  ],
+  "model_for": "whether pretraining is needed, the data and their rights, and what a result means"
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}
