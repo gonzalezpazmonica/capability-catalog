@@ -921,7 +921,8 @@
     "catalogue with metadata",
     "weed a collection",
     "teach information literacy",
-    "manage references"
+    "manage references",
+    "build a thesaurus or taxonomy"
    ]
   },
   {
@@ -5122,7 +5123,8 @@
     "dbt model",
     "streaming data",
     "data quality tests",
-    "data lakehouse"
+    "data lakehouse",
+    "ontology or knowledge graph"
    ]
   },
   {

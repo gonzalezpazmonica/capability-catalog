@@ -248,7 +248,8 @@
    "catalogue with metadata": {"es": ["catalogar con metadatos", "ficha de un libro", "marc", "dublin core", "describir documentos"], "en": ["record of a book", "marc", "dublin core", "describe documents"]},
    "weed a collection": {"es": ["expurgar una colección", "qué libros quitar", "no caben más libros", "retirar ejemplares viejos"], "en": ["which books to remove", "shelves are full", "withdraw old copies"]},
    "teach information literacy": {"es": ["enseñar a buscar y valorar información", "enseñar a no creerse todo internet", "buscar bien", "fuentes fiables para alumnos"], "en": ["teach not to believe everything online", "search well", "reliable sources for students"]},
-   "manage references": {"es": ["gestionar referencias", "citar en apa", "zotero", "bibliografía de un trabajo"], "en": ["cite in apa", "zotero", "bibliography for a paper"]}
+   "manage references": {"es": ["gestionar referencias", "citar en apa", "zotero", "bibliografía de un trabajo"], "en": ["cite in apa", "zotero", "bibliography for a paper"]},
+   "build a thesaurus or taxonomy": {"es": ["hacer un tesauro o una taxonomía", "vocabulario controlado", "términos más generales y más concretos", "encabezamientos de materia", "skos"], "en": ["controlled vocabulary", "broader and narrower terms", "subject headings", "skos"]}
   },
   "archivist": {
    "write an archival finding aid": {"es": ["escribir un instrumento de descripción", "inventario de un fondo", "describir cajas de documentos", "isad(g)"], "en": ["inventory of a collection", "describe boxes of documents", "isad(g)"]},
@@ -1411,7 +1412,8 @@
    "dbt model": {"es": ["modelo en dbt", "transformar tablas con sql", "staging y marts", "tests de dbt"], "en": ["transform tables with sql", "staging and marts", "dbt tests"]},
    "streaming data": {"es": ["datos en continuo", "procesar según llega", "eventos en tiempo real", "kafka", "cola de mensajes"], "en": ["process as it arrives", "real time events", "kafka", "message queue"]},
    "data quality tests": {"es": ["pruebas de calidad de datos", "datos que llegan mal", "nulos inesperados", "great expectations", "alertas"], "en": ["bad data arriving", "unexpected nulls", "great expectations", "alerts"]},
-   "data lakehouse": {"es": ["almacén de datos lakehouse", "iceberg o delta", "databricks", "bronce, plata y oro"], "en": ["iceberg or delta", "databricks", "bronze, silver and gold"]}
+   "data lakehouse": {"es": ["almacén de datos lakehouse", "iceberg o delta", "databricks", "bronce, plata y oro"], "en": ["iceberg or delta", "databricks", "bronze, silver and gold"]},
+   "ontology or knowledge graph": {"es": ["ontología o grafo de conocimiento", "que la misma palabra signifique lo mismo en todos los sistemas", "modelar los conceptos del negocio", "owl o rdf"], "en": ["the same word means the same in every system", "model the concepts of the business", "owl or rdf"]}
   },
   "ml-engineer": {
    "fine-tune a language model": {"es": ["ajustar un modelo de lenguaje", "entrenar con mis ejemplos", "lora", "que el modelo hable como nosotros"], "en": ["train with my examples", "lora", "make the model talk like us"]},

@@ -1,0 +1,95 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "convert-rdf-xml-to-turtle",
+  "version": "1.0.0",
+  "name": "Convert RDF/XML to Turtle",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "rdf",
+    "rdf-xml",
+    "turtle",
+    "owl",
+    "protege",
+    "converter"
+  ],
+  "tool": {
+    "usage": "FILE",
+    "sample": [
+      "clinic.owl"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Pasar RDF/XML a Turtle",
+      "purpose": "Pasa una ontología o cualquier otro fichero en RDF/XML (.owl, .rdf), el formato en que guarda Protégé, a Turtle que las personas y los agentes pueden leer y git comparar: las mismas afirmaciones, agrupadas, con los prefijos del fichero y en entre la mitad y la quinta parte de su tamaño. Úsala antes de leer, comprobar o versionar un fichero .owl."
+    }
+  },
+  "family": {
+    "purpose": "Turns an ontology or any other file in RDF/XML (.owl, .rdf), the format in which Protégé saves, into Turtle that people and agents can read and git can compare: the same statements, grouped, with the prefixes of the file and in a half to a fifth of its size. Use it before reading, checking or versioning an .owl file.",
+    "inputs": [
+      "A file in RDF/XML"
+    ],
+    "outputs": [
+      "The same statements in Turtle"
+    ],
+    "exclusions": [
+      "OWL/XML, Manchester or functional syntax, JSON-LD and OBO: use ROBOT",
+      "Going back to RDF/XML: Protégé and ROBOT open Turtle"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. In the test suite of the W3C for RDF/XML, 123 of 126 files give the same statements after the conversion; two of the others differ in how a piece of XML inside a value is written, and it refuses the third on purpose, because nothing in it says that it is RDF. On 30 December 2026, 13 published ontologies compared with RDFLib 7.6 gave the same statements, but for the literal XML of one. It does not check that the RDF/XML is valid: it accepted the 40 wrong files of that suite. Measured by its author.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  },
+  "related": [
+    "check-ontology",
+    "read-ontology",
+    "design-ontology"
+  ]
+}

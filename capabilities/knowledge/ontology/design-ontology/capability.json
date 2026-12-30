@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "design-ontology",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "name": "Design an ontology",
   "kind": "skill",
   "license": "MIT",
@@ -14,6 +14,10 @@
     "owl"
   ],
   "related": [
+    "check-ontology",
+    "read-ontology",
+    "draw-ontology",
+    "convert-rdf-xml-to-turtle",
     "moonweave-ai-ontotect",
     "savia-skill-knowledge-graph",
     "build-knowledge-dome",
@@ -78,6 +82,13 @@
       "path": "docs/usage/ontology.md",
       "license": "Apache-2.0",
       "contributes": "A learned layer and a certified one, concepts tied to their table, and a load that would empty a source stops"
+    },
+    {
+      "name": "nemegrod/sirdar-studio",
+      "url": "https://github.com/nemegrod/sirdar-studio/tree/3c115784491d826eb8d080c9e70d8f6c31c44bcb",
+      "commit": "3c115784491d826eb8d080c9e70d8f6c31c44bcb",
+      "license": "Apache-2.0",
+      "contributes": "Showing the model drawn, in an editor that whoever knows the subject can use"
     }
   ],
   "locales": {
@@ -112,20 +123,36 @@
   "determinism": {
     "tools": [
       {
-        "name": "syntax",
-        "run": "riot --validate <file>",
-        "does": "says whether the graph parses",
-        "checks": "no output means it is valid"
+        "name": "check-ontology",
+        "run": "python3 tool.py <model.ttl> <shapes.ttl> <examples.ttl>",
+        "does": "finds what cannot be read, names nobody declares, words that OWL or SHACL do not have, contradictions, values that do not fit and shapes that approve everything",
+        "instead_of": "rereading the Turtle to look for the mistake",
+        "checks": "it prints “wrong: nothing” and exits with 0"
+      },
+      {
+        "name": "read-ontology",
+        "run": "python3 tool.py <model.ttl> [--against <older.ttl>]",
+        "does": "prints the tree of classes with their properties and what the documentation lacks, or what changed since another version",
+        "instead_of": "reading the whole file, or two of them",
+        "checks": "some forty lines, that end with what it lacks"
+      },
+      {
+        "name": "draw-ontology",
+        "run": "python3 tool.py <model.ttl> --lang <language> --page --things > <model.html>",
+        "does": "writes a page that opens the model drawn, for an expert to correct it",
+        "checks": "the page has one button; do not read it, because the drawing goes inside its link"
       },
       {
         "name": "shapes",
         "run": "shacl validate --shapes <shapes> --data <data>",
-        "does": "checks the data against the declared shapes"
+        "does": "checks the data against the declared shapes",
+        "checks": "it says that the data conform"
       },
       {
-        "name": "report",
-        "run": "robot report --input <file>",
-        "does": "reports the quality problems a rule already knows"
+        "name": "reasoner",
+        "run": "robot reason --reasoner HermiT --input <file>",
+        "does": "deduces everything that follows from the model and stops at a contradiction",
+        "checks": "it ends without naming unsatisfiable classes"
       }
     ],
     "model_for": "the distinctions the domain needs, which no validator supplies"

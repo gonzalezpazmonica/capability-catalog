@@ -38,13 +38,21 @@ OWL assumes that what is not stated might be true; SHACL checks what is there. C
 
 ## 5. Check separately
 
-That it can be read, that it is consistent when reasoning, that the data meet the constraints, that it answers the questions and that an expert recognises it as their domain. Include cases that **must** fail. In SHACL, ask for the node, the field and the rule that is missing: an authorisation without an expiry date breaks a `sh:minCount 1`. Whether it is **still in force today** is another question, and is decided apart. Whatever has not been run is recorded as “unchecked”.
+Five different questions, in this order:
+
+1. **Can it be read and does it hold?** `check-ontology`, with the model, its shapes and its example data together. It installs nothing and says each mistake with its line. Repeat it after every change, before thinking.
+2. **Is there a contradiction further down?** A reasoner, such as HermiT with ROBOT, if the model uses OWL to deduce. OWL 2 has `xsd:dateTime` and not `xsd:date`: HermiT stops at the second.
+3. **Do the data meet the constraints?** SHACL.
+4. **Does it answer the questions of step 1?** Run each one and compare with the answer you had written.
+5. **Does an expert recognise it as their domain?** Do not send them Turtle. `draw-ontology --page` gives a page that opens it drawn, with the names in their language and some example things: they change what is wrong and export it. `read-ontology corrected.ttl --against model.ttl` says what they changed; bring it to your file and ask why, because the reason is what the next version needs. For a model that nobody outside may see, a copy of that editor of your own, or the Mermaid diagram.
+
+Include cases that **must** fail. In SHACL, ask for the node, the field and the rule that is missing: an authorisation without an expiry date breaks a `sh:minCount 1`. Whether it is **still in force today** is another question, and is decided apart. Whatever has not been run is recorded as “unchecked”.
 
 When moving the graph to another store, compare before and after: number of nodes and of relations by type, ends of each relation, identifiers, and the competency questions with the same answer. Matching totals can hide relations that changed ends.
 
 ## 6. Govern
 
-A responsible person, a version and a change log. Whatever a model generates enters as a draft and is certified by a person. A retired term is marked and points to its replacement; its identifier is not reused.
+A responsible person, a version and a change log. `read-ontology --against` says what a new version takes away from whoever uses the old one. Whatever a model generates enters as a draft and is certified by a person. A retired term is marked and points to its replacement; its identifier is not reused.
 
 If it has to answer about data, tie each concept to the table and the column that hold it: “customer who left” is a definition **and** a filter. Whoever may not read the table does not see the link.
 

@@ -1,0 +1,20 @@
+classDiagram
+  class Animal {
+    nombre : string
+    peso en kilos : decimal
+  }
+  class Dog["Perro"]
+  class Cat["Gato"]
+  class Person["Persona"] {
+    nombre : string
+  }
+  class Vet["Veterinaria"]
+  class Visit["Consulta"] {
+    fecha y hora : dateTime
+  }
+  Animal <|-- Dog
+  Animal <|-- Cat
+  Person <|-- Vet
+  Animal --> Person : dueño
+  Visit --> "1" Animal : paciente
+  Visit --> Vet : atendida por

@@ -12,3 +12,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [RDFLib/pySHACL](https://github.com/RDFLib/pySHACL/tree/e1967ac1222045f4d66b6bbb61d27a91ac26ca37) | Reports of constraints on RDF | Apache-2.0 |
 | [microsoft/postgres-skills](https://github.com/microsoft/postgres-skills/blob/b10cde4de34568635468280fe3ac6ce4ba9f50e2/plugin/skills/pg-graph/SKILL.md) | Checks when moving a graph | MIT |
 | [unitycatalog/unitycatalog](https://github.com/unitycatalog/unitycatalog/blob/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf/docs/usage/ontology.md) | A learned layer and a certified one, concepts tied to their table, and a load that would empty a source stops | Apache-2.0 |
+| [nemegrod/sirdar-studio](https://github.com/nemegrod/sirdar-studio/tree/3c115784491d826eb8d080c9e70d8f6c31c44bcb) | Showing the model drawn, in an editor that whoever knows the subject can use | Apache-2.0 |

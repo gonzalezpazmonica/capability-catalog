@@ -1,0 +1,110 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "draw-ontology",
+  "version": "1.0.0",
+  "name": "Draw an ontology for whoever knows the subject",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "ontology",
+    "diagram",
+    "mermaid",
+    "owl",
+    "rdf",
+    "visualization",
+    "domain-expert"
+  ],
+  "tool": {
+    "usage": "FILE… [--of CLASS] [--lang CODE] [--page [--things] [--site URL]] [--limit N]",
+    "sample": [
+      "clinic.ttl",
+      "--lang",
+      "es"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Dibujar una ontología para quien conoce el tema",
+      "purpose": "Dibuja una ontología en Turtle o N-Triples para quien conoce el tema y no lee Turtle: como diagrama de Mermaid, o como página web con un enlace que la abre en Sirdar Studio, un editor gratuito en el navegador donde la corrige dibujando y la devuelve en Turtle. Úsala para repasar un modelo con una persona experta, o para poner su imagen en la documentación."
+    }
+  },
+  "sources": [
+    {
+      "name": "nemegrod/sirdar-studio",
+      "url": "https://github.com/nemegrod/sirdar-studio/tree/3c115784491d826eb8d080c9e70d8f6c31c44bcb",
+      "commit": "3c115784491d826eb8d080c9e70d8f6c31c44bcb",
+      "license": "Apache-2.0",
+      "contributes": "The format of the diagram that its link carries. None of its code is here"
+    }
+  ],
+  "family": {
+    "purpose": "Draws an ontology in Turtle or N-Triples for people who know the subject and do not read Turtle: as a Mermaid diagram, or as a web page with a link that opens it in Sirdar Studio, a free editor in the browser where they correct it by drawing and give it back in Turtle. Use it to go over a model with a domain expert, or to put its picture in the documentation (class diagram, OWL, RDF visualisation).",
+    "inputs": [
+      "An ontology in Turtle or N-Triples, of up to some sixty classes, or the class to draw with what is around it"
+    ],
+    "outputs": [
+      "A Mermaid class diagram, or with --page a web page with the link; keep it in a file, because the link is long"
+    ],
+    "exclusions": [
+      "Drawing anything else: use draw-diagrams",
+      "Models that nobody outside may see, with the public site: give --site the address of a copy of your own"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network",
+      "Sending the model to anybody: whoever opens the link does it"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. In the test suite of the W3C for Turtle 1.1 it gets 312 of 313 right; the other one differs in the capitals of a language tag, which RDF takes for the same. Its diagrams were seen drawn with Mermaid 13.0.0. The format of the link was read in the code of Sirdar Studio at commit 3c11578, of 29 December 2026, and a test checks that everything the file says comes back from it; it has not been opened on its site, which refused the browser it was tried from. Measured by its author.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  },
+  "related": [
+    "design-ontology",
+    "check-ontology",
+    "read-ontology",
+    "convert-rdf-xml-to-turtle",
+    "draw-diagrams"
+  ]
+}

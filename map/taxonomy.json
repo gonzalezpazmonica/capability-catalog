@@ -1743,7 +1743,7 @@
    "ai/inference"
   ],
   [
-   "^design-ontology$",
+   "^(design-ontology|check-ontology|read-ontology|draw-ontology|convert-rdf-xml-to-turtle)$",
    "knowledge/ontology"
   ],
   [

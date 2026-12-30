@@ -162,6 +162,7 @@ Repositories worth a look that gave the catalogue nothing to adopt, so that the 
 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | Automated intrusion, Apache-2.0 | Offensive: out of scope |
 | kelvin, exxperts, cube, trufflehog, rscode, t3code, werk, auto-ontology and others of the two lists | Applications and tools | Their skills serve to maintain their own repository, they are test data, or they were already here from the original |
 | [unitycatalog/unitycatalog](https://github.com/unitycatalog/unitycatalog/tree/ontology), branch `ontology` | Data catalogue that serves the meaning of its tables to agents, Apache-2.0 | A server: it holds no skill for whoever uses it. Its two layers, one learned and one certified, went to `design-ontology` |
+| [nemegrod/sirdar-studio](https://github.com/nemegrod/sirdar-studio) | Editor of ontologies drawn on a canvas, in the browser, Apache-2.0 | An application: it holds no `SKILL.md`. The format of its links went to `draw-ontology`, and showing the model drawn to whoever knows the subject, to `design-ontology` |
 | Open Infrastructure Map, QLever, rustworkx, deck.gl, funes, inferrax, Graphiti, rustify, grad, open-factory-spec, Fluree, fastsh, sleepytoken, ontology-driven-observability | Maps, graphs, engines and libraries | Programs, not method: they hold no `SKILL.md` |
 | Libraries and engines such as OpenTripPlanner, VROOM, EPUBCheck, Ace, OpenLineage, pySHACL or JHOVE | Programs, not method | Named in the method that needs them, as an optional route |
 
