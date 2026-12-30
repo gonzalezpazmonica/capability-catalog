@@ -1,0 +1,14 @@
+{
+ "repository": "https://github.com/storytold/effectcraft",
+ "commit": "c2edff5987e95295b69b6b0d1051792c9dec4205",
+ "skills": {
+  "storytold-effectcraft": {"license": "LICENSE-APACHE", "basis": "file", "files": [".opencode/skills/effectcraft/SKILL.md", ".opencode/skills/effectcraft/references/workflow.md", ".opencode/skills/effectcraft/scripts/probe.sh", "LICENSE-APACHE", "NOTICE"]}
+ },
+ "files": {
+  ".opencode/skills/effectcraft/SKILL.md": {"size": 2084, "sha256": "a212fe31b9c913a11b14168b8194c36872416d6d54552eb4fb92dd47576e9ad7"},
+  ".opencode/skills/effectcraft/references/workflow.md": {"size": 3740, "sha256": "735860b1929cfbfe67071cd6d84378fc93908b0a41cdfb9b5a87c931922c59f5"},
+  ".opencode/skills/effectcraft/scripts/probe.sh": {"size": 232, "sha256": "018901e017536d74bf0ffa63cb8c29cd9a0691d477d268b8ca3f791e9b0fc29f", "x": true},
+  "LICENSE-APACHE": {"size": 10351, "sha256": "eb3d7b5485466acbd81f2b496f595ab637d2792e268206b27d99e793bdb67549"},
+  "NOTICE": {"size": 41584, "sha256": "c58ac9346a351aa89bfea9947c1af073b93e6454f0f907b5769a748870e92fbf"}
+ }
+}

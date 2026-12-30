@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tangency-labs",
+ "id": "solidcraft-reporting",
+ "version": "1.0.0",
+ "name": "solidcraft-reporting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/tangency-labs/solidcraft",
+  "commit": "05c1612bab731719edc38c64f1e3af9feb575e78",
+  "path": "skills/solidcraft-reporting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a SolidCraft user says something went wrong - the app crashed or closed, a command failed or gave the wrong shape, a number is off, a design no longer rebuilds, something hangs - and wants it reported or fixed upstream. Turns the problem into a minimal, reproducible bug report with exact steps, a command script, expected and actual results and a screenshot.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/solidcraft-reporting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/solidcraft-reporting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/solidcraft-reporting/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/solidcraft-reporting/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/solidcraft-reporting/SKILL.md"
+ }
+}

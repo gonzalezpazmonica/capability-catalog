@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "isolate-third-party-tool",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "name": "Try a third-party tool without letting it touch yours",
   "kind": "skill",
   "license": "MIT",
@@ -21,16 +21,24 @@
     {
       "name": "The author's experiments",
       "contributes": "Study of isolating an external harness, and containment measured with probes"
+    },
+    {
+      "name": "storytold/craft-launcher",
+      "url": "https://github.com/storytold/craft-launcher/blob/d790c7a1a1cd500c174106efc62ba7129b5437f8/AGENTS.md",
+      "commit": "d790c7a1a1cd500c174106efc62ba7129b5437f8",
+      "path": "AGENTS.md",
+      "license": "MIT OR Apache-2.0",
+      "contributes": "An agent's entry point that refuses to start without a folder to read and another to write, and refuses anything outside them. Cited, nothing copied"
     }
   ],
   "locales": {
     "es": {
       "name": "Probar una herramienta ajena sin que toque lo tuyo",
-      "purpose": "Evalúa e instala un harness, plugin o CLI de terceros en un entorno separado, con inventario de lo que escribe y prueba de que no ha tocado nada más. Úsala antes de instalar agentes, extensiones o instaladores que cambian configuración (isolation, third-party, install, sandbox, supply chain)."
+      "purpose": "Evalúa e instala un harness, plugin, servidor MCP o CLI de terceros en un entorno separado, con inventario de lo que escribe y prueba de que no ha tocado nada más. Úsala antes de instalar agentes, extensiones o instaladores que cambian configuración (isolation, third-party, install, sandbox, supply chain)."
     }
   },
   "family": {
-    "purpose": "Evaluates and installs a third-party harness, plugin or CLI in a separate environment, with an inventory of what it writes and proof that it touched nothing else. Use it before installing agents, extensions or installers that change configuration (isolation, sandbox, supply chain).",
+    "purpose": "Evaluates and installs a third-party harness, plugin, MCP server or CLI in a separate environment, with an inventory of what it writes and proof that it touched nothing else. Use it before installing agents, extensions or installers that change configuration (isolation, sandbox, supply chain).",
     "inputs": [
       "Tool, version and what it is wanted for"
     ],

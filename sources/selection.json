@@ -8668,13 +8668,25 @@
   }
  },
  "tangency-labs/solidcraft": {
-  "commit": "42939542c5e3131494ad8f914bd7d31f060c4d01",
+  "commit": "05c1612bab731719edc38c64f1e3af9feb575e78",
   "license": "Apache-2.0",
   "prefix": "solidcraft",
   "skills": {
    "solidcraft-checking": "skills/solidcraft-checking/SKILL.md",
    "solidcraft-editing": "skills/solidcraft-editing/SKILL.md",
-   "solidcraft-plugins": "skills/solidcraft-plugins/SKILL.md"
+   "solidcraft-plugins": "skills/solidcraft-plugins/SKILL.md",
+   "solidcraft-modeling": "skills/solidcraft-modeling/SKILL.md",
+   "solidcraft-mechanisms": "skills/solidcraft-mechanisms/SKILL.md",
+   "solidcraft-sheetmetal": "skills/solidcraft-sheetmetal/SKILL.md",
+   "solidcraft-reporting": "skills/solidcraft-reporting/SKILL.md"
+  }
+ },
+ "storytold/effectcraft": {
+  "commit": "c2edff5987e95295b69b6b0d1051792c9dec4205",
+  "license": "Apache-2.0",
+  "prefix": "storytold",
+  "skills": {
+   "effectcraft": ".opencode/skills/effectcraft/SKILL.md"
   }
  },
  "google/adk-python": {
