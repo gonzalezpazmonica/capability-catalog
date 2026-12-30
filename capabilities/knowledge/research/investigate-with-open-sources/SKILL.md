@@ -46,6 +46,19 @@ A good source gives a false piece one day. Ten accounts that copy the same post 
 | Document | Who should have issued it, how the genuine ones look, dates and data that can be checked elsewhere |
 | Figure | Who counted, how, and what for |
 
+### Where an image was taken
+
+- **The image wins.** Its metadata, the caption, a tag or where it was posted from are hypotheses, and when they clash with what the image shows, the image wins.
+- **What can be read, then what can be measured:** text, signs and plates first; then the direction of shadows and the skyline against the terrain.
+- **Directions before names.** Work out where a tower stands in the frame before deciding which building of the satellite view it is: naming it is already an interpretation.
+- **The whole list before choosing.** Put every district of the region on the list. A large or famous place does not win for being large or famous.
+- **Precision needs two proofs.** Under about a hundred metres, it takes two independent constraints that cross, or a match on the ground of at least three features that do not change.
+- **Ruling out takes the same as confirming:** something read or computed, not an impression.
+- **A range, if there is no point,** and what information is missing to narrow it.
+- **What was not run is not verified.** A match against the map or street level that was not actually made is written as not verified.
+- **A reverse image search hands the image to that service:** only with images that may leave.
+- **Not to find a person.** A photo of a private person, of their home or with minors is not located to find them: that is section 2.
+
 ## 7. Think against it
 
 Two explanations at least. For each one, what should be seen if it were true, and is not. The one that survives **most attempts to refute it** wins, not the one with most pieces in favour.

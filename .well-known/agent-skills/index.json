@@ -524,7 +524,7 @@
    "type": "skill-md",
    "description": "Answers a question with public information and leaves it proven: limits of law and harm, search plan, capture and preservation, verification of images, accounts and documents, and a report with degrees of confidence. Use it for open source intelligence, OSINT, geolocation, checking a video, following a crisis or due diligence on an organisation. Not for tracking private people.",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/knowledge/research/investigate-with-open-sources/SKILL.md",
-   "digest": "sha256:001e56394e7c596268d2a3d1b3bb6e888edb40f063c566ede5b94e849674ffa7"
+   "digest": "sha256:b6c434fea04e8d9c9b55741b3bfddecbfa180a3d093a9681e02a6c7601575d21"
   },
   {
    "name": "isolate-third-party-tool",
