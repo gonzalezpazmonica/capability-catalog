@@ -1,0 +1,7 @@
+frame.gcode, PrusaSlicer: 2.02 m of 1.75 mm filament, 4.9 cm³, 6.0 g at 1.24 g/cm³ (the file); 34 min by the slicer
+  0.17 of filament at 27.99 a kg (the file), 0.02 of energy, 0.068 kWh at 120 W: 0.19
+  the slicer counted 2.02 m: the same
+hook.gcode, Cura: 0.53 m of 1.75 mm filament (diameter assumed), 1.3 cm³, 1.6 g at 1.27 g/cm³ (--density); 10 min by the slicer
+  0.05 of filament at 30 a kg (--price), 0.01 of energy, 0.020 kWh at 120 W: 0.05
+  the slicer counted 0.53 m: the same
+2 prints: 2.55 m, 7.6 g, 44 min, 0.089 kWh; cost 0.24

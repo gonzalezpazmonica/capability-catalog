@@ -1,0 +1,144 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "repair-household-appliances",
+  "version": "1.0.0",
+  "name": "Repair a household appliance",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "appliance-repair",
+    "household",
+    "guarantee",
+    "safety"
+  ],
+  "related": [
+    "design-electrical-installation",
+    "work-the-trades",
+    "trade-home-appliance-repairer",
+    "keep-machines-running",
+    "first-aid"
+  ],
+  "sources": [
+    {
+      "name": "Legal and commercial guarantees, administracion.gob.es",
+      "url": "https://administracion.gob.es/tu-espacio-europeo/derechos-obligaciones/ciudadanos/consumidores/compraventa/garantias",
+      "license": "Official",
+      "contributes": "Legal guarantee and spare parts in Spain"
+    },
+    {
+      "name": "Royal Decree 58/1988",
+      "url": "https://www.boe.es/eli/es/rd/1988/01/29/58/con",
+      "license": "Official text",
+      "contributes": "Estimate and guarantee of a repair service"
+    },
+    {
+      "name": "European Commission, the ecodesign measures explained",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/qanda_19_5889/QANDA_19_5889_EN.pdf",
+      "license": "Official",
+      "contributes": "Years of spare parts and delivery time"
+    },
+    {
+      "name": "Regulation (EU) 2019/2023, annex II",
+      "url": "https://legislation.gov.uk/eur/2019/2023/annex/II/division/9",
+      "license": "Official text",
+      "contributes": "Information on self-repair in the manual"
+    },
+    {
+      "name": "Directive (EU) 2024/1799",
+      "url": "https://eur-lex.europa.eu/eli/dir/2024/1799/oj/spa",
+      "license": "Official text",
+      "contributes": "Duty to repair after the guarantee"
+    },
+    {
+      "name": "Regulation (EU) 2024/573",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/573/oj",
+      "license": "Official text",
+      "contributes": "Fluorinated refrigerants"
+    },
+    {
+      "name": "US Consumer Product Safety Commission",
+      "url": "https://webarchive.library.unt.edu/eot2008/20081106025159/http://www.cpsc.gov/cpscpub/pubs/5061.html",
+      "license": "Public domain",
+      "contributes": "Electrocution risk of a microwave oven"
+    },
+    {
+      "name": "Comunidad de Madrid, using gas safely",
+      "url": "https://www.comunidad.madrid/servicios/consumo/utilice-gas-seguridad",
+      "license": "Official",
+      "contributes": "What to do on smelling gas"
+    },
+    {
+      "name": "Whirlpool service sheet",
+      "url": "https://www.whirlpool.com/content/dam/global/documents/202109/tech-sheet-w11561751-reva.pdf",
+      "license": "Cited, nothing copied",
+      "contributes": "Restarting by unplugging"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Reparar un electrodoméstico",
+      "purpose": "Averigua por qué falla un electrodoméstico y quién debe arreglarlo, con seguridad y por orden: qué es peligroso y de quién es, la garantía antes de abrir nada, las comprobaciones que puede hacer una persona, el código de error, la pieza y dónde conseguirla, y cuándo llamar. Para una lavadora, lavavajillas, nevera, congelador, secadora, microondas o pequeño electrodoméstico que deja de funcionar, pierde agua o marca una avería (reparar electrodomésticos, lavadora estropeada, la nevera no enfría)."
+    }
+  },
+  "family": {
+    "purpose": "Works out why a household appliance fails and who should mend it, safely and in order: what is dangerous and whose it is, the guarantee before opening anything, the checks a person can make, the error code, the part and where to get it, and when to call. Use it for a washing machine, dishwasher, fridge, freezer, dryer, microwave or small appliance that stops working, leaks or shows a fault (appliance repair, broken washing machine, fridge not cooling).",
+    "inputs": [
+      "The appliance, its model and age, the symptom and the error code",
+      "The receipt, if it is under guarantee"
+    ],
+    "outputs": [
+      "What is wrong or where to look, what the person can check, which part or professional, and the rights that apply"
+    ],
+    "exclusions": [
+      "Opening gas, refrigerant or high-voltage parts",
+      "Wiring the home: use design-electrical-installation"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "There is smoke, fire, a smell of gas, water on the electrics or an electric shock",
+      "The next step opens a gas, refrigerant or high-voltage part",
+      "The appliance is under guarantee and the next step opens it"
+    ],
+    "prohibitions": [
+      "Giving steps to open a microwave oven, a refrigerant circuit or the gas side of an appliance",
+      "Telling the person to reset again a protection that keeps tripping"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "A synthesis of the cited sources, with its legal facts read in them on 30 December 2026. It has not been followed on real failures.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

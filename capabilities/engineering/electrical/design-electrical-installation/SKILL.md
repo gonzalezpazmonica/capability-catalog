@@ -1,6 +1,6 @@
 ---
 name: design-electrical-installation
-description: "Helps to plan loads, circuits, protections and paperwork under Spanish regulations, and to talk to the installer. Use it for renovations, distribution boards, vehicle charging, self-consumption or household faults (REBT, circuit breaker, residual-current device, electrical installation)."
+description: "Helps to plan loads, circuits, protections and paperwork under Spanish regulations, to tell what a person may do at home from what is the installer's, and to talk to the installer. Use it for renovations, distribution boards, vehicle charging, self-consumption, household faults or small jobs at home (REBT, circuit breaker, residual-current device, electrical installation)."
 ---
 
 # Plan a low-voltage electrical installation
@@ -27,11 +27,20 @@ Low-voltage electrotechnical regulation and its technical instructions (REBT, IT
 
 ## Dead working
 
-The five rules applied by qualified staff: disconnect, prevent re-energising, **verify absence of voltage**, earth and short-circuit, and mark off the area. With solar, batteries or a generator there is more than one source: switching off the main may not be enough.
+The five rules applied by qualified staff: disconnect, prevent re-energising, **verify absence of voltage**, earth and short-circuit, and mark off the area. Absence of voltage is verified with a tester that is tried on a point known to be live before and after. With solar, batteries or a generator there is more than one source: switching off the main may not be enough.
 
 ## Household fault, without opening anything
 
 Is it general? Check neighbours and the utility. Does the residual-current device trip? Unplug everything, reset and connect one by one. Does it trip again with nothing connected? Leave it off and call. Do not reset it over and over.
+
+## At home: using it, and working on it
+
+In Spain the regulation leaves building, changing and repairing an installation to a registered installation company (*empresa instaladora*). It asks the owner to keep the installation in good order and not to alter it (REBT, articles 2, 18 and 20).
+
+- **Using it, which is the person's:** plugging in and changing appliances and bulbs; resetting a breaker once its cause is gone; pressing the test button of each residual-current device at least once a month, as the installers' guide for users advises, and seeing it trip; keeping the certificate and the single-line diagram that the installer hands over (article 19).
+- **Working on it, which is the company's:** opening a socket, a switch, a light point, a junction box or the board; adding a circuit or a point; anything that ends in a certificate. The same guide asks users not to repair the installation themselves.
+- **Call without waiting:** a socket or plug that is warm, blackened or loose; a residual-current device that does not trip when tested; a breaker that trips again with nothing connected; a tingle from taps or metal; an old installation without residual-current device or earth.
+- Elsewhere the line between what a householder may do and what needs a qualified person lies somewhere else: find it in the national rules first.
 
 ## Ask the installer for
 

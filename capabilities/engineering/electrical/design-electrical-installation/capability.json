@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "design-electrical-installation",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "name": "Plan a low-voltage electrical installation",
   "kind": "skill",
   "license": "MIT",
@@ -32,21 +32,36 @@
     {
       "name": "The author's notes",
       "contributes": "Limits of network models"
+    },
+    {
+      "name": "REBT, RD 842/2002, consolidated text (BOE)",
+      "url": "https://boe.es/buscar/pdf/2002/BOE-A-2002-18099-consolidado.pdf",
+      "contributes": "Who builds, changes and repairs an installation, and the owner's duties (articles 2, 18, 19 and 20), as amended on 3 April 2025"
+    },
+    {
+      "name": "Installers' guide for users (FENIE)",
+      "url": "https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/baja-tension/Documents/FENIE_Manual_usuario.pdf",
+      "contributes": "Monthly test of the residual-current device; repairs left to an installation company"
+    },
+    {
+      "name": "Fluke, verifying a lockout",
+      "url": "https://www.fluke.com/es-es/informacion/blog/electrica/verificacion-del-estado-de-seguridad-electrica-del-sistema-de-bloqueo-y-etiquetado",
+      "contributes": "Trying the tester on a known live circuit before and after"
     }
   ],
   "locales": {
     "es": {
       "name": "Preparar una instalación eléctrica de baja tensión",
-      "purpose": "Ayuda a prever cargas, circuitos, protecciones y documentación según el reglamento español, y a hablar con el instalador. Úsala para reformas, cuadros, recarga de vehículos, autoconsumo o averías domésticas (electricidad, REBT, cuadro eléctrico, diferencial, magnetotérmico, electrical installation)."
+      "purpose": "Ayuda a prever cargas, circuitos, protecciones y documentación según el reglamento español, a distinguir lo que una persona puede hacer en casa de lo que es del instalador, y a hablar con el instalador. Úsala para reformas, cuadros, recarga de vehículos, autoconsumo, averías domésticas o pequeños trabajos en casa (electricidad, REBT, cuadro eléctrico, diferencial, magnetotérmico, enchufe, electrical installation)."
     }
   },
   "family": {
-    "purpose": "Helps to plan loads, circuits, protections and paperwork under Spanish regulations, and to talk to the installer. Use it for renovations, distribution boards, vehicle charging, self-consumption or household faults (REBT, circuit breaker, residual-current device, electrical installation).",
+    "purpose": "Helps to plan loads, circuits, protections and paperwork under Spanish regulations, to tell what a person may do at home from what is the installer's, and to talk to the installer. Use it for renovations, distribution boards, vehicle charging, self-consumption, household faults or small jobs at home (REBT, circuit breaker, residual-current device, electrical installation).",
     "inputs": [
       "Use, plan, power ratings and state of the installation"
     ],
     "outputs": [
-      "Load and circuit plan, questions for the installer and a checklist"
+      "Load and circuit plan, what the person may do and what is the installer's, questions for the installer and a checklist"
     ],
     "exclusions": [
       "Carrying out work on the installation",
@@ -73,7 +88,8 @@
     ],
     "prohibitions": [
       "Giving instructions for live working",
-      "Recommending bypassing or oversizing a protection"
+      "Recommending bypassing or oversizing a protection",
+      "Giving steps to open a socket, switch, light point or board where the law leaves it to an installation company"
     ]
   },
   "evidence": {
