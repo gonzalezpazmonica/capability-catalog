@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gulmezeren2-byte",
+ "id": "gulmezeren-safety-stock-review",
+ "version": "1.0.0",
+ "name": "safety-stock-review",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gulmezeren2-byte/industrial-engineering-ai-skills",
+  "commit": "2f030e09dac3ea64f536c29e88de4f7103f6b546",
+  "path": "skills/safety-stock-review/SKILL.md"
+ },
+ "family": {
+  "purpose": "Size or audit safety stock with assumption checks - the z*sigma*sqrt(LT) formula plus an empirical stress test of what it actually delivers (cycle service vs fill rate) per variability class. Use when the user mentions safety stock, emniyet stoku, emniyet stoğu, reorder point, service level, stok seviyesi belirleme. Differentiator - refuses to hand back a number without validating the demand-distribution assumptions behind it.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/safety-stock-review/SKILL.md"
+ ],
+ "procedure": [
+  "skills/safety-stock-review/SKILL.md"
+ ],
+ "judgment": [
+  "skills/safety-stock-review/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/safety-stock-review/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/safety-stock-review/SKILL.md"
+ }
+}

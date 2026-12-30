@@ -14837,11 +14837,14 @@
   }
  },
  "davila7/claude-code-templates": {
-  "commit": "fba3ae8cc8ea7f928c7cf916f996f1137fec4f02",
+  "commit": "eddb3e287e83e2bf26e9675e9cc7d918b1475003",
   "license": "MIT",
   "prefix": "davila7",
   "skills": {
-   "post-quantum-cryptography-check": "cli-tool/components/skills/security/post-quantum-cryptography-check/SKILL.md"
+   "post-quantum-cryptography-check": "cli-tool/components/skills/security/post-quantum-cryptography-check/SKILL.md",
+   "readonly-sql-guard": "cli-tool/components/skills/database/readonly-sql-guard/SKILL.md",
+   "mcp-config-guard": "cli-tool/components/skills/security/mcp-config-guard/SKILL.md",
+   "system-prompt-defense-audit": "cli-tool/components/skills/security/system-prompt-defense-audit/SKILL.md"
   }
  },
  "pydantic/skills": {
@@ -14878,6 +14881,40 @@
   "prefix": "moonshine",
   "skills": {
    "moonshine-voice": ".agents/skills/moonshine-voice/SKILL.md"
+  }
+ },
+ "gulmezeren2-byte/industrial-engineering-ai-skills": {
+  "commit": "2f030e09dac3ea64f536c29e88de4f7103f6b546",
+  "license": "MIT",
+  "prefix": "gulmezeren",
+  "skills": {
+   "using-ops-method": "skills/using-ops-method/SKILL.md",
+   "otif-analysis": "skills/otif-analysis/SKILL.md",
+   "forecast-accuracy-review": "skills/forecast-accuracy-review/SKILL.md",
+   "abc-xyz-segmentation": "skills/abc-xyz-segmentation/SKILL.md",
+   "safety-stock-review": "skills/safety-stock-review/SKILL.md",
+   "root-cause-pareto": "skills/root-cause-pareto/SKILL.md",
+   "weekly-ops-report": "skills/weekly-ops-report/SKILL.md"
+  }
+ },
+ "trevhud/rote": {
+  "commit": "69ce39542ed80f2800bf3a38f493b318476e4ed8",
+  "license": "Apache-2.0",
+  "prefix": "rote",
+  "skills": {
+   "rote-compile": "skills/rote-compile/SKILL.md",
+   "setup": "plugin/skills/setup/SKILL.md",
+   "cli-compile": "plugin/skills/compile/SKILL.md",
+   "implement": "plugin/skills/implement/SKILL.md",
+   "serve": "plugin/skills/serve/SKILL.md"
+  }
+ },
+ "salemalem/npmscan-mcp-plugin": {
+  "commit": "3bc47705a70fa421e79538426ce835adf706ee0d",
+  "license": "MIT",
+  "prefix": "npmscan",
+  "skills": {
+   "npm-supply-chain-check": "outreach/skill-contrib/npm-supply-chain-check/SKILL.md"
   }
  }
 }

@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trevhud",
+ "id": "rote-cli-compile",
+ "version": "1.0.0",
+ "name": "cli-compile",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/trevhud/rote",
+  "commit": "69ce39542ed80f2800bf3a38f493b318476e4ed8",
+  "path": "plugin/skills/compile/SKILL.md"
+ },
+ "family": {
+  "purpose": "Compile an Anthropic-style skill — a directory with a SKILL.md and optional references/ — into a deterministic, runnable workflow via the rote CLI. Use when the user says \"compile this skill\", \"graduate this skill\" (the retired name for the same operation), \"make this skill deterministic\", \"make this skill faster/cheaper\", \"turn this skill into a workflow\", \"turn this skill into code\", \"harden this skill for production\", or complains that a skill is slow, expensive, or unreliable as a background job. Output: a pipeline.yaml IR, extracted code modules, typed LLM-judge signatures, and a compiled skill (the default) or runtime code for DBOS (Python or TypeScript), Temporal, Cloudflare Workflows, Inngest, or a plain Python script.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/compile/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/compile/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/compile/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-anthropic-api-key",
+   "description": "Environment variable `ANTHROPIC_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Tells you to download a program from the Internet and run it as it is that day: it may have changed since it was read here."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/compile/SKILL.md"
+  },
+  {
+   "concept": "env-anthropic-api-key",
+   "resolved_by": "requirement:env-anthropic-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/compile/SKILL.md"
+ }
+}

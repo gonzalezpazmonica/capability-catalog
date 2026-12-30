@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gulmezeren2-byte",
+ "id": "gulmezeren-forecast-accuracy-review",
+ "version": "1.0.0",
+ "name": "forecast-accuracy-review",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gulmezeren2-byte/industrial-engineering-ai-skills",
+  "commit": "2f030e09dac3ea64f536c29e88de4f7103f6b546",
+  "path": "skills/forecast-accuracy-review/SKILL.md"
+ },
+ "family": {
+  "purpose": "Evaluate demand-forecast quality honestly - WMAPE, bias and Forecast Value Added against a naive benchmark over a rolling-origin backtest. Use when the user mentions forecast accuracy, MAPE, demand planning performance, tahmin doğruluğu, talep tahmini, or asks whether a forecasting process or tool is worth it. Differentiator - judges the process (value added vs doing nothing), not just the model.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/forecast-accuracy-review/SKILL.md"
+ ],
+ "procedure": [
+  "skills/forecast-accuracy-review/SKILL.md"
+ ],
+ "judgment": [
+  "skills/forecast-accuracy-review/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/forecast-accuracy-review/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/forecast-accuracy-review/SKILL.md"
+ }
+}

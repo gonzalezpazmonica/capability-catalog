@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "salemalem",
+ "id": "npmscan-npm-supply-chain-check",
+ "version": "1.0.0",
+ "name": "npm-supply-chain-check",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/salemalem/npmscan-mcp-plugin",
+  "commit": "3bc47705a70fa421e79538426ce835adf706ee0d",
+  "path": "outreach/skill-contrib/npm-supply-chain-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Check whether an npm package is safe to install before adding or upgrading it — known malware, vulnerabilities for the exact version, recent publisher or maintainer changes (the account-takeover pattern behind ua-parser-js, event-stream and the 2025 chalk/debug compromise), missing or mismatched publish provenance, install scripts, and typosquat names. Use when the user or the agent is about to run npm/pnpm/yarn/bun install or add a dependency, asks \"is X safe,\" \"was X compromised,\" \"can I trust this package,\" or names a package that looks suspicious. Works with plain npm and curl; uses the free npmscan MCP server for deeper checks when it is connected.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "outreach/skill-contrib/npm-supply-chain-check/SKILL.md"
+ ],
+ "procedure": [
+  "outreach/skill-contrib/npm-supply-chain-check/SKILL.md"
+ ],
+ "judgment": [
+  "outreach/skill-contrib/npm-supply-chain-check/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "outreach/skill-contrib/npm-supply-chain-check/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "outreach/skill-contrib/npm-supply-chain-check/SKILL.md"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "repository": "https://github.com/gulmezeren2-byte/industrial-engineering-ai-skills",
+ "commit": "2f030e09dac3ea64f536c29e88de4f7103f6b546",
+ "skills": {
+  "gulmezeren-abc-xyz-segmentation": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/abc-xyz-segmentation/SKILL.md"]},
+  "gulmezeren-forecast-accuracy-review": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/forecast-accuracy-review/SKILL.md"]},
+  "gulmezeren-otif-analysis": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/otif-analysis/SKILL.md"]},
+  "gulmezeren-root-cause-pareto": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/root-cause-pareto/SKILL.md"]},
+  "gulmezeren-safety-stock-review": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/safety-stock-review/SKILL.md"]},
+  "gulmezeren-using-ops-method": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/using-ops-method/SKILL.md"]},
+  "gulmezeren-weekly-ops-report": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/weekly-ops-report/SKILL.md"]}
+ },
+ "files": {
+  "LICENSE": {"size": 1069, "sha256": "38bd254d0ea6ee074b6f84d03ce3a05e6e30b9b8de6cdd9795f4df5d3db3de2c"},
+  "skills/abc-xyz-segmentation/SKILL.md": {"size": 3245, "sha256": "54edcc36631c0ec07aff5cf02c098596e189922ea206630fad8c578c54fd5dd8"},
+  "skills/forecast-accuracy-review/SKILL.md": {"size": 3288, "sha256": "bb05190b66f117418c3459d5e459702dcd01018e6524b29400a815142583e74c"},
+  "skills/otif-analysis/SKILL.md": {"size": 3649, "sha256": "03ef21e4d6aa57f072f00a8b851acde7a81005c305e540c3404649cdfc015d89"},
+  "skills/root-cause-pareto/SKILL.md": {"size": 2920, "sha256": "eb1a9fc2ebcb6b800247e7a51514effd7e0e823d7eef2c78d3a9f0c36675a8cc"},
+  "skills/safety-stock-review/SKILL.md": {"size": 3229, "sha256": "e2aaff56269fde61efda30fe54f72c5fd2fd853d5d8c5bc80219cf2e143feb70"},
+  "skills/using-ops-method/SKILL.md": {"size": 4126, "sha256": "1f07e3151606fd40b39f5baf0e07b9ac2203033dd275c8b994d3a6c09f75e0e4"},
+  "skills/weekly-ops-report/SKILL.md": {"size": 3198, "sha256": "7e40ad8e45db8493290b8ea0577457ffc5c367531ae834d44d9f4f9f6e5c10fe"}
+ }
+}

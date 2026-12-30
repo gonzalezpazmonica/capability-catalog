@@ -1,0 +1,11 @@
+{
+ "repository": "https://github.com/salemalem/npmscan-mcp-plugin",
+ "commit": "3bc47705a70fa421e79538426ce835adf706ee0d",
+ "skills": {
+  "npmscan-npm-supply-chain-check": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "outreach/skill-contrib/npm-supply-chain-check/SKILL.md"]}
+ },
+ "files": {
+  "LICENSE": {"size": 1070, "sha256": "d75836d73f7580e71a9a05db49f1b73ce427aeac4d77817a28d183248387a0e9"},
+  "outreach/skill-contrib/npm-supply-chain-check/SKILL.md": {"size": 10240, "sha256": "ad722099f265d9972f1ca183009633bf98cd386b013b411834bed5005b2648f3"}
+ }
+}

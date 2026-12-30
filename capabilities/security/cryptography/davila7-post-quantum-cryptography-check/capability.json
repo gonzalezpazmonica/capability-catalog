@@ -8,7 +8,7 @@
  "license": "MIT",
  "origin": {
   "repository": "https://github.com/davila7/claude-code-templates",
-  "commit": "fba3ae8cc8ea7f928c7cf916f996f1137fec4f02",
+  "commit": "eddb3e287e83e2bf26e9675e9cc7d918b1475003",
   "path": "cli-tool/components/skills/security/post-quantum-cryptography-check/SKILL.md"
  },
  "family": {
