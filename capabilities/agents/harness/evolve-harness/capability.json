@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "evolve-harness",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "name": "Evolve the harness",
   "kind": "skill",
   "license": "MIT",
@@ -65,6 +65,13 @@
       "name": "Bayesian-Agent (arXiv 2606.08348)",
       "url": "https://arxiv.org/abs/2606.08348",
       "contributes": "Only verified results count as evidence, and the figures stay out of the context"
+    },
+    {
+      "name": "google-research/harness2",
+      "url": "https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191",
+      "commit": "6868817518876de8fd170c6a8354daca273b6191",
+      "license": "Apache-2.0",
+      "contributes": "Several variants tried on the same task and judged by what each produced; a failure repeated across runs against noise in one; confounded changes; lessons written as a situation and an operation. Cited, nothing copied"
     }
   ],
   "locales": {

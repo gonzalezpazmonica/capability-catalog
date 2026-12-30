@@ -36,6 +36,19 @@ If the choice of a job is a close call, it shows the alternatives. You understan
 5. **Compare with the previous version** on cases not used to design the change. If the result is unclear, the previous one stays.
 6. **A person promotes it.** Figures may lower or stop something. They never grant.
 
+### Several candidates on the same task
+
+When trying is cheap, run the unchanged harness more than once and two or three variants once each, in copies, and compare:
+
+- **Judge what each run produced** against what was asked, not only how it went. A rule that was ignored, or a method never loaded, changed nothing.
+- **A failure in every run of the unchanged harness is real**; one in a single run is noise, and a change aimed at it fits that sample.
+- **One run per variant is weak evidence.** A change earns its place when a precise moment of a run shows it working.
+- **The downside weighs as much as the upside.** A variant whose run delivered nothing is unsafe until shown otherwise.
+- **Variants written by the same model share its biases:** their agreement is support, not independent proof.
+- **Keeping the unchanged harness is a valid result.**
+
+Write what each change did: helped, hurt, no effect, or **confounded** when several things changed at once or a single run is all there is. A lesson that rests only on confounded rows is a guess. Write the lesson as the shape of the situation where it applies and the operation on a named part of the harness: neither "be thorough" nor this task's facts. That a variant was chosen does not prove that any one of its changes helped.
+
 ## What never evolves by itself
 
 Permissions, security controls, the tests that judge the change and the person's data. If the goal needs more authority, stop and ask for it.
