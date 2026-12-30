@@ -238,9 +238,9 @@ def slate(job, avoid, seen, said=None, field=()):
     """(candidates, whether the first one needs no judgement, why). The program finds; it does not judge.
 
     It decides alone only when two signals that do not look at each other, the words and the meaning, put the same one
-    first, well ahead of the next. Over 493 labelled requests that was right 85 times in 100; the rest of the time the
-    first one was right in fewer than half, and yet the right one was in sight. There, whoever reads the task chooses:
-    a line per candidate costs less than loading a method that does not serve.
+    first, well ahead of the next. Over the labelled queries of tests/data/queries.json that was right 9 times in 10; the
+    rest of the time the first one was right in 6, and a right one was in sight in 8 (tests/measure_evolve.py counts it).
+    There, whoever reads the task chooses: a line per candidate costs less than loading a method that does not serve.
     """
     if intent.idle(job):
         return [], False, "nothing to start"
