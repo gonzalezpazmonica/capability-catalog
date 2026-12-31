@@ -33,7 +33,7 @@
     {
       "name": "Unicode Standard Annex #15, Unicode Normalization Forms",
       "url": "https://unicode.org/reports/tr15/",
-      "contributes": "Each reference is written in the same form, NFC, before comparing",
+      "contributes": "The forms NFC and NFKC: a reference is written in one of them before comparing only if its rule says so",
       "license": "Cited, nothing copied"
     },
     {
