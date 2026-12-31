@@ -2,7 +2,7 @@
  "profile": "octp/0.2-draft",
  "publisher": "gonzalezpazmonica",
  "id": "claim-unemployment-or-sick-pay-in-spain",
- "version": "1.0.0",
+ "version": "1.0.1",
  "name": "Claim unemployment or sick pay in Spain",
  "kind": "skill",
  "license": "MIT",

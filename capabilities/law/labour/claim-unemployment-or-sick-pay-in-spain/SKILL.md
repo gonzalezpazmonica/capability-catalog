@@ -17,7 +17,7 @@ The person must (LGSS art. 266):
 - not have reached the ordinary retirement age, with exceptions;
 - be registered as a job seeker.
 
-**Legal unemployment** (art. 267.1.a) follows a dismissal of any kind, the end of a fixed-term or training contract that the worker did not end, or the death, retirement or incapacity of an individual employer. Resigning counts only in the cases of arts. 40, 41.3, 49.1.m and 50 of the Workers' Statute: a move to another place, a substantial change of conditions, a victim of gender violence forced to leave the job, or a serious breach by the employer. A dismissal counts on its own, and challenging it in court does not stop the benefit (art. 268.4).
+**Legal unemployment** (art. 267.1.a) follows a dismissal of any kind, the end of a fixed-term or training contract that the worker did not end, or the death, retirement or incapacity of an individual employer. Resigning counts only in the cases of arts. 40, 41.3, 49.1.m and 50 of the Workers' Statute: a move to another place, a substantial change of conditions, a worker who has to leave the job because she is a victim of gender or sexual violence, or a serious breach by the employer. A dismissal counts on its own, and challenging it in court does not stop the benefit (art. 268.4).
 
 ## 2. Apply within fifteen working days
 
