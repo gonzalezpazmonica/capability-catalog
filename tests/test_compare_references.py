@@ -26,7 +26,8 @@ KEPT = {"case": {"keep": ["case"]}, "spaces": {"keep": ["spaces"]}, "separators"
 # The rows of that table in the README: two texts and what the rule says besides naming nothing
 ROWS = {"capital letters": ("ab1", "AB1", None), "a space inside": ("A B1", "AB1", None), "a separator": ("A-B1", "AB1", None),
         "a zero in front": ("X07", "X7", None), "a space at one end": ("AB1 ", "AB1", None), "\u00df for ss": ("\u00df1", "ss1", None),
-        "another form, no `unicode`": ("\ufb011", "fi1", None), "another form, `unicode: NFC`": ("\uff211", "A1", "NFC")}
+        "another form, no `unicode`": ("\ufb011", "fi1", None), "another form, `unicode: NFC`": ("\uff211", "A1", "NFC"),
+        "a sign that `unicode: NFKC` rewrites": ("AB\u00b41", "AB1", "NFKC"), "a letter": ("AB\u00f1", "AB", None)}
 
 
 def judged(left, right, **change):
@@ -322,6 +323,40 @@ class Tests(unittest.TestCase):
         for change in ({"ignore": []}, {"ignore": ["case"]}, {"ignore": [], "keep": ["case"]}):
             with self.subTest(change):
                 self.assertEqual(judged("\u24b61", "1", **{"keep": [], "unnamed": "count", **change}), ("review", "unnamed-difference"))
+
+    def test_a_sign_that_a_form_rewrites_is_still_a_sign_nobody_named(self):
+        # NFKC writes the acute accent \u00b4 as a space and a mark, and NFC writes some musical signs as a sign and marks.
+        # Every sign of Unicode that a form rewrites without a letter or a digit is tried, so a new one is tried as well
+        wrong, tried = [], {"NFC": 0, "NFKC": 0}
+        for c in map(chr, range(sys.maxunicode + 1)):
+            if unicodedata.category(c)[0] not in "PSZ":
+                continue
+            for uni in tried:
+                wrote = unicodedata.normalize(uni, c)
+                if wrote == c or any(x.isalnum() for x in wrote):  # with letters or digits, the texts do differ
+                    continue
+                tried[uni] += 1
+                for ignore in ([], ["spaces"], ["case"], ["case", "spaces"]):
+                    for left, right in ((f"AB{c}17", "AB17"), (f"A{c}1", "A1"), (f"A{c}B{c}1", "AB1"), (f"1{c}05", "105")):
+                        if judged(left, right, ignore=ignore, keep=[], unnamed="count", unicode=uni)[0] == "different":
+                            wrong.append((f"U+{ord(c):04X}", uni, ignore, left == f"AB{c}17"))
+        self.assertGreater(min(tried.values()), 10)
+        self.assertEqual((len(wrong), wrong[:5]), (0, []))
+
+    def test_a_rewritten_sign_counts_once_the_rule_keeps_what_it_is_written_as(self):
+        rule = {**BASE, "ignore": [], "keep": [], "unnamed": "count", "unicode": "NFKC"}
+        answer, _, reason, about = TOOL.judge([rule], "A", "v1", "AB\u00b417", "AB17", "2026-12-30")
+        self.assertEqual((answer, reason, about), ("review", "unnamed-difference", [" ", "\u0301"]))
+        self.assertEqual(judged("AB\u00b417", "AB17", ignore=[], keep=["spaces", "\u0301"], unnamed="count", unicode="NFKC"), COUNTED)
+
+    def test_an_unnamed_letter_or_mark_counts(self):
+        # They are not separators: with `unnamed: count` they set two references apart, and the guide says so
+        for left, right, uni in (("AB\u00f1", "AB", None), ("e\u03011", "e1", "none")):
+            with self.subTest(left=left):
+                self.assertEqual(judged(left, right, ignore=[], keep=[], unnamed="count", unicode=uni)[0], "different")
+                self.assertEqual(judged(left, right, ignore=[], keep=[], unnamed="review", unicode=uni), NOT_COVERED)
+        guide = (HERE / "README.md").read_text("utf-8")
+        self.assertIn("A letter, a digit or a mark is not a separator: with `unnamed: count` it counts though the rule does not name it", guide)
 
     def test_the_card_states_the_rule_of_what_may_make_two_texts_the_same(self):
         limits = json.loads((HERE / "capability.json").read_text("utf-8"))["limits"]
