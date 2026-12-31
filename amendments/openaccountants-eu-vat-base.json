@@ -23,12 +23,12 @@
   }
  ],
  "seal": {
-  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
   "changes": "5054d85e1e09e5a4bafbdfdf75bd5846eef689f0831faf9258ff6b4d201c98f8",
   "files": {
    "agent-skills/eu-vat-base/SKILL.md": {
     "was": "3cceb1853a73a76c8cc94f94ad39dffc526a167a4f16b0a60304bd6ac191692d",
-    "is": "d483e32a2d496bd57995efcd4c2706470b3398f75d3b90599fdab88f7cbbff25",
+    "is": "343be4efdbc5968d02a75ef4f4c3da156ee995e6cc801ee18c563988334d2b29",
     "size": 52067
    }
   }

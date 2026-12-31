@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "check-law-in-force",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "name": "Check the law in force",
   "kind": "skill",
   "license": "MIT",
@@ -47,6 +47,22 @@
       "commit": "14a938a8a5c64a509828e4c48ad78ee9deef212e",
       "license": "EUPL-1.2",
       "contributes": "Versions of terms by source and date"
+    },
+    {
+      "name": "matematicsolutions/es-eli-mcp",
+      "url": "https://github.com/matematicsolutions/es-eli-mcp/blob/c8a19be7423d647d337aefea38e4323a3d87806c/README.md",
+      "commit": "c8a19be7423d647d337aefea38e4323a3d87806c",
+      "path": "README.md",
+      "license": "Apache-2.0",
+      "contributes": "Rulings of the Constitutional Court, DGT and TEAC doctrine and AEPD resolutions over MCP, each with its official link"
+    },
+    {
+      "name": "jllfontan-bot/consulta-boletines-oficiales-mcp",
+      "url": "https://github.com/jllfontan-bot/consulta-boletines-oficiales-mcp/blob/648c5e5bc6e05d6bc68acceca43e20c44530975b/README.md",
+      "commit": "648c5e5bc6e05d6bc68acceca43e20c44530975b",
+      "path": "README.md",
+      "license": "EUPL-1.2 OR AGPL-3.0-only",
+      "contributes": "Checking every citation of a brief at once, and the gazette of the Basque Country"
     }
   ],
   "locales": {
@@ -86,6 +102,20 @@
         "does": "brings the text as it stands today, with its changes",
         "instead_of": "quoting an article from memory",
         "checks": "its date of consolidation is later than the last amendment"
+      },
+      {
+        "name": "citations of a brief",
+        "run": "boe_verificar_escrito, a tool of the consulta-boletines-oficiales MCP server (node server/index.js)",
+        "does": "checks every citation of a pasted brief: whether the rule exists, whether it is in force and whether the article exists",
+        "instead_of": "checking the citations one by one",
+        "checks": "each citation comes back with its BOE identifier and its state"
+      },
+      {
+        "name": "rulings and doctrine",
+        "run": "uvx es-eli-mcp  # MCP server: es_get_text, es_search_constitutional, es_search_tax_rulings, es_search_teac_doctrine, es_search_aepd_resolutions",
+        "does": "brings consolidated text, Constitutional Court rulings, DGT tax rulings, TEAC doctrine and AEPD resolutions",
+        "instead_of": "searching each official site by hand",
+        "checks": "every answer carries a source_url that opens the official page"
       }
     ],
     "model_for": "which rule applies to the case, and how it is read"

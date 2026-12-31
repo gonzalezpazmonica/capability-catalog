@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-gi-spain-tax-residence",
+ "version": "1.0.0",
+ "name": "gi-spain-tax-residence",
+ "kind": "skill",
+ "license": "LicenseRef-OA-Guide-License-2.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
+  "path": "agent-skills/gi-spain-tax-residence/SKILL.md"
+ },
+ "family": {
+  "purpose": "Assess Gibraltar–Spain tax-residence conflicts under the 2019 agreement in force from March 2021, using individual overnight, family, home and asset tests, relocation rules and entity residence triggers. Covers historical corporate exceptions, evidence needs, domestic double-tax relief and administrative cooperation. Use for a move between Spain and Gibraltar, a cross-border worker, or a Gibraltar entity with Spanish management, owners, assets or income. Includes conditional arithmetic checks and separates treaty rules from official guidance discrepancies. This source-cited draft does not compute Spanish tax, certify historic exception eligibility or replace domestic residence and filing analysis. Independent review remains pending.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/gi-spain-tax-residence/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/gi-spain-tax-residence/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/gi-spain-tax-residence/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): gi-foreign-tax-relief.md."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser. Not open source: its texts are free for your own taxes, as a reference for professionals, for study and inside organisations of up to five people. Internal use in a larger one, or inside a product, needs a paid licence from the author. Read the terms before using it."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/gi-spain-tax-residence/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/gi-spain-tax-residence/SKILL.md"
+ }
+}

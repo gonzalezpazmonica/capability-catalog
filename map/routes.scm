@@ -412,6 +412,7 @@ stripe-best-practices: charge by card, stripe, payment gateway; cobrar con tarje
 write-an-expert-report: expert witness report, the court has appointed me as an expert, expert opinion for the trial, reply to the other side's expert; informe pericial, me han nombrado perito, dictamen para el juicio, contestar al perito contrario
 
 # law/general
+spanish-law-clinica-juridica-intake: a new client at the legal clinic, the university law clinic takes a case; un cliente nuevo en la clínica jurídica, la clínica jurídica de la facultad recibe un caso
 check-law-in-force: which law, is it still in force, is it legal, official gazette, applicable regulation, legal deadline, how long do I have to appeal, am I allowed to do this; qué ley, sigue vigente, es legal, boe, artículo, normativa aplicable, plazo legal, cuánto tiempo tengo para recurrir, puedo hacer esto legalmente
 write-to-a-client-about-their-case: tell my client that we lost, explain to a client what they can do, the client does not understand my letters, write the engagement letter, tell a client the risks of going to court; decirle a mi cliente que hemos perdido, explicar a un cliente qué puede hacer, el cliente no entiende mis cartas, redactar la hoja de encargo, contar a un cliente los riesgos de ir a juicio
 
@@ -718,6 +719,7 @@ hermes-apple-reminders: put a reminder on my iphone, reminders of the mac; ponme
 hermes-apple-notes: write it down in the notes app of my mac; apúntalo en las notas del mac
 
 # education/learning
+spanish-law-estudiante-derecho-oposiciones: I am preparing for the exams to become a judge or a notary in Spain, a topic of the oposiciones; preparo oposiciones a judicatura o a notarías, un tema de las oposiciones
 hodios-prepare-driving-theory-test: theory test for the driving licence; examen teórico de conducir, sacarse el carné
 hodios-prepare-oral-exam: oral exam; preparar un examen oral
 supervise-a-thesis: my phd student is not writing, give feedback on a dissertation chapter, prepare a student for the viva, first meeting with a thesis student, a master's student is behind; mi doctorando no escribe, comentar un capítulo de tesis, preparar a un alumno para la defensa, primera reunión con una tesista, un alumno de tfm va retrasado, cómo dirijo un tfg

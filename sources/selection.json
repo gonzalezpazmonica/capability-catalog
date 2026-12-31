@@ -3300,7 +3300,19 @@
    "propiedad-intelectual-revisor-clausulas-pi": "propiedad-intelectual/skills/clausulas/SKILL.md",
    "propiedad-intelectual-portfolio-pi": "propiedad-intelectual/skills/portfolio/SKILL.md",
    "societario-extraccion-incidencias-dd": "societario/skills/extraccion-incidencias/SKILL.md",
-   "propiedad-intelectual-busqueda-marca": "propiedad-intelectual/skills/busqueda-marca/SKILL.md"
+   "propiedad-intelectual-busqueda-marca": "propiedad-intelectual/skills/busqueda-marca/SKILL.md",
+   "clinica-juridica-carta": "clinica-juridica/skills/carta/SKILL.md",
+   "clinica-juridica-intake": "clinica-juridica/skills/intake/SKILL.md",
+   "clinica-juridica-investigacion": "clinica-juridica/skills/investigacion/SKILL.md",
+   "clinica-juridica-memo": "clinica-juridica/skills/memo/SKILL.md",
+   "clinica-juridica-plazos": "clinica-juridica/skills/plazos/SKILL.md",
+   "estudiante-derecho-acceso": "estudiante-derecho/skills/acceso/SKILL.md",
+   "estudiante-derecho-esquema": "estudiante-derecho/skills/esquema/SKILL.md",
+   "estudiante-derecho-fichas": "estudiante-derecho/skills/fichas/SKILL.md",
+   "estudiante-derecho-irac": "estudiante-derecho/skills/irac/SKILL.md",
+   "estudiante-derecho-oposiciones": "estudiante-derecho/skills/oposiciones/SKILL.md",
+   "estudiante-derecho-plan": "estudiante-derecho/skills/plan/SKILL.md",
+   "estudiante-derecho-socratico": "estudiante-derecho/skills/socratico/SKILL.md"
   },
   "notice": "Concerns law. Rules and case law change: check the text in force at the official source before using it. It does not replace a lawyer. A reader reports wrong deadlines, amounts or articles in about three of every four texts of this source. The ones checked so far are corrected and marked: check any other at boe.es before you give it."
  },
@@ -6245,7 +6257,7 @@
   ]
  },
  "openaccountants/openaccountants": {
-  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
   "license": "LicenseRef-OA-Guide-License-2.0",
   "skills": {
    "es-beckham": "agent-skills/es-beckham/SKILL.md",
@@ -6305,11 +6317,14 @@
    "es-foral-income-tax-foreign-assignment": "agent-skills/es-foral-income-tax-foreign-assignment/SKILL.md",
    "es-foral-income-tax-investment-credits": "agent-skills/es-foral-income-tax-investment-credits/SKILL.md",
    "es-irpf-deductions-comunitat-valenciana": "agent-skills/es-irpf-deductions-comunitat-valenciana/SKILL.md",
-   "es-foral-corporate-tax-extraordinary-profit-surcharge": "agent-skills/es-foral-corporate-tax-extraordinary-profit-surcharge/SKILL.md"
+   "es-foral-corporate-tax-extraordinary-profit-surcharge": "agent-skills/es-foral-corporate-tax-extraordinary-profit-surcharge/SKILL.md",
+   "gi-spain-tax-residence": "agent-skills/gi-spain-tax-residence/SKILL.md",
+   "spain-tax-optimization": "agent-skills/spain-tax-optimization/SKILL.md"
   },
   "notice": "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser.",
   "unresolved": [
-   "es-irpf-deductions"
+   "es-irpf-deductions",
+   "gi-spain-tax-residence"
   ],
   "terms": {
    "licence": "LicenseRef-OA-Guide-License-2.0",

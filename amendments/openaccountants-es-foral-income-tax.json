@@ -17,12 +17,12 @@
   }
  ],
  "seal": {
-  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
   "changes": "a31d9269c6967854becd456aa03ab781d79e7aad1dfeb3f95c54733877f9aa6e",
   "files": {
    "agent-skills/es-foral-income-tax/SKILL.md": {
     "was": "d2090044b7c2d7b4900ffd057d638afc004de10a9a85a0ddbb88361f52890c0e",
-    "is": "7e1763296ade1aa9edd70cc53b76769291948a83f3a143eb5ab70429397599e2",
+    "is": "a4c2e8ce3b4adbc75bf541e816bf5a8dca74b9629d71611e01e5d22cf8773fad",
     "size": 82452
    }
   }

@@ -10,12 +10,12 @@
   }
  ],
  "seal": {
-  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
   "changes": "3168498120655215207e0590170d85785ebcef4ed8f57fdc082d5e8fe50188b9",
   "files": {
    "agent-skills/es-vat-return/SKILL.md": {
     "was": "0497dd6619f8d76d80428810d9f3ba38808176bbe4b8b66ade0cabcc5a04b517",
-    "is": "181a70e4b8f7c9fd700e2795e79924b2b71f618718e5da4ba9cb75133d8f13d6",
+    "is": "5347e97581e9b108870c61b295b06e8813e339f336ef92ea3361b7acd61b29d6",
     "size": 104118
    }
   }

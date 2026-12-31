@@ -153,7 +153,7 @@
    "type": "skill-md",
    "description": "Finds the applicable rule, its text in force on the date that matters and its changes, in the BOE, EUR-Lex and regional gazettes, and cites the exact article. Use it before answering about laws, deadlines, rates or obligations in Spain or the EU (legislation, regulation).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/law/general/check-law-in-force/SKILL.md",
-   "digest": "sha256:5597f40a26f8d6e9aa5db2a709ef3633cd9ee28238624132229cfb1cc69874b2"
+   "digest": "sha256:fdbd6be2122b13232d9026e9fcc7ea810cccc100e9ca4e48f992277e05e244c7"
   },
   {
    "name": "choose-specification-standard",

@@ -10,12 +10,12 @@
   }
  ],
  "seal": {
-  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
   "changes": "fedfeca72b3f3485b020ae8a2b644697ce543073bd368e0f1e516d94d602b255",
   "files": {
    "agent-skills/es-irpf-deductions-canarias/SKILL.md": {
     "was": "a888dea53bdf78ea60bc2c2def33931e7061cb2c62b96d1b3d3c15fef5dda117",
-    "is": "cb01e97fec3ecdb4dd17c9719c10cadd6d7da47e33d8f61c3bfdb427f45313f9",
+    "is": "031c093cc50a90a8de30298236dca7188247e3d64c520ceb8601afa026ec42e1",
     "size": 57077
    }
   }

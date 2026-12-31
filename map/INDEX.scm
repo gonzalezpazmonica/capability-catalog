@@ -1,5 +1,5 @@
 # Capability map
-> acccacd0d14a | 12043 Capabilities | next: map/<domain>.scm
+> a9bb3c176b2e | 12057 Capabilities | next: map/<domain>.scm
 
 software (858) — Write, change, review or understand code
 testing (392) — Decide what to test, write tests or judge a test suite
@@ -14,9 +14,9 @@ knowledge (177) — Investigate, organise or keep knowledge
 content (681) — Write, present, draw, or produce audio and video
 design (609) — Interfaces, scenes and games
 business (1548) — Run, fund, sell or grow an organisation
-law (628) — Rules, contracts, personal data and taxes
+law (635) — Rules, contracts, personal data and taxes
 people (189) — Hire, support, develop or look after people
-education (383) — Prepare, teach or assess learning
+education (390) — Prepare, teach or assess learning
 science (868) — Prove, compute, experiment or find scientific evidence
 engineering (742) — Circuits, devices, machines, energy and robots
 life (261) — Someone is in danger, or it is about home, family, money, travel or free time
