@@ -15351,5 +15351,27 @@
    "build-apps": "skills/nsh/SKILL.md",
    "design-guides": "skills/nsh-design-guides/SKILL.md"
   }
+ },
+ "anomalyco/blood": {
+  "commit": "3acea56cbbdad58cfe9e2448a6cac6c38a67c2a9",
+  "license": "MIT",
+  "prefix": "blood",
+  "notices": {
+   "language": "Blood is pre-alpha, with no backward compatibility before 1.0; this text follows the syntax of v0.0.28. Its cryptography and TLS are not audited, and its ownership checker still accepts some unsafe programs. Installing the compiler is an installation: ask first."
+  },
+  "skills": {
+   "language": "skills/blood/SKILL.md"
+  }
+ },
+ "AirsupHQ/factory-skill": {
+  "commit": "9fde7554e6a30e77ea1008dec08f2ba8d8d37f27",
+  "license": "MIT",
+  "prefix": "airsup",
+  "notices": {
+   "factory": "A model to reason about a line, not an engineering design: its cycle times are typical values of each process unless the plant gives its own, and an industrial engineer checks it before anyone decides on it. It needs Node; the screenshot also needs Playwright. A factory takes 10 to 25 minutes."
+  },
+  "skills": {
+   "factory": "SKILL.md"
+  }
  }
 }
