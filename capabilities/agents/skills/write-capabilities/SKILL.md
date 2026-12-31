@@ -22,7 +22,7 @@ A correction admits several readings. “The second source is missing” may ask
 
 ## The pieces
 
-- **Description:** what it achieves and when to use it, in the words the person would say. It is the only thing seen when choosing. Do not summarise the steps there: the agent would settle for the summary.
+- **Description:** what it achieves and when to use it, in the words the person would say, in the third person, because it goes into the system prompt. It is the only thing seen when choosing. Do not summarise the steps there: the agent would settle for the summary.
 - **When not**, and what to use instead.
 - **Criterion before recipe.** Explain the why; it lets the unforeseen be solved.
 - **Steps** only where order matters.
@@ -46,5 +46,7 @@ For each line: which failure does it prevent? Remove those the model already fol
 | New hard case | That the criterion generalises |
 | Applying the rule literally would be a mistake | That the reason was understood |
 | The same information in prose | That the structure adds something |
+
+Before publishing, check that each agent loads it: harnesses cut long descriptions, skip folders and read only part of a file, and each one does it differently. A score of the text helps too, read as advice: a rubric rewards headings that a short skill may not need.
 
 Publish the result, also if it does not improve.

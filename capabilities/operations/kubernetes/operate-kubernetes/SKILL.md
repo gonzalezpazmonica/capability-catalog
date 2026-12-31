@@ -1,6 +1,6 @@
 ---
 name: operate-kubernetes
-description: "Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or your own, avoiding common assumptions. Use it to deploy, upgrade, isolate or debug on Kubernetes (NetworkPolicy, probes, PVC, CrashLoopBackOff)."
+description: "Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or self-managed, avoiding common assumptions. Use it to deploy, upgrade, isolate or debug on Kubernetes (NetworkPolicy, probes, PVC, CrashLoopBackOff)."
 ---
 
 # Operate Kubernetes

@@ -1,6 +1,6 @@
 # Service recovery at the counter
 
-Handles a face-to-face or telephone complaint: calm, facts, what you can offer, and what you record. Use it for an angry customer, service complaint, refund decision or front desk recovery.
+Handles a face-to-face or telephone complaint: calm, facts, what can be offered, and what gets recorded. Use it for an angry customer, service complaint, refund decision or front desk recovery.
 
 - [Instructions](SKILL.md)
 - [Test cases](cases.md)

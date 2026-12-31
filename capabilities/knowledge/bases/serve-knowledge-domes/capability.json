@@ -2,7 +2,7 @@
  "profile": "octp/0.2-draft",
  "publisher": "gonzalezpazmonica",
  "id": "serve-knowledge-domes",
- "version": "1.0.0",
+ "version": "1.0.1",
  "name": "Serve knowledge domes to agents",
  "kind": "skill",
  "license": "MIT",
@@ -42,7 +42,7 @@
   }
  },
  "family": {
-  "purpose": "Serves folders of notes to any agent, which searches them by words and by meaning, reads, writes and cites them over MCP, on your own machine and with levels of confidentiality, with the program that comes with this catalogue: when it pays off, how to install and connect it, how to search spending little, what may reach a cloud model, users, original files and copies. Use it to search your notes and documents by meaning without a cloud service, or to share what is known between several agents (Savia Vaults, knowledge dome, vault, local RAG, MCP server).",
+  "purpose": "Serves folders of notes to any agent, which searches them by words and by meaning, reads, writes and cites them over MCP, on one's own machine and with levels of confidentiality, with the program that comes with this catalogue: when it pays off, how to install and connect it, how to search spending little, what may reach a cloud model, users, original files and copies. Use it to search one's notes and documents by meaning without a cloud service, or to share what is known between several agents (Savia Vaults, knowledge dome, vault, local RAG, MCP server).",
   "inputs": [
    "What has to be kept, who will read it and how confidential it is",
    "A machine with Node 22.13 or later and Git"

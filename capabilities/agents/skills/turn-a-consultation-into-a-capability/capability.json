@@ -2,7 +2,7 @@
  "profile": "octp/0.2-draft",
  "publisher": "gonzalezpazmonica",
  "id": "turn-a-consultation-into-a-capability",
- "version": "1.0.0",
+ "version": "1.0.1",
  "name": "Turn a consultation into a capability of your own",
  "kind": "skill",
  "license": "MIT",
@@ -42,7 +42,7 @@
   }
  },
  "family": {
-  "purpose": "Turns what an outside help solved once, such as a frontier model, a paid service or a specialist, into a cheaper route of your own, proven on new cases, kept with its scope and withdrawn when its conditions change. Use it when a task that needed that help will come back, or before the subscription or the budget runs out (organic harness, depend less on a provider, distil a solution).",
+  "purpose": "Turns what an outside help solved once, such as a frontier model, a paid service or a specialist, into a cheaper route of one's own, proven on new cases, kept with its scope and withdrawn when its conditions change. Use it when a task that needed that help will come back, or before the subscription or the budget runs out (organic harness, depend less on a provider, distil a solution).",
   "inputs": [
    "The task, the errors that cannot be admitted and the limits of time, money and data",
    "The local attempt and its failure",

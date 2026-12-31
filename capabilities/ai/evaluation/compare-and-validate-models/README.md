@@ -1,6 +1,6 @@
 # Compare and validate models
 
-Evaluates language or predictive models on your cases, controls contamination, cost, bias and robustness, and avoids choosing by a public leaderboard. Use it to choose a model, validate one before production or design a benchmark (model evaluation, LLM judge, drift).
+Evaluates language or predictive models on one's own cases, controls contamination, cost, bias and robustness, and avoids choosing by a public leaderboard. Use it to choose a model, validate one before production or design a benchmark (model evaluation, LLM judge, drift).
 
 - [Instructions](SKILL.md)
 - [Test cases](cases.md)

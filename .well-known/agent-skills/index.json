@@ -109,9 +109,9 @@
   {
    "name": "build-rag",
    "type": "skill-md",
-   "description": "Sets up a system that answers from your own documents: ingestion, chunking, vectors, permissions, citations and abstention, starting with the simplest. Use it to build a chat over documents, an internal search or to add embeddings to a product (vector database, retrieval).",
+   "description": "Sets up a system that answers from one's own documents: ingestion, chunking, vectors, permissions, citations and abstention, starting with the simplest. Use it to build a chat over documents, an internal search or to add embeddings to a product (vector database, retrieval).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/ai/retrieval/build-rag/SKILL.md",
-   "digest": "sha256:8e6dd4eabb551b9aad98a36a7d63bd8826a91fc9f68735ad7ca712fc9ee38237"
+   "digest": "sha256:9fbaded6151c628d8a0a4922f0d1bb16498336ea6806008f4a3161817e826c73"
   },
   {
    "name": "build-reproducible-firmware",
@@ -186,9 +186,9 @@
   {
    "name": "compare-and-validate-models",
    "type": "skill-md",
-   "description": "Evaluates language or predictive models on your cases, controls contamination, cost, bias and robustness, and avoids choosing by a public leaderboard. Use it to choose a model, validate one before production or design a benchmark (model evaluation, LLM judge, drift).",
+   "description": "Evaluates language or predictive models on one's own cases, controls contamination, cost, bias and robustness, and avoids choosing by a public leaderboard. Use it to choose a model, validate one before production or design a benchmark (model evaluation, LLM judge, drift).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/ai/evaluation/compare-and-validate-models/SKILL.md",
-   "digest": "sha256:ec8b4a0de22a1fae49d2066354325fad11c50fa35ac06d5db847a3aa57302e7b"
+   "digest": "sha256:1755113c8e7af3023dbfbdbb4317147a18f5e3478ed78fc271d5dbd8b95b4568"
   },
   {
    "name": "comply-with-the-spanish-security-framework",
@@ -340,9 +340,9 @@
   {
    "name": "detect-agent-run-intrusions",
    "type": "skill-md",
-   "description": "Recognises in your own logs an attack that AI agents carry out (rhythm, exhaustive attempts, invented accounts, calls to model providers, decoys touched), tells it from scanners and from your own agents, and prepares a containment that arrives in time. Use it in a security team, on systems of your own (agentic attack, autonomous attacker, detection engineering, honeytoken).",
+   "description": "Recognises in the logs an attack that AI agents carry out (rhythm, exhaustive attempts, invented accounts, calls to model providers, decoys touched), tells it from scanners and from the organisation's own agents, and prepares a containment that arrives in time. Use it in a security team, on systems it owns (agentic attack, autonomous attacker, detection engineering, honeytoken).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/security/detection/detect-agent-run-intrusions/SKILL.md",
-   "digest": "sha256:e43e135573acb9106a8dd971524b64b7c45cab1c40e576fcafbaddd8c9516182"
+   "digest": "sha256:a041b21a5fb76e70d65b0722539f0a68e3489494027555b39c4f9e2a48eac3e7"
   },
   {
    "name": "detect-missing-criterion",
@@ -753,9 +753,9 @@
   {
    "name": "operate-kubernetes",
    "type": "skill-md",
-   "description": "Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or your own, avoiding common assumptions. Use it to deploy, upgrade, isolate or debug on Kubernetes (NetworkPolicy, probes, PVC, CrashLoopBackOff).",
+   "description": "Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or self-managed, avoiding common assumptions. Use it to deploy, upgrade, isolate or debug on Kubernetes (NetworkPolicy, probes, PVC, CrashLoopBackOff).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/operations/kubernetes/operate-kubernetes/SKILL.md",
-   "digest": "sha256:26d95b11335fdef4eb3df34802a1160503a7eebcdaa6805024e2003392f002d2"
+   "digest": "sha256:7305447bbef5c3ab225abff8429c8a8d3b82c9c2963f97cbd3c41bbac69cfaa5"
   },
   {
    "name": "optimise-with-a-solver",
@@ -879,9 +879,9 @@
   {
    "name": "pretrain-a-small-model",
    "type": "skill-md",
-   "description": "Plans and runs the pretraining of a small language model from scratch: whether it is needed, its size and budget computed before renting anything, the data and how often it repeats, a tokenizer, a known baseline first, a stable run, evaluation without contamination and its card. Use it to train your own model for a language, a domain or a device that no open model serves, or to check such a plan (pretraining, train from scratch, small language model, scaling laws).",
+   "description": "Plans and runs the pretraining of a small language model from scratch: whether it is needed, its size and budget computed before renting anything, the data and how often it repeats, a tokenizer, a known baseline first, a stable run, evaluation without contamination and its card. Use it to train a model of one's own for a language, a domain or a device that no open model serves, or to check such a plan (pretraining, train from scratch, small language model, scaling laws).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/ai/training/pretrain-a-small-model/SKILL.md",
-   "digest": "sha256:2a0e4db11e376404b9c386b54a248e691bad20479ecd32e0e67a0d4c896be9e3"
+   "digest": "sha256:9976d7625aee59fb4f3f79130eb471536546c61f45f4b9bbf7d0efa7f350fe98"
   },
   {
    "name": "program-robots",
@@ -1068,16 +1068,16 @@
   {
    "name": "serve-customers-at-a-counter",
    "type": "skill-md",
-   "description": "Handles a face-to-face or telephone complaint: calm, facts, what you can offer, and what you record. Use it for an angry customer, service complaint, refund decision or front desk recovery.",
+   "description": "Handles a face-to-face or telephone complaint: calm, facts, what can be offered, and what gets recorded. Use it for an angry customer, service complaint, refund decision or front desk recovery.",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/business/sales/serve-customers-at-a-counter/SKILL.md",
-   "digest": "sha256:79db27f45a4c7937509026e740414ffd9b098f2769f7b8f270606b65482a1c73"
+   "digest": "sha256:b938a5f8256bb23b1b34884ccb1041e9069bdc2ec77e8eb442e10539a5a85b30"
   },
   {
    "name": "serve-knowledge-domes",
    "type": "skill-md",
-   "description": "Serves folders of notes to any agent, which searches them by words and by meaning, reads, writes and cites them over MCP, on your own machine and with levels of confidentiality, with the program that comes with this catalogue: when it pays off, how to install and connect it, how to search spending little, what may reach a cloud model, users, original files and copies. Use it to search your notes and documents by meaning without a cloud service, or to share what is known between several agents (Savia Vaults, knowledge dome, vault, local RAG, MCP server).",
+   "description": "Serves folders of notes to any agent, which searches them by words and by meaning, reads, writes and cites them over MCP, on one's own machine and with levels of confidentiality, with the program that comes with this catalogue: when it pays off, how to install and connect it, how to search spending little, what may reach a cloud model, users, original files and copies. Use it to search one's notes and documents by meaning without a cloud service, or to share what is known between several agents (Savia Vaults, knowledge dome, vault, local RAG, MCP server).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/knowledge/bases/serve-knowledge-domes/SKILL.md",
-   "digest": "sha256:457606d0422f0f08e8b6798d52deac02bfcba70734992a642e608369d4772864"
+   "digest": "sha256:7b81bbfcd66b33f01c12323858a87c7b7fb44f5b895af7491e68c3223df256de"
   },
   {
    "name": "serve-models",
@@ -1264,9 +1264,9 @@
   {
    "name": "turn-a-consultation-into-a-capability",
    "type": "skill-md",
-   "description": "Turns what an outside help solved once, such as a frontier model, a paid service or a specialist, into a cheaper route of your own, proven on new cases, kept with its scope and withdrawn when its conditions change. Use it when a task that needed that help will come back, or before the subscription or the budget runs out (organic harness, depend less on a provider, distil a solution).",
+   "description": "Turns what an outside help solved once, such as a frontier model, a paid service or a specialist, into a cheaper route of one's own, proven on new cases, kept with its scope and withdrawn when its conditions change. Use it when a task that needed that help will come back, or before the subscription or the budget runs out (organic harness, depend less on a provider, distil a solution).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/agents/skills/turn-a-consultation-into-a-capability/SKILL.md",
-   "digest": "sha256:43feac74d646531f486bb7f1e2b9e8c3a71c1d0a4763456323f8e8c9fd9bfc69"
+   "digest": "sha256:85fb7d1f3f32a140e726cb45f53bcb9dd42b3caec53eda88a380fd83c4f844e0"
   },
   {
    "name": "use-spanish-official-statistics",
@@ -1392,7 +1392,7 @@
    "type": "skill-md",
    "description": "Creates or improves a skill, Capability or agent instruction, and checks that it really changes behaviour. Use it to turn a practice into something reusable, or when a skill does not trigger or triggers too often (write a skill, SKILL.md, AGENTS.md, prompt).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/agents/skills/write-capabilities/SKILL.md",
-   "digest": "sha256:516b87d3196a146c0c3de012103df55a9d04e669d4f79181101f2fbcfdb51669"
+   "digest": "sha256:9699ccb23df3a705a01df8ad4cbbe7107445aa03c6bcab9e896e2f2b31f7c15e"
   },
   {
    "name": "write-down-a-choreography",
