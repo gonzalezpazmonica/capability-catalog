@@ -92,13 +92,13 @@ def unnamed(text, rule):
 def unsaid(left, right, rule):
     """What the rule neither ignores nor keeps and could be all that keeps two references apart: case, and each space,
     separator or sign in them. Letters, their marks and digits are not separators; `leading_zeros` is always said.
-    Which is a sign is read in the text as given: NFKC writes “´” as a space and a mark, and that mark is the sign."""
-    def mark(c):
-        return unicodedata.category(c)[0] == "M"
+    A sign is also looked for in the text as given: NFKC writes “´” as a space and a mark, and the sign is still “´”."""
+    def sign(c):
+        return not c.isalnum() and unicodedata.category(c)[0] != "M"
 
-    more = {c for c in unnamed(left, rule) + unnamed(right, rule) if not c.isalnum() and not mark(c)}
-    signs = {c for c in left + right if not c.isalnum() and not mark(c)}
-    more |= {x for c in signs for x in unnamed(c, rule) if not x.isalnum()}
+    more = {c for c in unnamed(left, rule) + unnamed(right, rule) if sign(c)}
+    # One written with letters or digits, as “™” in NFKC, differs as text
+    more |= {c for c in left + right if sign(c) and unnamed(c, rule) and not any(x.isalnum() for x in normal(c, rule.get("unicode")))}
     return more if "case" in rule["ignore"] or "case" in rule.get("keep", []) else more | {"case"}
 
 
@@ -108,12 +108,20 @@ def forms_apart(left, right, ignore, form):
     return apply(left, ignore, form, True) == apply(right, ignore, form, True) or form is None and other_form(left, right, ignore, form)
 
 
+def without(text, signs):
+    """The text as given, with these taken out before it is written in any form."""
+    return "".join(c for c in text if c not in signs)
+
+
 def alike(left, right, ignore, more, form):
     """Whether the two are equal once `more` is ignored too, taken out with the rest or after it: taking a separator out
-    first would change which zeros lead a number."""
+    first would change which zeros lead a number. Or taken out of the texts as given, where a sign has not yet joined the
+    mark that follows it."""
     more = more | {cased(x) for x in more if len(x) == 1}  # a sign with a case, as Ⓐ, is looked for in text without case
     after = (apply(apply(x, ignore, form), more, form) for x in (left, right))
-    return forms_apart(left, right, ignore | more, form) or len(set(after)) == 1
+    if forms_apart(left, right, ignore | more, form) or len(set(after)) == 1:
+        return True
+    return forms_apart(without(left, more), without(right, more), ignore | more, form)
 
 
 def visible(text):
@@ -237,19 +245,22 @@ def judge(rules, origin, form, left, right, today):
     if alike(left, right, ignore, more, uni):
         about = [x for x in sorted(more - {"case"}) if not alike(left, right, ignore, more - {x}, uni)]
         about = (["case"] if "case" in more and not alike(left, right, ignore, more - {"case"}, uni) else []) + about
-        return "review", mark, "unnamed-difference", about or sorted(more)
+        # Named as the rule writes them, which is what its owner can name
+        about = [y for x in about or sorted(more) for y in (unnamed(x, rule) if len(x) == 1 else [x])]
+        return "review", mark, "unnamed-difference", sorted(set(about), key=lambda x: (x != "case", x))
     # A difference that counts is left: the reason names only what the rule says
     ignore |= more
+    left, right = without(left, more), without(right, more)
     counted = [w for w in ("case", "spaces", "leading zeros", "Unicode form") if w not in ignore]
     counted += sorted({c for c in normal(left, uni) + normal(right, uni) if not c.isalnum() and not c.isspace()} - ignore)
 
-    def without(more):
+    def equal_without(more):
         if "Unicode form" in more:
             return other_form(left, right, ignore | more, uni)
         return apply(left, ignore | more, uni) == apply(right, ignore | more, uni)
 
-    if without(set(counted)):
-        return "different", mark, "counted-difference", [x for x in counted if not without(set(counted) - {x})] or counted
+    if equal_without(set(counted)):
+        return "different", mark, "counted-difference", [x for x in counted if not equal_without(set(counted) - {x})] or counted
     return "different", mark, "text-differs", []
 
 
