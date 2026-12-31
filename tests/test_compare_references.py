@@ -1,5 +1,5 @@
 """compare-references: the policy that is given decides, what it does not cover goes to review, and the published cases hold."""
-import importlib.util, itertools, json, os, subprocess, sys, tempfile, unicodedata, unittest
+import importlib.util, itertools, json, os, re, subprocess, sys, tempfile, unicodedata, unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent / "capabilities/data/engineering/compare-references"
@@ -12,6 +12,16 @@ _spec.loader.exec_module(TOOL)
 # Each thing that can make two texts equal: two texts that differ only in it, and what a rule says to name it
 APART = {"NFC": ("\u00e9", "e\u0301"), "NFKC": ("\ufb01", "fi"), "case": ("Q", "q"), "spaces": ("W W", "WW"),
          "separators": ("T-T", "TT"), "leading zeros": ("X07", "X7")}
+
+# What is answered when the rule does not name what makes them differ: with `unnamed: count`, and with `unnamed: review`
+COUNTED, NOT_COVERED, FORM = ("different", "counted-difference"), ("review", "unnamed-character"), ("review", "unicode-form")
+UNNAMED = {"NFC": (FORM, FORM), "NFKC": (FORM, FORM), "case": (COUNTED, COUNTED), "spaces": (COUNTED, NOT_COVERED),
+           "separators": (COUNTED, NOT_COVERED), "leading zeros": (COUNTED, COUNTED)}
+
+# The rows of that table in the README: two texts and what the rule says besides naming nothing
+ROWS = {"capital letters": ("ab1", "AB1", None), "a space inside": ("A B1", "AB1", None), "a separator": ("A-B1", "AB1", None),
+        "a zero in front": ("X07", "X7", None), "a space at one end": ("AB1 ", "AB1", None), "\u00df for ss": ("\u00df1", "ss1", None),
+        "another form, no `unicode`": ("\ufb011", "fi1", None), "another form, `unicode: NFC`": ("\uff211", "A1", "NFC")}
 
 
 def judged(left, right, **change):
@@ -75,7 +85,7 @@ class Tests(unittest.TestCase):
         bad = [{**BASE, "extra": 1}, {**BASE, "ignore": "-"}, {**BASE, "ignore": ["dashes"]}, {**BASE, "ignore": ["a"]}, {**BASE, "ignore": ["é"]},
                {**BASE, "ignore": [" "]}, {**BASE, "keep": ["7"]}, {**BASE, "keep": ["-"]}, {**BASE, "leading_zeros": False},
                {**BASE, "unnamed": "ignore"}, {**BASE, "unicode": "NFD"}, {**BASE, "state": "live"}, {**BASE, "review_by": "2027-13-01"},
-               {**BASE, "review_by": 2027}, {**BASE, "origin": ""}, "a rule"]
+               {**BASE, "review_by": 2027}, {**BASE, "review_by": "20270101"}, {**BASE, "origin": ""}, "a rule"]
         bad += [{k: v for k, v in BASE.items() if k != gone} for gone in ("origin", "format", "state", "ignore", "leading_zeros", "unnamed")]
         texts = [json.dumps({"rules": [r]}) for r in bad]
         texts += ['{"rules": []}', '{"rules": {}}', "[]", "{", json.dumps({"rules": [BASE], "default": "same"}), '{"rules": [], "rules": []}']
@@ -206,6 +216,35 @@ class Tests(unittest.TestCase):
     def test_a_character_covered_through_case_has_the_same_form(self):
         # Naming the micro sign does not name the Greek letter mu, nor its capital
         self.assertEqual(self.one("\u039c1", "\u03bc1", keep=["\u00b5"], unicode=None), ("review", "unnamed-character"))
+        self.assertEqual(self.one("\u039c1", "\u039c1", keep=["\u00b5"], unicode=None), ("review", "unnamed-character"))
+
+    def test_case_does_not_turn_a_mark_into_a_letter(self):
+        # U+0345, the iota written under a letter, folds to the letter iota
+        for left, right, uni in (("1\u03b1\u0345", "1\u03b1\u03b9", None), ("1\u03b1\u0345", "1\u03b1\u03b9", "none"),
+                                 ("\u0345A", "\u03b9A", "NFC"), ("\u0345A", "\u03b9A", "NFKC")):
+            with self.subTest(left=left, unicode=uni):
+                self.assertNotEqual(judged(left, right, ignore=["case"], keep=[], unnamed="count", unicode=uni)[0], "same")
+
+    def test_case_joins_only_characters_that_stand_in_the_same_place(self):
+        # Taken apart, so that what a composed character hides is compared too: a mark goes with a mark of its class
+        def places(text):
+            return [(unicodedata.category(x)[0] == "M", unicodedata.combining(x)) for x in text]
+
+        wrong = []
+        for c in map(chr, range(sys.maxunicode + 1)):
+            for d in {c.casefold(), c.lower(), c.upper()} - {c}:
+                left, right = (unicodedata.normalize("NFD", f"1{x}") for x in (c, d))
+                if places(left) != places(right) and judged(left, right, ignore=["case"], keep=[], unnamed="count", unicode=None)[0] == "same":
+                    wrong.append((f"U+{ord(c):04X}", ascii(d)))
+        self.assertEqual(wrong, [])
+
+    def test_the_order_of_a_pair_changes_nothing(self):
+        pieces = ("1", "a", "A", "<", "=", "\u0338", "\u0301", "e", "-", " ", "0")
+        texts = ["".join(p) for n in (1, 2) for p in itertools.product(pieces, repeat=n)]
+        for uni in ("NFC", None):
+            rule = {k: v for k, v in {**BASE, "unnamed": "count", "unicode": uni}.items() if v is not None}
+            judge = lambda a, b: TOOL.judge([rule], "A", "v1", a, b, "2026-12-30")
+            self.assertEqual([(a, b) for a, b in itertools.combinations(texts, 2) if judge(a, b) != judge(b, a)][:5], [], uni)
 
     def test_a_control_character_is_not_a_space(self):
         for control in "\x1c\x1d\x1e\x1f":
@@ -222,6 +261,9 @@ class Tests(unittest.TestCase):
                     continue
                 answer, reason = judged(left, right, **naming(named))
                 self.assertNotEqual(answer, "same", reason)
+                # A form is left unsaid only by a rule without `unicode`, so a rule that names NFC or NFKC does count it
+                said = naming(named)["unicode"] is not None and other in ("NFC", "NFKC")
+                self.assertEqual((answer, reason), COUNTED if said else UNNAMED[other][0])
                 self.assertEqual(judged(left, right, **naming(named, other))[0], "same")
         # And each alone, under a rule that names all the others
         for other in APART:
@@ -229,10 +271,37 @@ class Tests(unittest.TestCase):
                 rest = [n for n in APART if n != other and not (other == "NFC" and n == "NFKC")]
                 answer, reason = judged(*APART[other], **naming(*rest))
                 self.assertNotEqual(answer, "same", reason)
+                # The sharp case: the rest names a form, so only a form still left out goes to review
+                # (the ligature also with NFC said, because full case folding opens it)
+                for unnamed, expected in zip(("count", "review"), UNNAMED[other]):
+                    covered = {**naming(*rest), "unnamed": unnamed, "keep": ["\u00e9", "\u0301", "\ufb01"]}
+                    self.assertEqual(judged(*APART[other], **covered), expected, unnamed)
 
     def test_the_card_states_the_rule_of_what_may_make_two_texts_the_same(self):
         limits = json.loads((HERE / "capability.json").read_text("utf-8"))["limits"]
-        self.assertTrue(any("the policy does not name" in x for x in limits["prohibitions"]))
+        self.assertIn("Answering same because of a transformation the policy does not name: another form of a character goes to "
+                      "review when the rule has no `unicode`; case, spaces, separators and leading zeros that the rule does not ignore "
+                      "count, so the pair is different, unless it goes to review for another reason", limits["prohibitions"])
+
+    def test_the_guide_says_what_is_answered_when_the_rule_names_nothing(self):
+        rows = {}
+        for line in (HERE / "README.md").read_text("utf-8").splitlines():
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if line.startswith("|") and cells[0] in ROWS:
+                rows[cells[0]] = cells[1:]
+        self.assertEqual(set(rows), set(ROWS))
+        for what, (left, right, uni) in ROWS.items():
+            said = [judged(left, right, ignore=[], keep=[], unnamed=u, unicode=uni) for u in ("count", "review")]
+            with self.subTest(what):
+                self.assertEqual(rows[what], [f"`{left}` `{right}`"] + [f"{a} `{r}`" for a, r in said])
+
+    def test_the_outputs_in_the_guide_are_the_published_ones(self):
+        guide = (HERE / "README.md").read_text("utf-8")
+        published = [(HERE / name).read_text("utf-8") for name in
+                     ("expected.txt", "sample/other-policy.txt", "sample/review.txt", "sample/broken-policy.txt", "sample/after.txt")]
+        self.assertEqual(re.findall(r"^```text\n(.*?)^```$", guide, re.M | re.S), published)
+        _, line = self.tool("policy.json", "--pair", "A", "v1", "ab-17", "AB17", cwd=HERE / "sample")
+        self.assertIn(f"`{line.strip()}`", guide)
 
     def test_zeros_are_taken_off_after_what_is_ignored(self):
         self.assertEqual(self.one("1-02", "1-2", leading_zeros="ignore"), ("different", "text-differs"))
