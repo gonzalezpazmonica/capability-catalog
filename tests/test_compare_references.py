@@ -445,6 +445,22 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.one("1-02", "1-2", leading_zeros="ignore"), ("different", "text-differs"))
         self.assertEqual(self.one("1/02", "1/2", leading_zeros="ignore"), ("same", "ignored-difference"))
 
+    def test_a_part_of_what_is_unnamed_is_enough_to_send_to_review(self):
+        rule = {**BASE, "ignore": [], "keep": [], "leading_zeros": "ignore", "unnamed": "count"}
+        # Without the space, the zero leads a number again; without the slash too, it does not
+        for left, right in (("12/7", "12/0 7"), ("12/0 7", "12/7")):
+            answer, _, reason, about = TOOL.judge([rule], "A", "v1", left, right, "2026-12-30")
+            self.assertEqual((answer, reason, about), ("review", "unnamed-difference", [" "]))
+
+    def test_zeros_after_an_unnamed_hyphen_are_leading_zeros(self):
+        self.assertEqual(judged("1-02", "1-2", ignore=[], keep=[], leading_zeros="ignore", unnamed="count"), ("same", "ignored-difference"))
+        guide = (HERE / "README.md").read_text("utf-8")
+        self.assertIn("With `-` unnamed and `unnamed: count`, `1-02` and `1-2` are `same ignored-difference: leading zeros`", guide)
+
+    def test_more_unnamed_things_than_it_tries_are_never_different(self):
+        signs = "!#$%&*+,.:;=?"
+        self.assertEqual(judged(f"1{signs}", "2", ignore=[], keep=[], unnamed="count"), ("review", "unnamed-difference"))
+
     def test_folded_text_is_written_in_the_form_of_the_rule_again(self):
         # Case folding takes ǰ apart: unless NFC puts it together again, ignoring the caron would leave a plain j
         self.assertEqual(self.one("\u01f01", "j1", ignore=["case", "\u030c"], unnamed="count")[0], "different")
