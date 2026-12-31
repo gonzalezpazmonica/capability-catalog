@@ -135,6 +135,13 @@ class Tests(unittest.TestCase):
         for left, right in (("AB17 ", "AB17"), ("AB\u00a017", "AB 17")):
             self.assertEqual(self.one(left, right, ignore=[], keep=keep), ("review", "invisible-difference"))
 
+    def test_a_long_id_takes_no_second_line(self):
+        rules = [{**BASE, "id": "one\ntwo"}, {**BASE, "id": "other"}]
+        (self.tmp / "policy.json").write_text(json.dumps({"rules": rules}), "utf-8")
+        code, out = self.tool("policy.json", "--pair", "A", "v1", "x", "x")
+        self.assertEqual((code, out.count("\n")), (1, 1), out)
+        self.assertTrue(out.startswith("review rules-conflict: one<U+000A>two, other  "), out)
+
     def test_zeros_count_unless_the_policy_says_so(self):
         self.assertEqual(self.one("AB-0017", "AB17"), ("different", "counted-difference"))
         for left, right, answer in (("AB-0017", "AB17", "same"), ("AB-100", "AB-10", "different"), ("0", "000", "same")):
