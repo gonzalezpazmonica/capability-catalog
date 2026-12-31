@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "joellewis",
+ "id": "finance-proposal-generation",
+ "version": "1.0.0",
+ "name": "proposal-generation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/joellewis/finance_skills",
+  "commit": "90a62e205583062044697ad83d97fca1b12ad9b8",
+  "path": "plugins/advisory-practice/skills/proposal-generation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate end-to-end investment proposals covering risk profiling, model portfolio recommendation, fee illustration, projections, and compliance review. Use when the user asks about creating a proposal for a prospect, mapping risk questionnaire scores to model portfolios, building fee illustrations with tiered costs, producing Monte Carlo or scenario projections, analyzing a prospect's current portfolio for improvement opportunities, reviewing proposals for SEC Marketing Rule compliance, or designing proposal templates for a multi-advisor firm. Also trigger when users mention 'investment proposal', 'proposal generation', 'risk profiling', 'Riskalyze', 'Nitrogen', 'fee illustration', 'transition analysis', 'current vs proposed portfolio', or 'proposal compliance review'.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/advisory-practice/skills/proposal-generation/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/advisory-practice/skills/proposal-generation/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/advisory-practice/skills/proposal-generation/SKILL.md",
+  "plugins/advisory-practice/skills/proposal-generation/references/examples.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/advisory-practice/skills/proposal-generation/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/advisory-practice/skills/proposal-generation/SKILL.md"
+ }
+}

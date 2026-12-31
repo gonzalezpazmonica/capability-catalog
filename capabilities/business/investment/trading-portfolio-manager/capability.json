@@ -1,0 +1,109 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tradermonty",
+ "id": "trading-portfolio-manager",
+ "version": "1.0.0",
+ "name": "portfolio-manager",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/tradermonty/claude-trading-skills",
+  "commit": "bb99b25cc901c7cdfbe4e4b42fd1929903c86119",
+  "path": "skills/portfolio-manager/SKILL.md"
+ },
+ "family": {
+  "purpose": "Comprehensive portfolio analysis using Alpaca MCP Server integration to fetch holdings and positions, then analyze asset allocation, risk metrics, individual stock positions, diversification, and generate rebalancing recommendations. Use when user requests portfolio review, position analysis, risk assessment, performance evaluation, or rebalancing suggestions for their brokerage account.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/portfolio-manager/SKILL.md"
+ ],
+ "procedure": [
+  "skills/portfolio-manager/SKILL.md"
+ ],
+ "judgment": [
+  "skills/portfolio-manager/SKILL.md",
+  "skills/portfolio-manager/references/alpaca-data-fetch.md",
+  "skills/portfolio-manager/references/alpaca-mcp-setup.md",
+  "skills/portfolio-manager/references/asset-allocation.md",
+  "skills/portfolio-manager/references/csv-holdings-review.md",
+  "skills/portfolio-manager/references/diversification-principles.md",
+  "skills/portfolio-manager/references/follow-up-and-advanced.md",
+  "skills/portfolio-manager/references/portfolio-risk-metrics.md",
+  "skills/portfolio-manager/references/position-evaluation.md",
+  "skills/portfolio-manager/references/position-reconciliation.md",
+  "skills/portfolio-manager/references/rebalancing-strategies.md",
+  "skills/portfolio-manager/references/report-section-templates.md",
+  "skills/portfolio-manager/references/resource-index.md",
+  "skills/portfolio-manager/references/risk-profile-questionnaire.md",
+  "skills/portfolio-manager/references/target-allocations.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-alpaca-api-key",
+   "description": "Environment variable `ALPACA_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-alpaca-secret-key",
+   "description": "Environment variable `ALPACA_SECRET_KEY`, if that integration is used."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: scripts/tests/conftest.py, scripts/tests/test_check_alpaca_connection.py, scripts/tests/test_normalize_alpaca_positions.py, scripts/tests/test_reconcile_positions.py. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/portfolio-manager/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-alpaca-api-key",
+   "resolved_by": "requirement:env-alpaca-api-key"
+  },
+  {
+   "concept": "env-alpaca-secret-key",
+   "resolved_by": "requirement:env-alpaca-secret-key"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/portfolio-manager/SKILL.md"
+ }
+}

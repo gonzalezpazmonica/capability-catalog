@@ -1,0 +1,90 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tradermonty",
+ "id": "trading-institutional-flow-tracker",
+ "version": "1.0.0",
+ "name": "institutional-flow-tracker",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/tradermonty/claude-trading-skills",
+  "commit": "bb99b25cc901c7cdfbe4e4b42fd1929903c86119",
+  "path": "skills/institutional-flow-tracker/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill to track institutional investor ownership changes and portfolio flows using 13F filings data. Analyzes hedge funds, mutual funds, and other institutional holders to identify stocks with significant smart money accumulation or distribution. Helps discover stocks before major moves by following where sophisticated investors are deploying capital.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/institutional-flow-tracker/SKILL.md"
+ ],
+ "procedure": [
+  "skills/institutional-flow-tracker/SKILL.md"
+ ],
+ "judgment": [
+  "skills/institutional-flow-tracker/SKILL.md",
+  "skills/institutional-flow-tracker/references/13f_filings_guide.md",
+  "skills/institutional-flow-tracker/references/institutional_investor_types.md",
+  "skills/institutional-flow-tracker/references/interpretation_framework.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-fmp-api-key",
+   "description": "Environment variable `FMP_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: scripts/tests/conftest.py, scripts/tests/test_cli_outputs.py, scripts/tests/test_data_quality_stable.py, scripts/tests/test_filters.py. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/institutional-flow-tracker/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-fmp-api-key",
+   "resolved_by": "requirement:env-fmp-api-key"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/institutional-flow-tracker/SKILL.md"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tradermonty",
+ "id": "trading-macro-regime-detector",
+ "version": "1.0.0",
+ "name": "macro-regime-detector",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/tradermonty/claude-trading-skills",
+  "commit": "bb99b25cc901c7cdfbe4e4b42fd1929903c86119",
+  "path": "skills/macro-regime-detector/SKILL.md"
+ },
+ "family": {
+  "purpose": "Detect structural macro regime transitions (1-2 year horizon) using cross-asset ratio analysis. Analyze RSP/SPY concentration, yield curve, credit conditions, size factor, equity-bond relationship, and sector rotation to identify regime shifts between Concentration, Broadening, Contraction, Inflationary, and Transitional states. Run when user asks about macro regime, market regime change, structural rotation, or long-term market positioning.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/macro-regime-detector/SKILL.md"
+ ],
+ "procedure": [
+  "skills/macro-regime-detector/SKILL.md"
+ ],
+ "judgment": [
+  "skills/macro-regime-detector/SKILL.md",
+  "skills/macro-regime-detector/references/historical_regimes.md",
+  "skills/macro-regime-detector/references/indicator_interpretation_guide.md",
+  "skills/macro-regime-detector/references/regime_detection_methodology.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-fmp-api-key",
+   "description": "Environment variable `FMP_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: scripts/tests/conftest.py, scripts/tests/test_concentration.py, scripts/tests/test_credit_conditions.py, scripts/tests/test_equity_bond.py. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/macro-regime-detector/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-fmp-api-key",
+   "resolved_by": "requirement:env-fmp-api-key"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/macro-regime-detector/SKILL.md"
+ }
+}

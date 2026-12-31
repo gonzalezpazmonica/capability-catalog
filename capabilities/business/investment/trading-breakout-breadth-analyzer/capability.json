@@ -1,0 +1,89 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tradermonty",
+ "id": "trading-breakout-breadth-analyzer",
+ "version": "1.0.0",
+ "name": "breakout-breadth-analyzer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/tradermonty/claude-trading-skills",
+  "commit": "bb99b25cc901c7cdfbe4e4b42fd1929903c86119",
+  "path": "skills/breakout-breadth-analyzer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Measure how often recent US-stock 63-session high-update breakouts kept a gain five sessions later (the breakout success rate, series s5_20), pooled over a 20-session window and compared with the previous 20 sessions. Use when the user asks \"how often have breakouts followed through lately\", \"is the market friendly to buying new highs\", \"ブレイクアウト成功率\", \"高値更新の成功率\", \"今朝は何件中何件が成功\", \"2022年6月15日の寄り前に分かっていた成功率\", or wants a market-wide breakout regime reading before sizing new VCP, RS, CAN SLIM or similar entries. Support a research-events CSV, local daily bars plus point-in-time universe snapshots, and a daily FMP update. Do not use for MA-based participation (market-breadth-analyzer), single-stock breakout detection (vcp-screener, breakout-trade-planner) or buy/sell advice.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for MA-based participation (market-breadth-analyzer), single-stock breakout detection (vcp-screener, breakout-trade-planner) or buy/sell advice."
+  ]
+ },
+ "semantics": [
+  "skills/breakout-breadth-analyzer/SKILL.md"
+ ],
+ "procedure": [
+  "skills/breakout-breadth-analyzer/SKILL.md"
+ ],
+ "judgment": [
+  "skills/breakout-breadth-analyzer/SKILL.md",
+  "skills/breakout-breadth-analyzer/references/input-schema.md",
+  "skills/breakout-breadth-analyzer/references/methodology.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-fmp-api-key",
+   "description": "Environment variable `FMP_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: scripts/tests/bbr_helpers.py, scripts/tests/conftest.py, scripts/tests/test_cli.py, scripts/tests/test_events.py. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/breakout-breadth-analyzer/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-fmp-api-key",
+   "resolved_by": "requirement:env-fmp-api-key"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/breakout-breadth-analyzer/SKILL.md"
+ }
+}

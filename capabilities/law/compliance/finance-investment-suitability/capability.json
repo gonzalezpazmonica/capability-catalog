@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "joellewis",
+ "id": "finance-investment-suitability",
+ "version": "1.0.0",
+ "name": "investment-suitability",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/joellewis/finance_skills",
+  "commit": "90a62e205583062044697ad83d97fca1b12ad9b8",
+  "path": "plugins/compliance/skills/investment-suitability/SKILL.md"
+ },
+ "family": {
+  "purpose": "Assess investment suitability obligations under FINRA Rules 2111 and 2090 across all three suitability prongs. Use when the user asks about reasonable-basis, customer-specific, or quantitative suitability, product-specific concerns for complex products, leveraged ETFs, variable annuities, or alternatives, household-level suitability and concentration analysis, hold recommendations, or the institutional suitability exemption. Also trigger when users mention 'is this investment suitable', 'suitability questionnaire design', 'complex product due diligence', 'concentrated position in a client account', 'customer refused to provide their risk tolerance', or ask whether a recommendation fits a customer's profile. (For churning, turnover-ratio, and excessive-trading enforcement triggers, use sales-practices.)",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/compliance/skills/investment-suitability/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/compliance/skills/investment-suitability/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/compliance/skills/investment-suitability/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/compliance/skills/investment-suitability/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/compliance/skills/investment-suitability/SKILL.md"
+ }
+}

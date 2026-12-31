@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "shakeebshaan",
+ "id": "quant-strategy-critique",
+ "version": "1.0.0",
+ "name": "strategy-critique",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/shakeebshaan/claude-code-quant-skills",
+  "commit": "6b39f8feb4a77f486eed509e40c02a0c69b7750f",
+  "path": "skills/strategy-critique/SKILL.md"
+ },
+ "family": {
+  "purpose": "Adversarial review of a trading strategy. Claude acts as a skeptical prop-desk risk manager and tries to find why the strategy will blow up. Use when evaluating a new strategy idea, before scaling up capital, or when a backtest looks \"too good.\"",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/strategy-critique/SKILL.md"
+ ],
+ "procedure": [
+  "skills/strategy-critique/SKILL.md"
+ ],
+ "judgment": [
+  "skills/strategy-critique/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/strategy-critique/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/strategy-critique/SKILL.md"
+ }
+}

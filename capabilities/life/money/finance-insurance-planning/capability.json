@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "joellewis",
+ "id": "finance-insurance-planning",
+ "version": "1.0.0",
+ "name": "insurance-planning",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/joellewis/finance_skills",
+  "commit": "90a62e205583062044697ad83d97fca1b12ad9b8",
+  "path": "plugins/wealth-management/skills/insurance-planning/SKILL.md"
+ },
+ "family": {
+  "purpose": "Integrate insurance into a financial plan: decide what risks to retain vs transfer, size life insurance with needs-based and human-life-value analysis, and evaluate disability, long-term care, annuity, and liability coverage. Use when the user asks 'how much life insurance do I need', 'term vs whole life', about 'disability insurance' (own-occupation vs any-occupation, group vs individual), 'long-term care' insurance or self-insuring LTC, 'should I buy an annuity' (SPIA, DIA, variable, indexed), or an 'umbrella policy' for liability protection. Also trigger on 'DIME method', 'life insurance calculator', 'whole life vs invest the difference', 'elimination period', 'benefit period', 'hybrid LTC policy', '1035 exchange', 'beneficiary review', or questions about insurance riders, surrender charges, or whether an advisor can recommend insurance products.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/wealth-management/skills/insurance-planning/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/wealth-management/skills/insurance-planning/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/wealth-management/skills/insurance-planning/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/wealth-management/skills/insurance-planning/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/wealth-management/skills/insurance-planning/SKILL.md"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tradermonty",
+ "id": "trading-earnings-calendar",
+ "version": "1.0.0",
+ "name": "earnings-calendar",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/tradermonty/claude-trading-skills",
+  "commit": "bb99b25cc901c7cdfbe4e4b42fd1929903c86119",
+  "path": "skills/earnings-calendar/SKILL.md"
+ },
+ "family": {
+  "purpose": "This skill retrieves upcoming earnings announcements for US stocks using the Financial Modeling Prep (FMP) API. Use this when the user requests earnings calendar data, wants to know which companies are reporting earnings in the upcoming week, or needs a weekly earnings review. The skill focuses on mid-cap and above companies (over $2B market cap) that have significant market impact, organizing the data by date and timing in a clean markdown table format. Supports multiple environments (CLI, Desktop, Web) with flexible API key management.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/earnings-calendar/SKILL.md"
+ ],
+ "procedure": [
+  "skills/earnings-calendar/SKILL.md"
+ ],
+ "judgment": [
+  "skills/earnings-calendar/SKILL.md",
+  "skills/earnings-calendar/references/api_key_setup_flow.md",
+  "skills/earnings-calendar/references/best_practices_and_security.md",
+  "skills/earnings-calendar/references/data_processing_steps.md",
+  "skills/earnings-calendar/references/fmp_api_guide.md",
+  "skills/earnings-calendar/references/report_template.md",
+  "skills/earnings-calendar/references/resource_links.md",
+  "skills/earnings-calendar/references/use_cases.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-fmp-api-key",
+   "description": "Environment variable `FMP_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: scripts/tests/conftest.py, scripts/tests/test_earnings_calendar.py, scripts/tests/test_earnings_cli_contract.py, scripts/tests/test_fmp_client_transport.py. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/earnings-calendar/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-fmp-api-key",
+   "resolved_by": "requirement:env-fmp-api-key"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/earnings-calendar/SKILL.md"
+ }
+}

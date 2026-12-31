@@ -1,5 +1,5 @@
 # Law and taxes
-> cb9805202b47 | 602 Capabilities | entry points only; `map law/<subdomain>` lists the rest
+> e115013a12bd | 627 Capabilities | entry points only; `map law/<subdomain>` lists the rest
 
 ## law/general (57) — Law in force and method
 check-law-in-force — Finds the applicable rule, its text in force on the date that matters and its changes, in the BOE, EUR-Lex…
@@ -31,8 +31,8 @@ run-a-police-procedure — Prepares what a police or security intervention has t
 spanish-law-consumo-condiciones-generales — Revisor de condiciones generales de la contratación — analiza unas CGC para contratos con consumidores,…
 ## law/intellectual (12) — Intellectual property
 spanish-law-propiedad-intelectual-busqueda-marca — Realiza un screening preliminar de disponibilidad de marca con análisis de riesgo de confusión
-## law/compliance (143) — Regulatory compliance
-## law/tax (83) — Taxes
+## law/compliance (160) — Regulatory compliance
+## law/tax (91) — Taxes
 openaccountants-es-income-tax — Use this Guide for 2026 Spanish resident personal income tax in the fifteen common-territory autonomous…
 openaccountants-es-vat-return — Calculates ordinary Spanish IVA for 2026 and reconciles the return to invoices, bank settlements, customs…
 openaccountants-es-autonomous-worker — Compute the 2026 tax, social contributions and cash position of a Spanish resident sole trader or…

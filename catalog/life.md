@@ -4,7 +4,7 @@ Someone is in danger, or it is about home, family, money, travel or free time. G
 
 - [First aid and preparedness](#first-aid-and-preparedness): 2
 - [Home, garden and car](#home-garden-and-car): 55
-- [Personal and family money](#personal-and-family-money): 29
+- [Personal and family money](#personal-and-family-money): 45
 - [Trips and travel](#trips-and-travel): 24
 - [Children, partner, relatives and pets](#children-partner-relatives-and-pets): 34
 - [Games, hobbies and art for pleasure](#games-hobbies-and-art-for-pleasure): 31
@@ -81,6 +81,12 @@ Someone is in danger, or it is about home, family, money, travel or free time. G
 
 | Capability | Purpose | Origin | Licence |
 |---|---|---|---|
+| [finance-debt-management](../capabilities/life/money/finance-debt-management/) | Provide frameworks for managing and paying off personal debt effectively. Use when the user asks about debt payoff strategies (avalanche vs snowball), refinancing decisions, debt consolidation, debt-to-income ratios,… | joellewis/finance_skills | MIT |
+| [finance-emergency-fund](../capabilities/life/money/finance-emergency-fund/) | Size and structure an emergency fund based on individual circumstances, income stability, and expense profile. Use when the user asks about emergency fund sizing, how many months of expenses to save, where to keep… | joellewis/finance_skills | MIT |
+| [finance-insurance-planning](../capabilities/life/money/finance-insurance-planning/) | Integrate insurance into a financial plan: decide what risks to retain vs transfer, size life insurance with needs-based and human-life-value analysis, and evaluate disability, long-term care, annuity, and liability… | joellewis/finance_skills | MIT |
+| [finance-psychology](../capabilities/life/money/finance-psychology/) | Recognize and mitigate cognitive biases that impair financial decisions, and coach clients toward values-driven financial lives. Use when the user asks about behavioral finance, money psychology, loss aversion,… | joellewis/finance_skills | MIT |
+| [finance-retirement-decumulation](../capabilities/life/money/finance-retirement-decumulation/) | Turn a retirement portfolio into sustainable lifetime income: sequence-of-returns risk, the 4% rule and its assumptions, Guyton-Klinger-style guardrails, RMD calculation from the Uniform Lifetime Table, Social Security… | joellewis/finance_skills | MIT |
+| [finance-savings-goals](../capabilities/life/money/finance-savings-goals/) | Plan and track savings for specific financial goals including retirement, education, and home purchase. Use when the user asks about required savings rates, 529 plans, retirement accumulation targets, down payment… | joellewis/finance_skills | MIT |
 | [hermes-product-price-monitor](../capabilities/life/money/hermes-product-price-monitor/) | Watch product, flight, or listing prices; alert on target. | NousResearch/hermes-agent | MIT |
 | [hodios-budget-for-holidays-and-gifts](../capabilities/life/money/hodios-budget-for-holidays-and-gifts/) | Builds a holiday and gift budget with a recipient list, per-person limits, monthly sinking-fund amounts and ways to cut cost without cutting meaning. | hermes-hq/hodios-dist | CC0-1.0 |
 | [hodios-categorize-expenses](../capabilities/life/money/hodios-categorize-expenses/) | Categorises a bank or card transaction export into budget categories, totals each one, and flags subscriptions, fees, duplicate charges and spending spikes worth a closer look. | hermes-hq/hodios-dist | CC0-1.0 |
@@ -110,6 +116,16 @@ Someone is in danger, or it is about home, family, money, travel or free time. G
 | [hodios-split-shared-expenses](../capabilities/life/money/hodios-split-shared-expenses/) | Designs a fair way for couples or housemates to split shared costs, comparing equal, income-proportional and usage-based splits with the maths and a simple tracking routine. | hermes-hq/hodios-dist | CC0-1.0 |
 | [hodios-tax-season-track](../capabilities/life/money/hodios-tax-season-track/) | Takes a household or freelancer through tax season - document gathering, income and deduction questions, a preparer brief and a post-filing checklist - pausing for approval between steps. | hermes-hq/hodios-dist | CC0-1.0 |
 | [hodios-track-business-expenses](../capabilities/life/money/hodios-track-business-expenses/) | Sets up a deductible-expense tracking system for self-employed people with categories to verify locally, receipt and mileage records, home-office notes and a monthly routine. | hermes-hq/hodios-dist | CC0-1.0 |
+| [open-accountant-charitable-giving](../capabilities/life/money/open-accountant-charitable-giving/) | Track charitable donations and estimate their tax deduction value. | openaccountant/skills | MIT |
+| [open-accountant-debt-payoff](../capabilities/life/money/open-accountant-debt-payoff/) | Build avalanche or snowball debt payoff plans with payment schedules. | openaccountant/skills | MIT |
+| [open-accountant-emergency-fund](../capabilities/life/money/open-accountant-emergency-fund/) | Calculate emergency fund target and track savings progress toward it. | openaccountant/skills | MIT |
+| [open-accountant-financial-goals](../capabilities/life/money/open-accountant-financial-goals/) | Set savings goals with timelines and track monthly progress toward them. | openaccountant/skills | MIT |
+| [open-accountant-insurance-audit](../capabilities/life/money/open-accountant-insurance-audit/) | Find insurance payments, total annual premiums, and compare to benchmarks. | openaccountant/skills | MIT |
+| [open-accountant-lifestyle-creep](../capabilities/life/money/open-accountant-lifestyle-creep/) | Detect spending increases across categories over 6-12 months. | openaccountant/skills | MIT |
+| [open-accountant-net-worth](../capabilities/life/money/open-accountant-net-worth/) | Calculate net worth from assets and liabilities with a formatted statement. | openaccountant/skills | MIT |
+| [open-accountant-spending-review](../capabilities/life/money/open-accountant-spending-review/) | Generate a categorized spending breakdown with month-over-month trends. | openaccountant/skills | MIT |
+| [open-accountant-subscription-audit](../capabilities/life/money/open-accountant-subscription-audit/) | Find recurring subscriptions, calculate total cost, and flag unused ones. | openaccountant/skills | MIT |
+| [open-accountant-zero-based-budget](../capabilities/life/money/open-accountant-zero-based-budget/) | Allocate every dollar of income to a category using zero-based budgeting. | openaccountant/skills | MIT |
 
 ## Trips and travel
 
