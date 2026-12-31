@@ -2,7 +2,7 @@
  "profile": "octp/0.2-draft",
  "publisher": "gonzalezpazmonica",
  "id": "investigate-with-open-sources",
- "version": "1.0.0",
+ "version": "1.1.0",
  "name": "Investigate with open sources",
  "kind": "skill",
  "license": "MIT",
@@ -29,6 +29,13 @@
   {
    "name": "General professional practice in open source research",
    "contributes": "Criterion of the trade, written here"
+  },
+  {
+   "name": "Oldcircle/geo-sleuth",
+   "url": "https://github.com/Oldcircle/geo-sleuth/blob/4f62919e0df45241148ccdd681bf51521a644534/skills/geo-sleuth/SKILL.md",
+   "commit": "4f62919e0df45241148ccdd681bf51521a644534",
+   "license": "MIT",
+   "contributes": "The discipline of locating an image. Cited, nothing copied"
   }
  ],
  "locales": {
@@ -73,7 +80,8 @@
   ],
   "prohibitions": [
    "Pretending to be somebody else",
-   "Publishing personal data that are not needed"
+   "Publishing personal data that are not needed",
+   "Locating a private person, their home or minors from their photos"
   ]
  },
  "evidence": {
