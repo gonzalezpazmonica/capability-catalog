@@ -167,7 +167,7 @@
    "type": "skill-md",
    "description": "Helps an employee in Spain claim the contributory unemployment benefit and understand sick pay: who qualifies, the fifteen working days to apply, how long the benefit lasts and what it pays, who pays each day of a sick leave, and how to challenge a refusal, as in force on 31 December 2026. Use it after losing a job or when off work ill or after an accident (paro, prestación por desempleo, SEPE, baja médica, incapacidad temporal, reclamación previa).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/law/labour/claim-unemployment-or-sick-pay-in-spain/SKILL.md",
-   "digest": "sha256:eeda1d9d5a6827b90b1112533385e599f78958dbf5591bc36cc3fa1789bd47e8"
+   "digest": "sha256:85106f0038596a7d4084b7e4595444230219c338693466161c775cf85385ce20"
   },
   {
    "name": "clarify-before-building",
