@@ -1,0 +1,14 @@
+{
+ "repository": "https://github.com/ast-grep/agent-skill",
+ "commit": "eeaf83b410a230308f611dccdb8c701c1c667e20",
+ "skills": {
+  "ast-grep-outline": {"license": "ast-grep/.claude-plugin/plugin.json", "basis": "decision", "files": ["ast-grep/.claude-plugin/plugin.json", "ast-grep/skills/ast-grep-outline/SKILL.md"]},
+  "ast-grep-search": {"license": "ast-grep/.claude-plugin/plugin.json", "basis": "decision", "files": ["ast-grep/.claude-plugin/plugin.json", "ast-grep/skills/ast-grep/SKILL.md", "ast-grep/skills/ast-grep/references/rule_reference.md"]}
+ },
+ "files": {
+  "ast-grep/.claude-plugin/plugin.json": {"size": 653, "sha256": "d2b28ae79c84b18e085c3da552a9dd5f480be264ddaf8e9dd74e3c657f2077dc"},
+  "ast-grep/skills/ast-grep-outline/SKILL.md": {"size": 3959, "sha256": "c650acb78f40b3dee1f769f1a6248e2a28a904354203c20b11be8b78666fefbc"},
+  "ast-grep/skills/ast-grep/SKILL.md": {"size": 15931, "sha256": "88b1a988c836e6ef3c226f35e2fdf7207ddeb998d2b6fb90bf335d818e2be6ed"},
+  "ast-grep/skills/ast-grep/references/rule_reference.md": {"size": 11095, "sha256": "b30b0f0d0a0dbde4e7868a393335731326c440f761f14d839fb029affbd5da16"}
+ }
+}

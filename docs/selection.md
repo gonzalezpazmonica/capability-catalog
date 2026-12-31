@@ -117,6 +117,8 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
 
 19. **Official statistics of Spain**, on 31 December 2026. INE, Spain's statistics institute, published on 26 November its own [MCP server](https://github.com/es-ine/mcp), EUPL-1.2, with five read-only tools and a skill that drives them; the catalogue had nothing on INE. Its skill came in as `ine-workflow`. Its server runs on the person's computer for now, and a phone cannot connect it, so two things were written here: `read-ine-data`, a tool that reads what the API returns and works out the changes without a model, and `use-spanish-official-statistics`, which says which figure answers which question, how to read it and how to cite it. The tool's sample is three answers of the API from that morning.
 
+20. **ast-grep by its makers**, on 31 December 2026. [ast-grep](https://github.com/ast-grep/ast-grep) searches and rewrites code by its syntax tree. Its makers publish two skills in [agent-skill](https://github.com/ast-grep/agent-skill): writing rules, with their reference, and `ast-grep outline`, the map of a file before reading it. Their repository holds no licence file; its `plugin.json` declares MIT and its README says the skill follows the MIT licence of ast-grep. The maintainer accepted that reading, and it is written in the selection as a decision. `map-code` now names both commands in its deterministic route.
+
 ## Examined and not adopted
 
 Repositories worth a look that gave the catalogue nothing to adopt, so that the decision is not taken twice:
