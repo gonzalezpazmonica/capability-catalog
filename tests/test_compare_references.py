@@ -13,10 +13,15 @@ _spec.loader.exec_module(TOOL)
 APART = {"NFC": ("\u00e9", "e\u0301"), "NFKC": ("\ufb01", "fi"), "case": ("Q", "q"), "spaces": ("W W", "WW"),
          "separators": ("T-T", "TT"), "leading zeros": ("X07", "X7")}
 
-# What is answered when the rule does not name what makes them differ: with `unnamed: count`, and with `unnamed: review`
+# What is answered when the rule does not name what makes them differ: with `unnamed: count`, and with `unnamed: review`.
+# The zeros have no such state: `leading_zeros` is required, so every rule names them
 COUNTED, NOT_COVERED, FORM = ("different", "counted-difference"), ("review", "unnamed-character"), ("review", "unicode-form")
-UNNAMED = {"NFC": (FORM, FORM), "NFKC": (FORM, FORM), "case": (COUNTED, COUNTED), "spaces": (COUNTED, NOT_COVERED),
-           "separators": (COUNTED, NOT_COVERED), "leading zeros": (COUNTED, COUNTED)}
+UNSAID = ("review", "unnamed-difference")
+UNNAMED = {"NFC": (FORM, FORM), "NFKC": (FORM, FORM), "case": (UNSAID, UNSAID), "spaces": (UNSAID, NOT_COVERED),
+           "separators": (UNSAID, NOT_COVERED), "leading zeros": (COUNTED, COUNTED)}
+# What a rule says to name each thing as something that counts
+KEPT = {"case": {"keep": ["case"]}, "spaces": {"keep": ["spaces"]}, "separators": {"keep": ["-"]}, "NFC": {"unicode": "none"},
+        "NFKC": {"unicode": "none"}, "leading zeros": {"leading_zeros": "count"}}
 
 # The rows of that table in the README: two texts and what the rule says besides naming nothing
 ROWS = {"capital letters": ("ab1", "AB1", None), "a space inside": ("A B1", "AB1", None), "a separator": ("A-B1", "AB1", None),
@@ -108,8 +113,9 @@ class Tests(unittest.TestCase):
         for left, right in (("AB_17", "AB17"), ("AB_17", "AB_17"), ("AB_17", "CD99"), ("AB\u201117", "AB17"), ("\u0410B17", "AB17"), ("AB\u200b17", "AB17")):
             with self.subTest(left=left, right=right):
                 self.assertEqual(self.one(left, right), ("review", "unnamed-character"))
-        # The policy may instead say that what it does not name counts
-        self.assertEqual(self.one("AB_17", "AB17", unnamed="count"), ("different", "counted-difference"))
+        # `unnamed: count` does not say that a separator sets two references apart; naming it in `keep` does
+        self.assertEqual(self.one("AB_17", "AB17", unnamed="count"), ("review", "unnamed-difference"))
+        self.assertEqual(self.one("AB_17", "AB17", unnamed="count", keep=["_"]), ("different", "counted-difference"))
 
     def test_empty_or_only_separators_goes_to_review(self):
         for left, right in (("", ""), ("", "AB1"), ("- -", "- -"), (" - ", "/"), ("#", "#")):
@@ -145,7 +151,7 @@ class Tests(unittest.TestCase):
         for name in ("\u2011", "\u2026"):
             with self.subTest(name):
                 self.assertEqual(self.one(f"AB{name}17", wide, ignore=["case", name], unicode=None, unnamed="count"), ("review", "unicode-form"))
-        self.assertEqual(self.one("AB\u201117", "AB17", unicode="none", unnamed="count"), ("different", "counted-difference"))
+        self.assertEqual(self.one("AB\u201117", "AB17", unicode="none", unnamed="count", keep=["\u2011"]), ("different", "counted-difference"))
 
     def test_text_that_is_not_utf8_gets_an_answer(self):
         (self.tmp / "policy.json").write_text(json.dumps({"rules": [BASE]}), "utf-8")
@@ -277,11 +283,42 @@ class Tests(unittest.TestCase):
                     covered = {**naming(*rest), "unnamed": unnamed, "keep": ["\u00e9", "\u0301", "\ufb01"]}
                     self.assertEqual(judged(*APART[other], **covered), expected, unnamed)
 
+    def test_case_the_rule_does_not_name_is_not_decided(self):
+        for unnamed in ("count", "review"):
+            for change, expected in (({"ignore": []}, ("review", "unnamed-difference")),
+                                     ({"ignore": [], "keep": ["case"]}, ("different", "counted-difference")),
+                                     ({"ignore": ["case"]}, ("same", "ignored-difference"))):
+                with self.subTest(unnamed=unnamed, change=change):
+                    self.assertEqual(self.one("ab17", "AB17", unnamed=unnamed, **{"keep": [], **change}), expected)
+        # A rule cannot say both
+        (self.tmp / "policy.json").write_text(json.dumps({"rules": [{**BASE, "keep": ["case"]}]}), "utf-8")
+        self.assertEqual(self.tool("policy.json", "--pair", "A", "v1", "x", "x"),
+                         (1, 'error: policy.json: rule 1 both ignores and keeps "case"\n'))
+
+    def test_what_is_named_is_ignored_or_counted_and_what_is_not_goes_to_review(self):
+        for what, (left, right) in APART.items():
+            nothing = {"ignore": [], "keep": [], "leading_zeros": "count", "unnamed": "count", "unicode": None}
+            with self.subTest(what, named="ignore"):
+                self.assertEqual(judged(left, right, **{**naming(what), "keep": []}), ("same", "ignored-difference"))
+            with self.subTest(what, named="keep"):
+                self.assertEqual(judged(left, right, **{**nothing, **KEPT[what]}), COUNTED)
+            if what != "leading zeros":
+                with self.subTest(what, named="no"):
+                    self.assertEqual(judged(left, right, **nothing), UNNAMED[what][0])
+
+    def test_a_named_difference_decides_and_only_it_is_given_as_the_reason(self):
+        answer, _, reason, about = TOOL.judge([{**BASE, "ignore": [], "keep": ["-"]}], "A", "v1", "ab-1", "AB1", "2026-12-30")
+        self.assertEqual((answer, reason, about), ("different", "counted-difference", ["-"]))
+        answer, _, reason, about = TOOL.judge([{**BASE, "ignore": [], "keep": [], "unnamed": "count"}], "A", "v1", "a-b 1", "AB1", "2026-12-30")
+        self.assertEqual((answer, reason, about), ("review", "unnamed-difference", ["case", " ", "-"]))
+        # Zeros that only an unnamed separator keeps apart
+        self.assertEqual(judged("1-05", "15", ignore=[], keep=[], leading_zeros="ignore", unnamed="count"), ("review", "unnamed-difference"))
+
     def test_the_card_states_the_rule_of_what_may_make_two_texts_the_same(self):
         limits = json.loads((HERE / "capability.json").read_text("utf-8"))["limits"]
-        self.assertIn("Answering same because of a transformation the policy does not name: another form of a character goes to "
-                      "review when the rule has no `unicode`; case, spaces, separators and leading zeros that the rule does not ignore "
-                      "count, so the pair is different, unless it goes to review for another reason", limits["prohibitions"])
+        self.assertIn("Answering same or different because of something the policy does not say: two texts that only another "
+                      "form of a character, case, spaces or separators keep apart go to review unless the rule names it, in "
+                      "`ignore`, in `keep` or in `unicode`", limits["prohibitions"])
 
     def test_the_guide_says_what_is_answered_when_the_rule_names_nothing(self):
         rows = {}
