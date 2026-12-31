@@ -365,6 +365,8 @@ run-a-business: running out of money, business plan, strategy, company goals, ca
 # business/finance
 savia-skill-finance-cash-flow-analyst: cash flow, treasury, forecast collections; flujo de caja, tesorería, previsión de cobros
 anthropics-dcf-model: value a company, discounted cash flow, dcf, is this company worth what they ask; valorar una empresa, descuento de flujos, dcf, vale esta empresa lo que piden
+work-out-a-loan: how much is the monthly payment of a mortgage, is the APR of this loan right, shorten the term or lower the instalment, early repayment of a mortgage; cuánto es la cuota de la hipoteca, está bien calculada la TAE, reducir plazo o cuota, amortización anticipada
+value-cash-flows: what did my fund really earn with my contributions, xirr of dated payments, irr and npv of a project; cuánto ha rentado de verdad mi fondo con aportaciones, TIR de pagos con fecha, VAN de un proyecto
 
 # business/accounting
 keep-accounts: journal entry, close the month, chart of accounts, reconcile bank, balance sheet, invoice received, the bank and my books do not match, where do I record this invoice; asiento contable, cerrar el mes, pgc, conciliar banco, balance, factura recibida, el banco y mis cuentas no coinciden, dónde apunto esta factura

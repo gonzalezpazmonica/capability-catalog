@@ -1,0 +1,117 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "work-out-a-loan",
+ "version": "1.0.0",
+ "name": "Work out a loan or a mortgage",
+ "kind": "tool",
+ "license": "MIT",
+ "tags": [
+  "loan",
+  "mortgage",
+  "apr",
+  "tae",
+  "amortisation",
+  "early-repayment"
+ ],
+ "related": [
+  "value-cash-flows",
+  "finance-lending",
+  "finance-time-value-of-money",
+  "advise-on-money"
+ ],
+ "sources": [
+  {
+   "name": "Orden EHA/2899/2011, annex V, calculation of the APR (TAE)",
+   "url": "https://www.boe.es/eli/es/o/2011/10/28/eha2899",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "The equation of the APR and how time is counted"
+  },
+  {
+   "name": "BBVA, precontractual information sheet (FIPRE) of a fixed-rate mortgage, 2 December 2026",
+   "url": "https://www.bbva.es/gl/content/dam/public-web/bbvaes/documents/productos/hipotecas/FIPRE.pdf",
+   "license": "Published by the lender",
+   "contributes": "The representative example that the sample reproduces"
+  }
+ ],
+ "family": {
+  "purpose": "Works out a loan or a mortgage with fixed instalments (French amortisation) from its terms: the instalment, the interest and the total payable, the APR (TAE) with the costs that count in it, and what an early repayment saves after its compensation, without a model. Given the figures that a lender publishes, it says whether they match. Use it to compare offers, to check a representative example or a FEIN, or to decide whether to shorten the term or lower the instalment (hipoteca, préstamo personal, cuota, TAE, amortización anticipada).",
+  "inputs": [
+   "The amount, the nominal rate (TIN), the term and the costs, as options or in a text file, and optionally the figures the lender publishes"
+  ],
+  "outputs": [
+   "The instalment, the interest, the costs counted, the total cost and the total payable, the APR, whether the published figures match, and the effect of an early repayment"
+  ],
+  "exclusions": [
+   "Loans whose instalment changes by design (steps, grace periods, balloons), except a variable rate worked out at today's rate",
+   "Deciding which costs the law makes count in the APR: that is the lender's information to ask for"
+  ]
+ },
+ "tool": {
+  "usage": "[TERMS] [--amount A --rate TIN (--years Y | --months M)] [--opening-fee % --upfront X --each X --yearly X] [--repay X --after N --keep instalment|term --repay-fee %] [--schedule]",
+  "sample": [
+   "bbva-fixed-2026-12.txt",
+   "--repay",
+   "20000",
+   "--after",
+   "60",
+   "--repay-fee",
+   "2"
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "Calcular un préstamo o una hipoteca",
+   "purpose": "Calcula un préstamo o una hipoteca de cuota fija (sistema francés) a partir de sus condiciones: la cuota, los intereses y el importe total adeudado, la TAE con los gastos que cuentan en ella y lo que ahorra una amortización anticipada después de su compensación, sin modelo. Con las cifras que publica la entidad, dice si cuadran. Para comparar ofertas, comprobar un ejemplo representativo o una FEIN, o decidir entre reducir plazo o cuota (hipoteca, préstamo personal, cuota, TAE, amortización anticipada)."
+  }
+ },
+ "semantics": [
+  "README.md"
+ ],
+ "procedure": [
+  "tool.py"
+ ],
+ "judgment": [
+  "README.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "`python3` 3.9 or later."
+  }
+ ],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "It prints an error or the output does not fit what was asked",
+   "The offer has costs or dates the options cannot express"
+  ],
+  "prohibitions": [
+   "Writing files or using the network"
+  ]
+ },
+ "evidence": {
+  "status": "partial",
+  "scope": "The sample is the representative example of a fixed-rate mortgage that BBVA published on 2 December 2026, and the tool reproduces its total cost, its total payable and its APR of 4.63 % to the cent; it runs twice in every build. Tests check a loan of 1,000 at 10 % over a year (APR 10.47 %), both kinds of early repayment and a published APR that does not match. It has not been compared with the schedules of other lenders.",
+  "resources": [
+   "expected.txt"
+  ]
+ },
+ "needs": [
+  {
+   "concept": "program",
+   "resolved_by": "tool.py"
+  },
+  {
+   "concept": "expected output of the sample",
+   "resolved_by": "expected.txt"
+  },
+  {
+   "concept": "interpreter",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "README.md"
+ }
+}

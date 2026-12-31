@@ -1,0 +1,11 @@
+# Representative example of a fixed-rate mortgage in the FIPRE of BBVA dated 2 December 2026,
+# without optional products. Figures as the bank publishes them.
+amount: 150000
+rate: 3.95
+years: 25
+upfront: 391.92     # land registry note 16.82 and appraisal 375.10
+each: 0.96          # postage with each instalment
+yearly: 540         # account maintenance 240 and home insurance 300, every year
+published-total-cost: 100465.82
+published-total-due: 250465.82
+published-apr: 4.63
