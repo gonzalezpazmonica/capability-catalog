@@ -1,0 +1,126 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "go-to-court-in-spain-without-a-lawyer",
+ "version": "1.0.0",
+ "name": "Go to court in Spain without a lawyer",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "spain",
+  "small-claims",
+  "order-for-payment",
+  "mediation",
+  "legal-aid",
+  "civil-registry"
+ ],
+ "related": [
+  "count-a-legal-deadline-in-spain",
+  "check-law-in-force",
+  "deal-with-the-administration-in-spain",
+  "deal-with-a-bank-in-spain"
+ ],
+ "sources": [
+  {
+   "name": "Ley Orgánica 1/2025, de medidas en materia de eficiencia del Servicio Público de Justicia",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-76",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "The prior negotiation as a requirement, its forms and its exceptions"
+  },
+  {
+   "name": "Ley 1/2000, de Enjuiciamiento Civil",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-323",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "When no lawyer or procurador is needed, the juicio verbal, the order for payment and its opposition"
+  },
+  {
+   "name": "Ley 1/1996, de asistencia jurídica gratuita",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-750",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "Who has free legal aid, its thresholds and where to ask"
+  },
+  {
+   "name": "Ministerio de Justicia, the civil registry",
+   "url": "https://www.mjusticia.gob.es/es/ciudadania/estado-civil/registro-civil",
+   "license": "Official information",
+   "contributes": "Civil registry certificates are free, and how to get them"
+  }
+ ],
+ "family": {
+  "purpose": "Helps a person in Spain with a small civil claim: try a negotiation first, as the law now requires, claim up to 2,000 euros or a debt of any amount through the order for payment without a lawyer or a court representative, answer such an order in time, ask for free legal aid, and get civil registry certificates without paying, as in force on 31 December 2026. Use it to claim money one is owed, to answer an order for payment, or to know whether one has the right to a free lawyer (reclamar una deuda, juicio verbal, monitorio, sin abogado, MASC, justicia gratuita, certificado del Registro Civil).",
+  "inputs": [
+   "What is claimed and its amount, the documents that prove it, what was done to settle, and the notices received with their dates"
+  ],
+  "outputs": [
+   "Whether the prior negotiation is done, whether the step needs a lawyer and a procurador, what follows an opposition, whether there is free legal aid and where, and the deadline with its last day"
+  ],
+  "exclusions": [
+   "Criminal, labour and administrative cases",
+   "A claim above 2,000 euros going to trial, beyond saying that it needs a lawyer",
+   "The merits of the claim"
+  ]
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "count-a-legal-deadline-in-spain",
+    "run": "count-a-legal-deadline-in-spain --law lec --from <day of the notice> (--days N | --months N) --region <region of the court>",
+    "does": "counts a civil court deadline to its last day, leaving out August and 24 December to 6 January, and gives the last moment to file — a tool of this catalogue, `load count-a-legal-deadline-in-spain` for its usage",
+    "instead_of": "counting working days on a calendar",
+    "checks": "the output names every holiday and closed stretch it left out"
+   }
+  ],
+  "model_for": "whether the negotiation was adequate, which form to use, and the wording of the claim or the opposition"
+ },
+ "locales": {
+  "es": {
+   "name": "Ir al juzgado en España sin abogado",
+   "purpose": "Ayuda a una persona en España con una reclamación civil pequeña: intentar antes una negociación, como ahora exige la ley, reclamar hasta 2.000 euros o una deuda de cualquier importe por el proceso monitorio sin abogado ni procurador, contestar a tiempo un requerimiento de pago, pedir la justicia gratuita y obtener certificados del Registro Civil sin pagar, según lo vigente a 31 de diciembre de 2026. Para reclamar dinero que le deben, contestar un monitorio o saber si tiene derecho a un abogado gratuito (reclamar una deuda, juicio verbal, monitorio, sin abogado, MASC, justicia gratuita, certificado del Registro Civil)."
+  }
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The day a notice arrived is not known",
+   "The amount is above 2,000 euros and the case is going to trial: a lawyer should take it",
+   "The matter is criminal, labour or administrative"
+  ],
+  "prohibitions": [
+   "Promising how the court will decide",
+   "Filing anything on the person's behalf without their yes"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Each rule cites its article in the Ley Orgánica 1/2025 and in the consolidated texts of the Ley de Enjuiciamiento Civil and the Ley de asistencia jurídica gratuita in the BOE, and the Ministry of Justice, read on 31 December 2026. It has not been followed in real cases.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}

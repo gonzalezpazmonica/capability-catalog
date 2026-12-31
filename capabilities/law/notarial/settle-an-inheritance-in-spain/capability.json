@@ -1,0 +1,139 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "settle-an-inheritance-in-spain",
+ "version": "1.0.0",
+ "name": "Settle an inheritance in Spain",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "spain",
+  "inheritance",
+  "succession",
+  "will",
+  "forced-share",
+  "inheritance-tax"
+ ],
+ "related": [
+  "prepare-a-notarial-act",
+  "count-a-legal-deadline-in-spain",
+  "check-law-in-force",
+  "deal-with-the-administration-in-spain",
+  "deal-with-a-bank-in-spain"
+ ],
+ "sources": [
+  {
+   "name": "Código Civil",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "Which law, the forced shares, accepting, the inventory and renouncing"
+  },
+  {
+   "name": "Ley del Notariado",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1862-4073",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "The declaration of heirs before a notary"
+  },
+  {
+   "name": "Reglamento del Impuesto sobre Sucesiones y Donaciones",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-27678",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "The six months of the inheritance tax and their extension"
+  },
+  {
+   "name": "Texto refundido de la Ley Reguladora de las Haciendas Locales",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "The six months of the municipal capital gains tax"
+  },
+  {
+   "name": "Ministerio de Justicia, certificates of last wills and of life insurance",
+   "url": "https://www.mjusticia.gob.es/es/ciudadania/tramites/solicitud-certificado-contratos-seguros-cobertura-fallecimiento-online",
+   "license": "Official information",
+   "contributes": "When and where the certificates are asked for"
+  },
+  {
+   "name": "Regulation (EU) No 650/2012",
+   "url": "https://eur-lex.europa.eu/eli/reg/2012/650/oj",
+   "license": "EU law",
+   "contributes": "The law of an international succession"
+  }
+ ],
+ "family": {
+  "purpose": "Helps the family of a person who died in Spain through the inheritance: the certificates of wills and of life insurance, the declaration of heirs when there is no will, accepting with or without the benefit of inventory or renouncing, the forced shares of the Civil Code, and the two taxes with their six months, as in force on 31 December 2026. Use it after a death in the family, or to plan one's own (herencia, testamento, últimas voluntades, declaración de herederos, aceptar a beneficio de inventario, renunciar, legítima, impuesto de sucesiones, plusvalía).",
+  "inputs": [
+   "The day of death, the last habitual residence and nationality of the deceased, whether there is a will, and who the family is"
+  ],
+  "outputs": [
+   "Which law governs, the certificates and from which day, how the heirs are named, whether and by when to accept or renounce, the forced shares, and the last day of each tax"
+  ],
+  "exclusions": [
+   "The regional civil laws beyond saying that they come first",
+   "The amount of the inheritance tax, which each region sets",
+   "A dispute among heirs already in court"
+  ]
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "count-a-legal-deadline-in-spain",
+    "run": "count-a-legal-deadline-in-spain --law cc --from <day of death> --months 6",
+    "does": "counts the fifteen working days before the certificates, with --law 39/2015 --region madrid, and the six months of the taxes as a calendar date — a tool of this catalogue, `load count-a-legal-deadline-in-spain` for its usage",
+    "instead_of": "counting days and months on a calendar",
+    "checks": "the output names every holiday it left out"
+   }
+  ],
+  "model_for": "which law governs, whether to accept with inventory, and reading the will"
+ },
+ "locales": {
+  "es": {
+   "name": "Tramitar una herencia en España",
+   "purpose": "Acompaña a la familia de una persona fallecida en España en la herencia: los certificados de últimas voluntades y de seguros de vida, la declaración de herederos cuando no hay testamento, aceptar pura o a beneficio de inventario o renunciar, las legítimas del Código Civil y los dos impuestos con sus seis meses, según lo vigente a 31 de diciembre de 2026. Para después de un fallecimiento en la familia, o para planificar la propia (herencia, testamento, últimas voluntades, declaración de herederos, aceptar a beneficio de inventario, renunciar, legítima, impuesto de sucesiones, plusvalía)."
+  }
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The deceased lived abroad or was not Spanish: the law that governs must be settled first",
+   "A regional civil law applies",
+   "The inheritance may hold more debts than assets: a notary or a lawyer should see it before accepting"
+  ],
+  "prohibitions": [
+   "Accepting or renouncing on the person's behalf",
+   "Promising the amount of a tax"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Each rule cites its article in the consolidated texts of the Código Civil, the Ley del Notariado, the inheritance tax regulation and the local finance law in the BOE, and the Ministry of Justice, read on 31 December 2026. It has not been followed in real successions.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}

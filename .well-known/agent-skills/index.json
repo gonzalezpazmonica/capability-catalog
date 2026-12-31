@@ -163,6 +163,13 @@
    "digest": "sha256:b92a0b9fa3bed4645a9704886229376dbb2a2c02c8784c445bf9a1a0f4686567"
   },
   {
+   "name": "claim-unemployment-or-sick-pay-in-spain",
+   "type": "skill-md",
+   "description": "Helps an employee in Spain claim the contributory unemployment benefit and understand sick pay: who qualifies, the fifteen working days to apply, how long the benefit lasts and what it pays, who pays each day of a sick leave, and how to challenge a refusal, as in force on 31 December 2026. Use it after losing a job or when off work ill or after an accident (paro, prestación por desempleo, SEPE, baja médica, incapacidad temporal, reclamación previa).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/law/labour/claim-unemployment-or-sick-pay-in-spain/SKILL.md",
+   "digest": "sha256:eeda1d9d5a6827b90b1112533385e599f78958dbf5591bc36cc3fa1789bd47e8"
+  },
+  {
    "name": "clarify-before-building",
    "type": "skill-md",
    "description": "Finds out what is wanted and why before building, with only the questions that matter and a recommendation in each one. Use it when a request is ambiguous, large or expensive to redo (requirements, brainstorming, interview, scope).",
@@ -238,6 +245,13 @@
    "description": "Helps a person in Spain deal with their bank: an account without abusive fees, a card payment they did not make, the guarantee of their deposits, a mortgage or a consumer loan and its early repayment, and the complaint when the bank does not answer, with the rights and deadlines of Spanish and European law as of December 2026. Use it for everyday banking and for a dispute (cuenta de pago básica, cargo no reconocido, comisiones, hipoteca, préstamo al consumo, reclamar al banco, Banco de España).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/life/money/deal-with-a-bank-in-spain/SKILL.md",
    "digest": "sha256:0f907ccd4de4a7fb948f400a0614049e31339c8b55a2f559fd76ecf472674b4d"
+  },
+  {
+   "name": "deal-with-the-administration-in-spain",
+   "type": "skill-md",
+   "description": "Helps a person in Spain deal with a public administration: receive and read a notification, file a document with any registry and keep its receipt, answer a request in time, know when silence means yes or no, and appeal a decision, by Ley 39/2015 as in force on 31 December 2026. Use it for a letter or an electronic notice from an office, a request to correct an application, or a decision to appeal (notificación, requerimiento, subsanar, silencio administrativo, recurso de alzada, reposición, sede electrónica).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/life/organisation/deal-with-the-administration-in-spain/SKILL.md",
+   "digest": "sha256:e804df37cb4bc3871ecbd1f55b793f4d5ec4a796e5b39f0136a4f919fa44cc66"
   },
   {
    "name": "debug-root-cause",
@@ -490,6 +504,13 @@
    "description": "Designs or reviews the control that decides each action of an agent from external code, fails closed and leaves a receipt. Use it to create hooks, permissions, policies or agent guardrails (permission gate, fail closed).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/agents/governance/gate-outside-the-model/SKILL.md",
    "digest": "sha256:d70fb638a42129a8f34c56348c62aa9a5c664f2b75571d57b165d8437edc53e4"
+  },
+  {
+   "name": "go-to-court-in-spain-without-a-lawyer",
+   "type": "skill-md",
+   "description": "Helps a person in Spain with a small civil claim: try a negotiation first, as the law now requires, claim up to 2,000 euros or a debt of any amount through the order for payment without a lawyer or a court representative, answer such an order in time, ask for free legal aid, and get civil registry certificates without paying, as in force on 31 December 2026. Use it to claim money one is owed, to answer an order for payment, or to know whether one has the right to a free lawyer (reclamar una deuda, juicio verbal, monitorio, sin abogado, MASC, justicia gratuita, certificado del Registro Civil).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/law/litigation/go-to-court-in-spain-without-a-lawyer/SKILL.md",
+   "digest": "sha256:cffe8bd957a24fbaa8d53ac6ad3f2b1b986018a9dc017bac41bf3b336ac60715"
   },
   {
    "name": "hand-off-and-resume",
@@ -1092,6 +1113,13 @@
    "description": "Chooses between Bluetooth Low Energy, Wi-Fi and others for a device, and designs how it receives the network key, pairs, reconnects, saves battery and is tested for range. Use it for BLE, GATT, provisioning, pairing, SoftAP, ESP32, nRF52, advertising interval, RSSI or a connected product that customers cannot set up.",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/engineering/embedded/set-up-a-wireless-device/SKILL.md",
    "digest": "sha256:e44e2e609cc651b60e7a05a110f8f23e3d158cd007450130f8f3ef3bc2d47055"
+  },
+  {
+   "name": "settle-an-inheritance-in-spain",
+   "type": "skill-md",
+   "description": "Helps the family of a person who died in Spain through the inheritance: the certificates of wills and of life insurance, the declaration of heirs when there is no will, accepting with or without the benefit of inventory or renouncing, the forced shares of the Civil Code, and the two taxes with their six months, as in force on 31 December 2026. Use it after a death in the family, or to plan one's own (herencia, testamento, últimas voluntades, declaración de herederos, aceptar a beneficio de inventario, renunciar, legítima, impuesto de sucesiones, plusvalía).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/law/notarial/settle-an-inheritance-in-spain/SKILL.md",
+   "digest": "sha256:c6be150462ee471fbbb35aae82d1c4ad1dc72c74d6d0d54ae1f5214a2cfa45e5"
   },
   {
    "name": "simplify-code",

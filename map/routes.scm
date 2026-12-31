@@ -410,6 +410,7 @@ stripe-best-practices: charge by card, stripe, payment gateway; cobrar con tarje
 
 # law/litigation
 write-an-expert-report: expert witness report, the court has appointed me as an expert, expert opinion for the trial, reply to the other side's expert; informe pericial, me han nombrado perito, dictamen para el juicio, contestar al perito contrario
+go-to-court-in-spain-without-a-lawyer: an unpaid invoice I want to claim in court, claim a small debt in court, can I go to court without a lawyer, do I have the right to a court-appointed lawyer, I received an order for payment from the court; una factura impagada que quiero reclamar en el juzgado, reclamar una deuda pequeña en el juzgado, puedo ir a juicio sin abogado, tengo derecho a un abogado de oficio, me ha llegado un monitorio del juzgado
 
 # law/general
 spanish-law-clinica-juridica-intake: a new client at the legal clinic, the university law clinic takes a case; un cliente nuevo en la clínica jurídica, la clínica jurídica de la facultad recibe un caso
@@ -425,6 +426,7 @@ savia-skill-legal-document-drafter: draft a contract, contract template; redacta
 spanish-law-laboral-revision-despido: I was fired in Spain, dismissal letter, severance, unfair dismissal, I was kicked out of my job, they make me work Sundays without pay; me han despedido, carta de despido, finiquito, despido improcedente, me han echado del trabajo, me hacen trabajar domingos sin cobrar
 savia-skill-labour-conflict-resolver: conflict between colleagues, argument in the team, mediation, two people on the team are not speaking; conflicto entre compañeros, discusión en el equipo, mediación, dos personas del equipo no se hablan
 savia-skill-labour-convention-analyzer: collective agreement, overtime, holidays by agreement; convenio colectivo, horas extra, vacaciones según convenio
+claim-unemployment-or-sick-pay-in-spain: apply for the unemployment benefit after losing my job, how long does the unemployment benefit last, sick pay while on medical leave, the employment office turned down my unemployment claim; pedir la prestación por desempleo después de perder el trabajo, cuánto dura el paro, cuánto paga la seguridad social estando de baja médica, el SEPE me ha denegado el paro
 
 # law/privacy
 spanish-law-proteccion-datos-brecha: data leak, personal data breach, notify the data protection authority, we sent the customer list to the wrong person, patient data got out; fuga de datos, brecha de datos personales, avisar a la aepd, hemos enviado la lista de clientes a quien no era, se han filtrado datos de pacientes
@@ -439,6 +441,9 @@ spanish-law-inmobiliario-compraventa: buy a house in Spain, deposit contract, mo
 
 # law/family
 spanish-law-familia-convenio: divorce, custody, custody agreement, we are separating and have a child; divorcio, custodia, convenio regulador, nos separamos y tenemos un hijo
+
+# law/notarial
+settle-an-inheritance-in-spain: a relative died without a will and we do not know who the heirs are, renounce an inheritance that has more debts than assets, the six months to pay the inheritance tax, the certificate of last wills; ha muerto un familiar sin testamento y no sabemos quiénes son los herederos, renunciar a una herencia que tiene más deudas que bienes, los seis meses para pagar el impuesto de sucesiones, el certificado de últimas voluntades
 
 # law/consumer
 spanish-law-consumo-condiciones-generales: claim against a company, refund, unfair clause, the product is faulty and they will not refund me; reclamar a una empresa, devolución, cláusula abusiva, el producto está defectuoso y no me devuelven el dinero
@@ -718,6 +723,7 @@ hodios-make-life-decision: a decision that changes my life; una decisión import
 hermes-weekly-review-planning: plan my week, what was left over from last week, weekly review; planifica mi semana, qué me quedó pendiente la semana pasada, revisión semanal
 hermes-apple-reminders: put a reminder on my iphone, reminders of the mac; ponme un recordatorio en el iphone, recordatorios del mac
 hermes-apple-notes: write it down in the notes app of my mac; apúntalo en las notas del mac
+deal-with-the-administration-in-spain: the town hall sent me an official notification, the office asks me to correct my application, the administration never answered my application, appeal a decision of a public office; el ayuntamiento me ha mandado una notificación, me requieren que subsane la solicitud, la administración no ha resuelto mi solicitud, recurso de alzada o de reposición contra una resolución
 
 # education/learning
 spanish-law-estudiante-derecho-oposiciones: I am preparing for the exams to become a judge or a notary in Spain, a topic of the oposiciones; preparo oposiciones a judicatura o a notarías, un tema de las oposiciones

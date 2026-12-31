@@ -138,6 +138,8 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
 
     None of those sources counted a deadline: the clinic's skill keeps a list of them and the procedural one explains the rules. So a tool was written here, `count-a-legal-deadline-in-spain`. It counts a deadline to its last day by Ley 39/2015, the LEC, the LRJS, the LJCA or the Civil Code, with the national and regional holidays of 2026 and 2027 that the BOE published, and says until when a filing in court is still on time. Its sample is an appeal notified in Cantabria in July 2027, where August and two holidays of the region change the result. `run-a-public-procedure` now names it in its deterministic route.
 
+    Nor did any source walk a person through the four dealings with the State that come up most, so four methods were written here from the consolidated texts of the BOE, each rule with its article: `deal-with-the-administration-in-spain` (notifications, registries, silence and appeals, by Ley 39/2015), `go-to-court-in-spain-without-a-lawyer` (the prior negotiation of Ley Orgánica 1/2025, the order for payment, free legal aid and the civil registry), `claim-unemployment-or-sick-pay-in-spain` (the unemployment benefit and the sick leave, with the base that Real Decreto-ley 31/2026 changed from 1 December 2026) and `settle-an-inheritance-in-spain` (certificates, heirs, accepting or renouncing, forced shares and the two taxes). The deadlines of all four are counted by the tool.
+
 
 ## Examined and not adopted
 

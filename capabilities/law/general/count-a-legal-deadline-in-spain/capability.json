@@ -2,7 +2,7 @@
  "profile": "octp/0.2-draft",
  "publisher": "gonzalezpazmonica",
  "id": "count-a-legal-deadline-in-spain",
- "version": "1.0.0",
+ "version": "1.0.1",
  "name": "Count a legal deadline in Spain",
  "kind": "tool",
  "license": "MIT",
@@ -23,7 +23,11 @@
   "spanish-law-procesal-calculadora-plazos",
   "spanish-law-clinica-juridica-plazos",
   "run-a-public-procedure",
-  "check-law-in-force"
+  "check-law-in-force",
+  "deal-with-the-administration-in-spain",
+  "go-to-court-in-spain-without-a-lawyer",
+  "claim-unemployment-or-sick-pay-in-spain",
+  "settle-an-inheritance-in-spain"
  ],
  "sources": [
   {

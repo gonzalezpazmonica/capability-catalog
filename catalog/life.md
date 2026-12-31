@@ -8,7 +8,7 @@ Someone is in danger, or it is about home, family, money, travel or free time. G
 - [Trips and travel](#trips-and-travel): 24
 - [Children, partner, relatives and pets](#children-partner-relatives-and-pets): 34
 - [Games, hobbies and art for pleasure](#games-hobbies-and-art-for-pleasure): 31
-- [Habits, paperwork, decisions and difficult conversations](#habits-paperwork-decisions-and-difficult-conversations): 67
+- [Habits, paperwork, decisions and difficult conversations](#habits-paperwork-decisions-and-difficult-conversations): 68
 
 ## First aid and preparedness
 
@@ -238,6 +238,7 @@ Someone is in danger, or it is about home, family, money, travel or free time. G
 
 | Capability | Purpose | Origin | Licence |
 |---|---|---|---|
+| [deal-with-the-administration-in-spain](../capabilities/life/organisation/deal-with-the-administration-in-spain/) | Helps a person in Spain deal with a public administration: receive and read a notification, file a document with any registry and keep its receipt, answer a request in time, know when silence means yes or no, and… | This catalogue | MIT |
 | [hermes-apple-notes](../capabilities/life/organisation/hermes-apple-notes/) | Manage Apple Notes via memo CLI: create, search, edit. | NousResearch/hermes-agent | MIT |
 | [hermes-apple-reminders](../capabilities/life/organisation/hermes-apple-reminders/) | Apple Reminders via remindctl: add, list, complete. | NousResearch/hermes-agent | MIT |
 | [hermes-weekly-review-planning](../capabilities/life/organisation/hermes-weekly-review-planning/) | Weekly reset: commitments, stalled work, next-week plan. | NousResearch/hermes-agent | MIT |
