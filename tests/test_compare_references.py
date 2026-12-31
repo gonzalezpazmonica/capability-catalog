@@ -89,6 +89,26 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.one(wide, "AB1", unicode="NFKC"), ("same", "ignored-difference"))
         self.assertEqual(self.one(composed, apart, keep=keep, unicode="none"), ("different", "counted-difference"))
 
+    def test_a_rule_names_each_character_as_it_writes_the_text(self):
+        # NFC, NFKC and case rewrite the text: a name they would rewrite could never match it
+        for change in ({"ignore": ["\u2011"], "unicode": "NFKC"}, {"ignore": ["\u0387"]}, {"keep": ["\u2011"], "unicode": "NFKC"},
+                       {"keep": ["\u212b"]}, {"ignore": ["\u2026"], "unicode": "NFKC"}, {"ignore": ["case", "\u24b6"]},
+                       {"ignore": ["case", "\u24d0"], "keep": ["\u24b6"]}):
+            with self.subTest(change):
+                (self.tmp / "policy.json").write_text(json.dumps({"rules": [{**BASE, **change}]}), "utf-8")
+                code, out = self.tool("policy.json", "--pair", "A", "v1", "x", "x")
+                self.assertEqual(code, 1)
+                self.assertTrue(out.startswith("error: policy.json: rule 1 "), out)
+        # Named as it is written, it reaches the other spellings of the text
+        self.assertEqual(self.one("AB\u201117", "AB17", ignore=["\u2010"], unicode="NFKC"), ("same", "ignored-difference"))
+
+    def test_another_form_does_not_bring_back_what_the_rule_ignores(self):
+        wide = "\uff21B17"
+        for name in ("\u2011", "\u2026"):
+            with self.subTest(name):
+                self.assertEqual(self.one(f"AB{name}17", wide, ignore=["case", name], unicode=None, unnamed="count"), ("review", "unicode-form"))
+        self.assertEqual(self.one("AB\u201117", "AB17", unicode="none", unnamed="count"), ("different", "counted-difference"))
+
     def test_what_cannot_be_seen_is_not_decided_by_the_text_alone(self):
         keep = ["spaces", "/", "-"]
         for left, right in (("AB17 ", "AB17"), ("AB\u00a017", "AB 17")):
