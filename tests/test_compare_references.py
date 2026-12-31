@@ -21,7 +21,7 @@ UNNAMED = {"NFC": (FORM, FORM), "NFKC": (FORM, FORM), "case": (UNSAID, UNSAID), 
            "separators": (UNSAID, NOT_COVERED), "leading zeros": (COUNTED, COUNTED)}
 # What a rule says to name each thing as something that counts
 KEPT = {"case": {"keep": ["case"]}, "spaces": {"keep": ["spaces"]}, "separators": {"keep": ["-"]}, "NFC": {"unicode": "none"},
-        "NFKC": {"unicode": "none"}, "leading zeros": {"leading_zeros": "count"}}
+        "NFKC": {"unicode": "none", "keep": ["case"]}, "leading zeros": {"leading_zeros": "count"}}
 
 # The rows of that table in the README: two texts and what the rule says besides naming nothing
 ROWS = {"capital letters": ("ab1", "AB1", None), "a space inside": ("A B1", "AB1", None), "a separator": ("A-B1", "AB1", None),
@@ -269,6 +269,9 @@ class Tests(unittest.TestCase):
                 self.assertNotEqual(answer, "same", reason)
                 # A form is left unsaid only by a rule without `unicode`, so a rule that names NFC or NFKC does count it
                 said = naming(named)["unicode"] is not None and other in ("NFC", "NFKC")
+                if (named, other) == ("NFC", "NFKC"):  # full case folding opens the ligature too, so `case` has to be said
+                    self.assertEqual((answer, reason), UNSAID)
+                    answer, reason = judged(left, right, **{**naming(named), "keep": ["case"]})
                 self.assertEqual((answer, reason), COUNTED if said else UNNAMED[other][0])
                 self.assertEqual(judged(left, right, **naming(named, other))[0], "same")
         # And each alone, under a rule that names all the others
@@ -313,6 +316,12 @@ class Tests(unittest.TestCase):
         self.assertEqual((answer, reason, about), ("review", "unnamed-difference", ["case", " ", "-"]))
         # Zeros that only an unnamed separator keeps apart
         self.assertEqual(judged("1-05", "15", ignore=[], keep=[], leading_zeros="ignore", unnamed="count"), ("review", "unnamed-difference"))
+
+    def test_a_sign_that_has_a_case_is_still_a_sign(self):
+        # Ⓐ is not a letter: taking case away writes it ⓐ, which is the same sign nobody named
+        for change in ({"ignore": []}, {"ignore": ["case"]}, {"ignore": [], "keep": ["case"]}):
+            with self.subTest(change):
+                self.assertEqual(judged("\u24b61", "1", **{"keep": [], "unnamed": "count", **change}), ("review", "unnamed-difference"))
 
     def test_the_card_states_the_rule_of_what_may_make_two_texts_the_same(self):
         limits = json.loads((HERE / "capability.json").read_text("utf-8"))["limits"]

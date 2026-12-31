@@ -1,5 +1,5 @@
 other-policy.json, sha256 b880ebdbdd4a: 2 rules, 2 in force
-1  A/v1  “ab-001 7” “AB0017”  different counted-difference: case, “-”
+1  A/v1  “ab-001 7” “AB0017”  different counted-difference: “-”
 2  A/v1  “AB-0017” “AB-17”  same ignored-difference: leading zeros
 3  A/v1  “AB/17” “AB17”  same ignored-difference: “/”
 4  B/v1  “AB-0017” “AB0017”  same ignored-difference: “-”

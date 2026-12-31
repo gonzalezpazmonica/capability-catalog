@@ -31,25 +31,25 @@ A JSON object with a list of `rules`, one for each origin and version of its for
 | `origin`, `format` | required | Whose references they are, and in which version of its format |
 | `ignore` | required | What does not count: `case`, `spaces` (of any kind; the controls U+001C to U+001F are not spaces), or one separator each time, such as `-` |
 | `leading_zeros` | required | `count` or `ignore` the zeros in front of a number |
-| `unnamed` | required | What to do with a character the rule does not name: `review`, or `count` it |
+| `unnamed` | required | What to do with a character the rule does not name: `review`, or `count` it. Counting it does not say that a separator alone sets two references apart |
 | `state` | required | `in force`, `proposed`, `suspended` or `withdrawn`. Only `in force` is used |
-| `keep` | | What counts and is covered: `spaces`, or one character each time, such as `/` or `ñ` |
+| `keep` | | What counts and is covered: `case`, `spaces`, or one character each time, such as `/` or `ñ` |
 | `unicode` | | `NFC`, `NFKC` or `none`. Without it, two texts that differ only in the form of a character go to review, also with `case` ignored |
 | `review_by` | | After that date the rule is not used. `--today` fixes the date of a run |
 | `id`, `source`, `why`, `note` | | Texts for people; `id` and the reason go with each answer in `--json` |
 
 **Only what the policy names makes two texts the same.** `case` joins one character with one character of the same form, such as `É` with `é`, `Σ` with `ς` or a wide `Ａ` with a wide `ａ`. Full Unicode case folding does more: it writes the Kelvin sign as `k`, the micro sign as the Greek `μ`, the ligature `ﬁ` as `fi` and `ß` as `ss`. With `case` ignored, two texts that only that makes equal go to review with `unicode-form`, unless `unicode` names the form (`NFKC` for the ligature; no form joins `ß` and `ss`, so they go to review under any rule that ignores `case`). Nor does `case` turn the iota written under a letter (U+0345) into the letter `ι`.
 
-What the rule does not name never makes two texts the same, but it does not always send them to review. Under a rule that ignores and keeps nothing:
+**What the policy does not say is not decided.** Leaving `case` out of `ignore` does not say that capital letters count: `keep` says it. When only case, spaces, separators or signs that the rule neither ignores nor keeps hold two texts apart, they go to review with `unnamed-difference` (or `unnamed-character`, with `unnamed: review`). When something that counts also separates them, they are different, and the reason names only that. Zeros are always said: `leading_zeros` is required. Under a rule that ignores and keeps nothing:
 
 | Only difference | Texts | `unnamed: count` | `unnamed: review` |
 |---|---|---|---|
-| capital letters | `ab1` `AB1` | different `counted-difference` | different `counted-difference` |
-| a space inside | `A B1` `AB1` | different `counted-difference` | review `unnamed-character` |
-| a separator | `A-B1` `AB1` | different `counted-difference` | review `unnamed-character` |
+| capital letters | `ab1` `AB1` | review `unnamed-difference` | review `unnamed-difference` |
+| a space inside | `A B1` `AB1` | review `unnamed-difference` | review `unnamed-character` |
+| a separator | `A-B1` `AB1` | review `unnamed-difference` | review `unnamed-character` |
 | a zero in front | `X07` `X7` | different `counted-difference` | different `counted-difference` |
 | a space at one end | `AB1 ` `AB1` | review `invisible-difference` | review `unnamed-character` |
-| ß for ss | `ß1` `ss1` | different `counted-difference` | review `unnamed-character` |
+| ß for ss | `ß1` `ss1` | review `unnamed-difference` | review `unnamed-character` |
 | another form, no `unicode` | `ﬁ1` `fi1` | review `unicode-form` | review `unicode-form` |
 | another form, `unicode: NFC` | `Ａ1` `A1` | different `counted-difference` | review `unnamed-character` |
 
@@ -67,13 +67,14 @@ The policy is written and kept by whoever owns the references, for instance in t
 |---|---|---|
 | same | `identical` | The same text |
 | same | `ignored-difference` | They differ only in what the rule says does not count |
-| different | `counted-difference` | They differ only in what counts, which is named |
+| different | `counted-difference` | They differ in what the rule says counts, which is named |
 | different | `text-differs` | They differ in more than that |
 | review | `no-rule`, `rule-not-in-force`, `rules-conflict`, `rule-expired` | There is not exactly one rule that can be used |
 | review | `empty` | One is empty or has only separators |
 | review | `unicode-form` | They differ only in the form of a character and the rule has no `unicode`, or `case` is ignored and only full case folding, which changes how many characters write it or their form, makes them equal |
 | review | `unnamed-character` | A character the rule does not cover, with `unnamed: review` |
 | review | `invisible-difference` | They differ only in what cannot be seen |
+| review | `unnamed-difference` | Only case, spaces, separators or signs that the rule neither ignores nor keeps hold them apart |
 
 **Exit code** 0 if every pair was decided; 1 if one goes to review, differs from what was expected, or on an error.
 
@@ -85,7 +86,7 @@ The same pairs under [`other-policy.json`](sample/other-policy.json), where zero
 
 ```text
 other-policy.json, sha256 b880ebdbdd4a: 2 rules, 2 in force
-1  A/v1  “ab-001 7” “AB0017”  different counted-difference: case, “-”
+1  A/v1  “ab-001 7” “AB0017”  different counted-difference: “-”
 2  A/v1  “AB-0017” “AB-17”  same ignored-difference: leading zeros
 3  A/v1  “AB/17” “AB17”  same ignored-difference: “/”
 4  B/v1  “AB-0017” “AB0017”  same ignored-difference: “-”
@@ -131,5 +132,5 @@ With a column `expected` (`same`, `different` or `review`), it counts the four w
 - **Gives:** for each pair, `same`, `different` or `review` and the reason; counts; with `--json`, all of it for a program.
 - **Not for:** finding records of the same person without a shared identifier, with typos: use [`match-records`](../match-records/). Nor for deciding the rule: that is the owner's.
 - **Keep in mind:** both references of a pair are of one origin and format; a pair from two origins needs its own rule. It does not know whether two references name the same thing in the world.
-- **From 1.0:** policies need `leading_zeros` and `unnamed`, `leading zeros` is no longer written in `ignore`, Unicode is normalised only if the rule says so, and a pair sent to review exits with 1.
+- **From 1.0:** policies need `leading_zeros` and `unnamed`, `leading zeros` is no longer written in `ignore`, Unicode is normalised only if the rule says so, case, spaces and separators count only if `keep` names them, and a pair sent to review exits with 1.
 - It only reads and uses no network. `python3 tool.py --help` lists its options.

@@ -2,10 +2,11 @@
 """Decides whether two references are the same by a policy it is given, and says which reason decided.
 
 The policy has one rule for each origin and version of its format: what does not count (case, spaces, separators named
-one by one), what counts, whether leading zeros count, and what to do with a character it does not name. There is no
+one by one), what counts, whether leading zeros count, and what to do with a character it does not name. What it says
+neither counts nor does not: if only that keeps two references apart, a person decides. There is no
 rule built in: without a policy nothing is decided. The answer is same, different or review, with a reason from a closed
 list: identical, ignored-difference, counted-difference, text-differs, no-rule, rule-not-in-force, rules-conflict,
-rule-expired, empty, unicode-form, unnamed-character, invisible-difference. Exit code 0 if every pair was decided;
+rule-expired, empty, unicode-form, unnamed-character, invisible-difference, unnamed-difference. Exit code 0 if every pair was decided;
 1 if one goes to review, differs from the answer expected, or on an error."""
 import argparse
 import csv
@@ -87,6 +88,27 @@ def unnamed(text, rule):
     return [c for c in normal(text, rule.get("unicode")) if not (c.isascii() and c.isalnum()) and c not in named and not (space(c) and "spaces" in named)]
 
 
+def unsaid(left, right, rule):
+    """What the rule neither ignores nor keeps and could be all that keeps two references apart: case, and each space,
+    separator or sign in them. Letters, their marks and digits are not separators; `leading_zeros` is always said."""
+    more = {c for c in unnamed(left, rule) + unnamed(right, rule) if not c.isalnum() and unicodedata.category(c)[0] != "M"}
+    return more if "case" in rule["ignore"] or "case" in rule.get("keep", []) else more | {"case"}
+
+
+def forms_apart(left, right, ignore, form):
+    """Whether only a rewriting the rule does not name makes the two equal: full case folding under any rule, and NFKC
+    when the rule says nothing about forms."""
+    return apply(left, ignore, form, True) == apply(right, ignore, form, True) or form is None and other_form(left, right, ignore, form)
+
+
+def alike(left, right, ignore, more, form):
+    """Whether the two are equal once `more` is ignored too, taken out with the rest or after it: taking a separator out
+    first would change which zeros lead a number."""
+    more = more | {cased(x) for x in more if len(x) == 1}  # a sign with a case, as Ⓐ, is looked for in text without case
+    after = (apply(apply(x, ignore, form), more, form) for x in (left, right))
+    return forms_apart(left, right, ignore | more, form) or len(set(after)) == 1
+
+
 def visible(text):
     """What a person sees: every space as one, without invisible characters or spaces at the ends."""
     return "".join(" " if c.isspace() else c for c in text if c.isspace() or unicodedata.category(c) not in ("Cf", "Cc")).strip()
@@ -125,7 +147,7 @@ def fault(rule):
     for k, allowed in CHOICES.items():
         if k in rule and rule[k] not in allowed:
             return f"needs in “{k}” one of: {', '.join(allowed)}"
-    for k, words in (("ignore", ("case", "spaces")), ("keep", ("spaces",))):
+    for k, words in (("ignore", ("case", "spaces")), ("keep", ("case", "spaces"))):
         items = rule.get(k, [])
         if not isinstance(items, list):
             return f"needs a list in “{k}”"
@@ -138,7 +160,7 @@ def fault(rule):
             if as_text != x:
                 return f"cannot have {json.dumps(x)} in “{k}”: this rule writes it as {json.dumps(as_text)}, name that"
     fold = "case" in rule["ignore"]
-    both = sorted(set(rule["ignore"]) & {x if x == "spaces" else written(x, fold, rule.get("unicode")) for x in rule.get("keep", [])})
+    both = sorted(set(rule["ignore"]) & {x if len(x) > 1 else written(x, fold, rule.get("unicode")) for x in rule.get("keep", [])})
     if both:
         return f"both ignores and keeps {json.dumps(both[0])}"
     if "review_by" in rule:
@@ -188,9 +210,8 @@ def judge(rules, origin, form, left, right, today):
     a, b = apply(left, ignore, uni), apply(right, ignore, uni)
     if not any(c.isalnum() for c in a) or not any(c.isalnum() for c in b):
         return "review", mark, "empty", []
-    # What only an unnamed rewriting makes equal is neither the same nor different: full case folding under any rule, and
-    # NFKC when the policy says nothing about forms.
-    if a != b and (apply(left, ignore, uni, True) == apply(right, ignore, uni, True) or uni is None and other_form(left, right, ignore, uni)):
+    # What only an unnamed rewriting makes equal is neither the same nor different
+    if a != b and forms_apart(left, right, ignore, uni):
         return "review", mark, "unicode-form", []
     if rule["unnamed"] == "review":
         loose = sorted(set(unnamed(left, rule) + unnamed(right, rule)))
@@ -204,6 +225,14 @@ def judge(rules, origin, form, left, right, today):
         return "same", mark, "ignored-difference", aside or ["Unicode form"]
     if apply(visible(left), ignore, uni) == apply(visible(right), ignore, uni):
         return "review", mark, "invisible-difference", sorted({c for c in left + right if c != " " and (c.isspace() or unicodedata.category(c) in ("Cf", "Cc"))}) or ["a space at one end"]
+    # Nor is it different while only what the rule does not say keeps the two apart
+    more = unsaid(left, right, rule)
+    if alike(left, right, ignore, more, uni):
+        about = [x for x in sorted(more - {"case"}) if not alike(left, right, ignore, more - {x}, uni)]
+        about = (["case"] if "case" in more and not alike(left, right, ignore, more - {"case"}, uni) else []) + about
+        return "review", mark, "unnamed-difference", about or sorted(more)
+    # A difference that counts is left: the reason names only what the rule says
+    ignore |= more
     counted = [w for w in ("case", "spaces", "leading zeros", "Unicode form") if w not in ignore]
     counted += sorted({c for c in normal(left, uni) + normal(right, uni) if not c.isalnum() and not c.isspace()} - ignore)
 
