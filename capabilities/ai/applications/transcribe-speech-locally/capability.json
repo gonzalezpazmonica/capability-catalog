@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "transcribe-speech-locally",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Transcribe speech locally",
   "kind": "skill",
   "license": "MIT",
@@ -20,7 +20,8 @@
     "cursor-add-dictation",
     "microsoft-azure-ai-transcription-py",
     "compare-and-validate-models",
-    "serve-models"
+    "serve-models",
+    "synthesise-speech-locally"
   ],
   "sources": [
     {

@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "score-transcripts",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Score transcripts",
   "kind": "tool",
   "license": "MIT",
@@ -14,7 +14,8 @@
   ],
   "related": [
     "transcribe-speech-locally",
-    "compare-and-validate-models"
+    "compare-and-validate-models",
+    "synthesise-speech-locally"
   ],
   "tool": {
     "usage": "REFERENCE HYPOTHESIS [--lines] [--strip-accents] [--no-brackets] [--drop WORDS] [--max PERCENT]",

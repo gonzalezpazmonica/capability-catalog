@@ -1199,6 +1199,13 @@
    "digest": "sha256:90c2625843005da11c0f702dc55ff6dee8e595e9397a64cc7cf572f7ef4b3906"
   },
   {
+   "name": "synthesise-speech-locally",
+   "type": "skill-md",
+   "description": "Chooses, measures and sets up an engine that turns text into speech on the person's own computer, so the script and the voice do not leave it: what the job needs, a short list with its licences, the owner's consent before cloning a voice, a test that transcribes the result back and counts the words it missed, and the label the AI Act asks for. Use it for narration, voice-overs, audiobooks, accessibility or a voice of one's own without a cloud service (text-to-speech, TTS, voice cloning, Kokoro, Piper, Chatterbox, ZONOS3).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/ai/applications/synthesise-speech-locally/SKILL.md",
+   "digest": "sha256:89853af2ab49639e744008e0f86e7b06a1b834ede79bd52719454eb0dc519b4e"
+  },
+  {
    "name": "teach-languages",
    "type": "skill-md",
    "description": "Designs language lessons by level: communicative goal, real task, controlled to free practice, correction that serves and vocabulary review. Use it for ESL lesson, Spanish as a foreign language, CEFR exercises, speaking activity, writing correction or language exam preparation.",
