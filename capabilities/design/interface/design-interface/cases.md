@@ -8,3 +8,6 @@ They check whether whoever adopts it applies the criterion. They have not been r
 | Internal issue dashboard | Precision and readable density, no hero or animations |
 | Testimonials are missing | Leaves the slot marked and does not invent them |
 | “Improve the margins” on an existing site | Does not change colours or copy |
+| They ask to clean up a screen that is already well designed | Says so, and proposes at most three refinements with exact values |
+| The plan is ready and the person has not answered | Waits, without editing anything |
+| A dashboard opens with “Welcome back! 👋” | Names the page and the period instead |

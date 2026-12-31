@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "longbridge",
+ "id": "nsh-build-apps",
+ "version": "1.0.0",
+ "name": "build-apps",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/longbridge/nsh",
+  "commit": "dc025e6ad930443351b494b85383aec95f93b8ec",
+  "path": "skills/nsh/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build, run, test and package Native Shell (NSH) apps in Rust, TSX or both. Use for NSH development requests and projects with nsh.json, nsh-* crate dependencies or imports from nsh modules. Covers NSH reactivity, components, styling and tooling, with Coding Guides and working app recipes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/nsh/SKILL.md"
+ ],
+ "procedure": [
+  "skills/nsh/SKILL.md"
+ ],
+ "judgment": [
+  "skills/nsh/SKILL.md",
+  "skills/nsh/references/coding-guides.md",
+  "skills/nsh/references/mixed.md",
+  "skills/nsh/references/rust-recipe.md",
+  "skills/nsh/references/rust-testing.md",
+  "skills/nsh/references/rust-ui.md",
+  "skills/nsh/references/rust.md",
+  "skills/nsh/references/tooling.md",
+  "skills/nsh/references/tsx-recipe.md",
+  "skills/nsh/references/tsx.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "It needs the nsh command, version 0.12 here, and the toolchain of each platform you build for. It asks before installing tools, signing or publishing packages."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/nsh/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/nsh/SKILL.md"
+ }
+}

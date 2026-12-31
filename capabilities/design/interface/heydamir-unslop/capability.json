@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "heydamir",
+ "id": "heydamir-unslop",
+ "version": "1.0.0",
+ "name": "unslop",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/heydamir/unslop",
+  "commit": "86c7e48a902b3ebab404a79489efdf16ae068773",
+  "path": "skills/unslop/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, \"New ✨\" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, for dashboards, apps and landing pages.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/unslop/SKILL.md"
+ ],
+ "procedure": [
+  "skills/unslop/SKILL.md"
+ ],
+ "judgment": [
+  "skills/unslop/SKILL.md",
+  "skills/unslop/references/cjk.md",
+  "skills/unslop/references/effects.md",
+  "skills/unslop/references/refs.md",
+  "skills/unslop/references/rtl.md",
+  "skills/unslop/references/signs.md",
+  "skills/unslop/references/tokens.md",
+  "skills/unslop/references/visuals.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "By Damir Sokolovsky (@heydamir), under CC BY 4.0: keep that credit. It stops after the audit and the direction for the person's yes, and asks before every image that costs money. Saving a live page and the story video need Playwright with Chromium; the video also needs FFmpeg."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/unslop/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/unslop/SKILL.md"
+ }
+}

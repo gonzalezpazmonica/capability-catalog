@@ -15327,5 +15327,29 @@
   "notices": {
    "frontend-cite": "It needs the frontend-cite program from the same repository (0.2.0, not on npm yet, tried only on Windows). Transcription downloads whisper.cpp and a model only after the person's yes; screenshots in an export can hold personal data."
   }
+ },
+ "heydamir/unslop": {
+  "commit": "86c7e48a902b3ebab404a79489efdf16ae068773",
+  "license": "CC-BY-4.0",
+  "prefix": "heydamir",
+  "notices": {
+   "unslop": "By Damir Sokolovsky (@heydamir), under CC BY 4.0: keep that credit. It stops after the audit and the direction for the person's yes, and asks before every image that costs money. Saving a live page and the story video need Playwright with Chromium; the video also needs FFmpeg."
+  },
+  "skills": {
+   "unslop": "skills/unslop/SKILL.md"
+  }
+ },
+ "longbridge/nsh": {
+  "commit": "dc025e6ad930443351b494b85383aec95f93b8ec",
+  "license": "Apache-2.0",
+  "prefix": "nsh",
+  "notices": {
+   "build-apps": "It needs the nsh command, version 0.12 here, and the toolchain of each platform you build for. It asks before installing tools, signing or publishing packages.",
+   "design-guides": "Written for Native Shell apps; most of the guide applies to any interface."
+  },
+  "skills": {
+   "build-apps": "skills/nsh/SKILL.md",
+   "design-guides": "skills/nsh-design-guides/SKILL.md"
+  }
  }
 }

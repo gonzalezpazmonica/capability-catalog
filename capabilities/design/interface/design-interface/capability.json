@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "design-interface",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Design interfaces with a point of view",
   "kind": "skill",
   "license": "MIT",
@@ -17,7 +17,9 @@
   "related": [
     "savia-command-visual-qa",
     "savia-command-a11y-audit",
-    "emilkowalski-emil-design-eng"
+    "emilkowalski-emil-design-eng",
+    "heydamir-unslop",
+    "write-a-design-md"
   ],
   "sources": [
     {
@@ -50,6 +52,14 @@
       "path": "skills/emil-design-eng/SKILL.md",
       "license": "MIT",
       "contributes": "Motion with a purpose"
+    },
+    {
+      "name": "heydamir/unslop",
+      "url": "https://github.com/heydamir/unslop/blob/86c7e48a902b3ebab404a79489efdf16ae068773/skills/unslop/SKILL.md",
+      "commit": "86c7e48a902b3ebab404a79489efdf16ae068773",
+      "path": "skills/unslop/SKILL.md",
+      "license": "CC-BY-4.0",
+      "contributes": "How much to change after the audit, waiting for the yes, the order of the passes, quiet chrome around one or two rich moments, and words that describe every template (by Damir Sokolovsky)"
     }
   ],
   "locales": {

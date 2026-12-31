@@ -321,7 +321,7 @@
    "type": "skill-md",
    "description": "Designs or improves an interface with a visual direction chosen for that request, avoiding the generic look, and checks it on screen. Use it for pages, applications, components or redesigns (UI, frontend, landing page, UX, CSS).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/design/interface/design-interface/SKILL.md",
-   "digest": "sha256:6ab07344b1b4d90269bbf24e2142248a7748c5a4b6bd6eb99907f0c86bd0edcf"
+   "digest": "sha256:341385f70183e19d40dd1507b1c65cb586e9dabf5b49c1f4826b7e490bfa374c"
   },
   {
    "name": "design-modules-and-apis",
@@ -1344,6 +1344,13 @@
    "description": "Approaches a repair or installation job in the trades: safety before touching, orderly fault finding, what the job needs and a quote with assumptions. Use it for electrician, plumber, heating or air conditioning technician, appliance repair, trade quote or a call-out that keeps coming back.",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/engineering/electrical/work-the-trades/SKILL.md",
    "digest": "sha256:90106f68501b1c9620387ff2eb3598f65c09f5b7d8fbfca2c8d0ffdfed401901"
+  },
+  {
+   "name": "write-a-design-md",
+   "type": "skill-md",
+   "description": "Writes or updates the DESIGN.md of the person's own product, the file that tells coding agents how its interface looks and why, in the open format of Google Labs, and checks it with that format's tool. Use it to put a design system in writing for agents, draw one out of existing code, or keep it current (DESIGN.md, design tokens, Stitch).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/design/interface/write-a-design-md/SKILL.md",
+   "digest": "sha256:6262652ded2d8341785f4c500ef7436f393f60398610b7aff7a3411a92876506"
   },
   {
    "name": "write-a-maintenance-procedure",
