@@ -1,0 +1,111 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "value-cash-flows",
+ "version": "1.0.0",
+ "name": "Value dated cash flows",
+ "kind": "tool",
+ "license": "MIT",
+ "tags": [
+  "xirr",
+  "irr",
+  "npv",
+  "money-weighted-return",
+  "cash-flows"
+ ],
+ "related": [
+  "work-out-a-loan",
+  "finance-time-value-of-money",
+  "anthropics-dcf-model",
+  "advise-on-money"
+ ],
+ "sources": [
+  {
+   "name": "Microsoft, XIRR function",
+   "url": "https://support.microsoft.com/en-us/office/xirr-function-de1242ec-6477-445b-b11b-a303ad9adc9d",
+   "license": "Documentation",
+   "contributes": "The convention of days over 365 and the example the tests reproduce"
+  },
+  {
+   "name": "Microsoft, XNPV function",
+   "url": "https://support.microsoft.com/en-us/office/xnpv-function-1b42bbf6-370f-4532-a0eb-d67c16b664b7",
+   "license": "Documentation",
+   "contributes": "The net present value of dated flows and its example"
+  }
+ ],
+ "family": {
+  "purpose": "Works out the rate of return of dated cash flows (XIRR, effective annual with days over 365) and their net present value at a given rate, without a model, and lists every rate when the flows change sign more than once. Use it for what an investment with contributions and withdrawals really earned, the cost of a financing with irregular payments, or whether a project pays its required rate (TIR, VAN, rentabilidad de un fondo con aportaciones).",
+  "inputs": [
+   "A text or CSV file with one date and one amount per line, paid out negative and received positive"
+  ],
+  "outputs": [
+   "What was paid out and received, the rate or rates of return, and the net present value at a rate and to a date"
+  ],
+  "exclusions": [
+   "The APR of a loan in Spain, which counts time otherwise: use work-out-a-loan",
+   "Choosing the rate a project must pay"
+  ]
+ },
+ "tool": {
+  "usage": "FILE [--rate PERCENT] [--on DATE]",
+  "sample": [
+   "fund.csv",
+   "--rate",
+   "4"
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "Valorar flujos de caja con fechas",
+   "purpose": "Calcula la rentabilidad de unos flujos de caja con fecha (TIR anual efectiva con días sobre 365, como TIR.NO.PER) y su valor actual neto a un tipo dado, sin modelo, y da todas las tasas cuando los flujos cambian de signo más de una vez. Para saber cuánto rindió de verdad una inversión con aportaciones y retiradas, lo que cuesta una financiación con pagos irregulares o si un proyecto paga el tipo exigido (TIR, VAN, rentabilidad de un fondo con aportaciones)."
+  }
+ },
+ "semantics": [
+  "README.md"
+ ],
+ "procedure": [
+  "tool.py"
+ ],
+ "judgment": [
+  "README.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "`python3` 3.9 or later."
+  }
+ ],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "It prints an error or the output does not fit what was asked"
+  ],
+  "prohibitions": [
+   "Writing files or using the network"
+  ]
+ },
+ "evidence": {
+  "status": "partial",
+  "scope": "The sample is an invented fund with contributions and a withdrawal, and runs twice in every build. Tests reproduce the examples of the documentation of XIRR and XNPV (37.34 % and 2,086.65 at 9 %), flows with two rates, and errors. Whether it saves work has not been measured.",
+  "resources": [
+   "expected.txt"
+  ]
+ },
+ "needs": [
+  {
+   "concept": "program",
+   "resolved_by": "tool.py"
+  },
+  {
+   "concept": "expected output of the sample",
+   "resolved_by": "expected.txt"
+  },
+  {
+   "concept": "interpreter",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "README.md"
+ }
+}

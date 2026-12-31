@@ -401,6 +401,7 @@
   }
  },
  "rules": [
+  ["^(work-out-a-loan|value-cash-flows)$", "business/finance"],
   ["^(select-ens-measures|comply-with-the-spanish-security-framework)$", "security/governance"],
   ["^notify-a-cyber-incident-in-spain$", "law/compliance"],
   ["^rodeaguirre-market-niche$", "business/sales"],

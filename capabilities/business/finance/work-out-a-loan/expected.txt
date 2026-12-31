@@ -1,0 +1,8 @@
+150,000.00 over 25 years, 300 instalments every month at 3.95 % nominal (TIN)
+  instalment 787.62, the last 787.52; interest 86,285.90; paid in instalments 236,285.90
+  costs counted in the APR: 391.92 at signing, 0.96 with each instalment, 540.00 a year, 25 times; in all 14,179.92
+  total cost of the credit 100,465.82; total amount payable 250,465.82
+  APR (TAE) 4.63 %
+Published: total cost 100,465.82 matches; total due 250,465.82 matches; APR 4.63 % matches.
+Repaying 20,000.00 after instalment 60, keeping the instalment: the loan ends 51 instalments sooner
+  interest saved 20,465.91; compensation 400.00; net saving 20,065.91

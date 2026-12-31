@@ -1,0 +1,3 @@
+6 flows from 2021-03-15 to 2026-12-31 (5.80 years): paid out 12,000.00, received 14,750.30, net +2,750.30
+Rate of return (XIRR, effective annual, days over 365): 4.99 %
+Net present value at 4 %, to 2021-03-15: 470.38; at that rate, what comes in is worth more than what goes out

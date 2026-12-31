@@ -376,6 +376,46 @@ class Tests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("no dimension has a level", out)
 
+    def test_a_loan_gives_its_apr_and_checks_what_the_lender_publishes(self):
+        # The textbook case: 1,000 at 10 % over twelve months is an APR of 10.47 %
+        out = self.run_tool("work-out-a-loan", "--amount", "1000", "--rate", "10", "--months", "12")[1]
+        self.assertIn("1,000.00 over 1 year, 12 instalments every month at 10 % nominal (TIN)", out)
+        self.assertIn("instalment 87.92, the last 87.87", out)
+        self.assertIn("APR (TAE) 10.47 %", out)
+        # A published APR that leaves a cost out is named as a difference
+        self.write(offer__txt="amount: 10000\nrate: 7  # TIN\nyears: 3\nopening-fee: 2\npublished-apr: 8.60\npublished-instalment: 308.77\n")
+        out = self.run_tool("work-out-a-loan", "offer.txt")[1]
+        self.assertIn("APR (TAE) 8.70 %", out)
+        self.assertIn("instalment 308.77 matches; APR 8.60 % differs by 0.10 points", out)
+        # Keeping the term lowers the instalment; keeping the instalment ends the loan sooner and saves more
+        base = ["--amount", "150000", "--rate", "2.5", "--years", "25", "--repay", "20000", "--after", "60"]
+        term = self.run_tool("work-out-a-loan", *base, "--keep", "term", "--repay-fee", "2")[1]
+        self.assertIn("keeping the term: the instalment becomes 566.94", term)
+        self.assertIn("interest saved 5,434.60; compensation 400.00; net saving 5,034.60", term)
+        sooner = self.run_tool("work-out-a-loan", *base)[1]
+        self.assertIn("keeping the instalment: the loan ends 46 instalments sooner", sooner)
+        self.assertIn("interest saved 11,414.49", sooner)
+        code, out = self.run_tool("work-out-a-loan", "--amount", "1000", "--rate", "x", "--months", "12")
+        self.assertEqual(code, 1)
+        self.assertIn("rate: not a number: x", out)
+
+    def test_dated_flows_give_the_rate_of_their_spreadsheet_functions(self):
+        # The examples of the documentation of XIRR and XNPV
+        self.write(xirr__csv="date,amount\n2008-01-01,-10000\n2008-03-01,2750\n2008-10-30,4250\n2009-02-15,3250\n2009-04-01,2750\n")
+        out = self.run_tool("value-cash-flows", "xirr.csv", "--rate", "9")[1]
+        self.assertIn("Rate of return (XIRR, effective annual, days over 365): 37.34 %", out)
+        self.assertIn("Net present value at 9 %, to 2008-01-01: 2,086.65", out)
+        # Two changes of sign, two rates
+        self.write(two__csv="2020-01-01;-100\n2021-01-01;230\n2022-01-01;-132\n")
+        out = self.run_tool("value-cash-flows", "two.csv")[1]
+        self.assertIn("Rates that make the flows balance: 10.34 %, 19.26 %", out)
+        self.write(one__csv="2020-01-01,-100\n2021-01-01,-50\n")
+        self.assertIn("No rate of return: every flow goes the same way.", self.run_tool("value-cash-flows", "one.csv")[1])
+        self.write(bad__csv="2020-13-01,-100\n2021-01-01,120\n")
+        code, out = self.run_tool("value-cash-flows", "bad.csv")
+        self.assertEqual(code, 1)
+        self.assertIn("not a date as YYYY-MM-DD: 2020-13-01", out)
+
     def test_broken_links_are_named(self):
         self.write(a__md="# Café & té\n[x](gone.md) [y](#café--té) [z](#nope) `[w](no.md)`\n```\n[v](no.md)\n```\n")
         code, text = self.run_tool("check-markdown-links", ".")
