@@ -335,7 +335,7 @@
    "type": "skill-md",
    "description": "Models the concepts, relations and rules of a domain so that people and systems use the same meaning, and checks it with questions. Use it to create ontologies, vocabularies, taxonomies, knowledge graphs or a common language (OWL, SKOS, SHACL, RDF).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/knowledge/ontology/design-ontology/SKILL.md",
-   "digest": "sha256:0eb459c2cd8639a05e72e1f30c997f76ef9358bf7f3dfa9ece53e029d5778c81"
+   "digest": "sha256:5865657177f24f0b40d46f32e4a105c083174fb00ac04510be20e8a8001a860b"
   },
   {
    "name": "detect-agent-run-intrusions",

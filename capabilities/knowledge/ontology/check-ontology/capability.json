@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "check-ontology",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Check an ontology",
   "kind": "tool",
   "license": "MIT",
@@ -51,7 +51,7 @@
     ],
     "exclusions": [
       "Checking data against SHACL shapes: use pySHACL",
-      "Everything that a reasoner deduces: use HermiT or ELK, through ROBOT or Protégé",
+      "Everything that a reasoner deduces: use HermiT or ELK, through ROBOT or Protégé, or open-ontologies diagnose, which needs no Java",
       "Knowing what the ontology says: use read-ontology"
     ]
   },

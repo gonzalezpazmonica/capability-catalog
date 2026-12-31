@@ -39,7 +39,7 @@ to look at: 6
 ```
 
 - **Gives:** each fault with its line and what to do, and exit code 1 if something is surely wrong, to stop a build. All the mistakes of syntax come out at once; the rest is checked when the file can be read.
-- **Not for:** checking data against SHACL shapes ([pySHACL](https://github.com/RDFLib/pySHACL)), or everything that a reasoner deduces (HermiT or ELK, through ROBOT or Protégé). It deduces what classes, domains, ranges and “some” restrictions put together, not the rest of OWL.
+- **Not for:** checking data against SHACL shapes ([pySHACL](https://github.com/RDFLib/pySHACL)), or everything that a reasoner deduces (HermiT or ELK, through ROBOT or Protégé, or [Open Ontologies](https://github.com/fabio-rovai/open-ontologies), which needs no Java). It deduces what classes, domains, ranges and “some” restrictions put together, not the rest of OWL.
 - **Keep in mind:** it does not read what the ontology imports: it says so, and does not take for wrong a name that may come from there. Give those files too and it will check them together. What is to look at may be right: some models have a class that is also a thing, on purpose.
 - **Other formats:** an `.owl` from Protégé is usually RDF/XML: turn it into Turtle first with [`convert-rdf-xml-to-turtle`](../convert-rdf-xml-to-turtle/). For the rest, ROBOT or riot.
 - `--limit` says how many faults of each kind it prints: 3 by default, 0 for all.

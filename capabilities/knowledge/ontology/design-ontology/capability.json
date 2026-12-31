@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "design-ontology",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "name": "Design an ontology",
   "kind": "skill",
   "license": "MIT",
@@ -19,6 +19,7 @@
     "draw-ontology",
     "convert-rdf-xml-to-turtle",
     "moonweave-ai-ontotect",
+    "open-ontologies-ontology-engineering",
     "savia-skill-knowledge-graph",
     "build-knowledge-dome",
     "design-modules-and-apis",
@@ -89,6 +90,13 @@
       "commit": "3c115784491d826eb8d080c9e70d8f6c31c44bcb",
       "license": "Apache-2.0",
       "contributes": "Showing the model drawn, in an editor that whoever knows the subject can use"
+    },
+    {
+      "name": "fabio-rovai/open-ontologies",
+      "url": "https://github.com/fabio-rovai/open-ontologies/tree/5cef3a5568da63c4b0beb483aa3b67463632eef8",
+      "commit": "5cef3a5568da63c4b0beb483aa3b67463632eef8",
+      "license": "MIT",
+      "contributes": "A reasoner without Java that tells the root unsatisfiable classes from those that follow, and inferences with a certificate that another program checks"
     }
   ],
   "locales": {
@@ -153,6 +161,20 @@
         "run": "robot reason --reasoner HermiT --input <file>",
         "does": "deduces everything that follows from the model and stops at a contradiction",
         "checks": "it ends without naming unsatisfiable classes"
+      },
+      {
+        "name": "diagnosis",
+        "run": "open-ontologies diagnose <model.ttl>",
+        "does": "decides in OWL 2 DL, without Java, whether the model holds, and gives each unsatisfiable class with the axioms behind it, the root ones apart from those that follow from them",
+        "instead_of": "looking for the axiom that empties a class",
+        "checks": "it reports the model consistent, 0 unsatisfiable classes, none undetermined and no construct left out; it exits with 0 either way"
+      },
+      {
+        "name": "certified inferences",
+        "run": "printf 'load <model.ttl>\\nreason --profile owl-rl-ext --certificate <dir>\\n' | open-ontologies --no-connect --data-dir <store> batch -",
+        "does": "deduces with the RDFS and OWL 2 RL rules and writes each conclusion with its rule and its premises",
+        "instead_of": "taking on trust what a reasoner deduced",
+        "checks": "lake exe oo-cert <dir>/asserted.tsv <dir>/derivations.tsv, in the lean folder of its repository, prints \"ok\":true and exits with 0"
       }
     ],
     "model_for": "the distinctions the domain needs, which no validator supplies"
