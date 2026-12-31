@@ -27,7 +27,7 @@ TEXTS = ("origin", "format", "id", "review_by", "source", "why", "note")
 def shown(item):
     if len(item) > 1:
         return item
-    if item.isspace() or unicodedata.category(item) in ("Cf", "Cc"):
+    if item.isspace() or unicodedata.category(item) in ("Cf", "Cc", "Cs"):
         return f"U+{ord(item):04X}"
     return f"“{item}”" if item.isascii() else f"“{item}” (U+{ord(item):04X})"
 
@@ -209,6 +209,8 @@ class Parser(argparse.ArgumentParser):
 
 
 def main():
+    # A byte that is not UTF-8 arrives as a surrogate, which no output can encode: it is written as \udcff (in JSON, its escape)
+    sys.stdout.reconfigure(errors="backslashreplace")
     a = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("policy", metavar="POLICY", help="JSON with the rules of each origin and format")
     a.add_argument("pairs", nargs="?", metavar="PAIRS", help="CSV with origin, format, left, right, and if you like expected and id; - is the standard input")
