@@ -29,14 +29,16 @@ A JSON object with a list of `rules`, one for each origin and version of its for
 | Field | | Means |
 |---|---|---|
 | `origin`, `format` | required | Whose references they are, and in which version of its format |
-| `ignore` | required | What does not count: `case`, `spaces` (of any kind), or one separator each time, such as `-` |
+| `ignore` | required | What does not count: `case`, `spaces` (of any kind; the controls U+001C to U+001F are not spaces), or one separator each time, such as `-` |
 | `leading_zeros` | required | `count` or `ignore` the zeros in front of a number |
 | `unnamed` | required | What to do with a character the rule does not name: `review`, or `count` it |
 | `state` | required | `in force`, `proposed`, `suspended` or `withdrawn`. Only `in force` is used |
 | `keep` | | What counts and is covered: `spaces`, or one character each time, such as `/` or `ñ` |
-| `unicode` | | `NFC`, `NFKC` or `none`. Without it, two texts that differ only in the form of a character go to review |
+| `unicode` | | `NFC`, `NFKC` or `none`. Without it, two texts that differ only in the form of a character go to review, also with `case` ignored |
 | `review_by` | | After that date the rule is not used. `--today` fixes the date of a run |
 | `id`, `source`, `why`, `note` | | Texts for people; `id` and the reason go with each answer in `--json` |
+
+**Only what the policy names makes two texts the same.** `case` joins one character with one character of the same form, such as `É` with `é`, `Σ` with `ς` or a wide `Ａ` with a wide `ａ`. Full Unicode case folding does more: it writes the Kelvin sign as `k`, the micro sign as the Greek `μ`, the ligature `ﬁ` as `fi` and `ß` as `ss`. Two texts that only that makes equal go to review with `unicode-form`, unless `unicode` names the form (`NFKC` for the ligature; `ß` and `ss` go to review under any rule).
 
 The letters and digits of ASCII are always covered. Every other character is covered when `ignore` or `keep` names it.
 
@@ -56,7 +58,7 @@ The policy is written and kept by whoever owns the references, for instance in t
 | different | `text-differs` | They differ in more than that |
 | review | `no-rule`, `rule-not-in-force`, `rules-conflict`, `rule-expired` | There is not exactly one rule that can be used |
 | review | `empty` | One is empty or has only separators |
-| review | `unicode-form` | They differ only in the form of a character and the rule does not say what to do |
+| review | `unicode-form` | They differ only in the form of a character, or in how many characters write it, and the rule does not name that |
 | review | `unnamed-character` | A character the rule does not cover, with `unnamed: review` |
 | review | `invisible-difference` | They differ only in what cannot be seen |
 

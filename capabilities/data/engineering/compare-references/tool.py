@@ -41,16 +41,39 @@ def normal(text, form):
     return unicodedata.normalize(form, text) if form in ("NFC", "NFKC") else text
 
 
-def written(text, fold, form):
-    """The text as a rule writes it: in its Unicode form and, if case does not count, folded. A rule names characters so."""
+def space(c):
+    """Python also calls the four information separators, U+001C to U+001F, spaces. They are controls."""
+    return c.isspace() and not "\x1c" <= c <= "\x1f"
+
+
+def shape(c):
+    """What a change of case must leave as it was: whether NFC keeps the character, and its compatibility tags (wide, circle…)."""
+    parts = (unicodedata.decomposition(x) for x in unicodedata.normalize("NFD", c))
+    return unicodedata.normalize("NFC", c) == c, [p.split()[0] for p in parts if p.startswith("<")]
+
+
+def cased(c):
+    """The character without its case: one for one, in the same form. Unicode case folding also rewrites forms (K for the
+    Kelvin sign, “fi” for its ligature), which `case` does not name."""
+    for other in (c.casefold(), c.lower()):
+        if len(other) == 1 and shape(other) == shape(c):
+            return other
+    return c
+
+
+def written(text, fold, form, loose=False):
+    """The text as a rule writes it: in its Unicode form and, if case does not count, without it. A rule names characters so.
+    `loose` is full case folding: it only finds what must go to review, never what is the same."""
     text = normal(text, form)
-    return normal(text.casefold(), form) if fold else text
+    if not fold:
+        return text
+    return normal(text.casefold() if loose else "".join(map(cased, text)), form)
 
 
-def apply(text, ignore, form):
+def apply(text, ignore, form, loose=False):
     """The reference as its rule compares it. `ignore` holds words and single characters."""
-    text = written(text, "case" in ignore, form)
-    text = "".join(c for c in text if not (c.isspace() and "spaces" in ignore) and c not in ignore)
+    text = written(text, "case" in ignore, form, loose)
+    text = "".join(c for c in text if not (space(c) and "spaces" in ignore) and c not in ignore)
     return re.sub(r"(?<!\d)0+(?=\d)", "", text) if "leading zeros" in ignore else text
 
 
@@ -58,8 +81,9 @@ def unnamed(text, rule):
     """The characters the rule does not cover: all but the letters and digits of ASCII and those it names."""
     named = set(rule["ignore"]) | set(rule.get("keep", []))
     if "case" in rule["ignore"]:
-        named |= {c.casefold() for c in named if len(c) == 1} | {c.upper() for c in named if len(c) == 1}
-    return [c for c in normal(text, rule.get("unicode")) if not (c.isascii() and c.isalnum()) and c not in named and not (c.isspace() and "spaces" in named)]
+        other = {x for c in named if len(c) == 1 for x in (cased(c), c.upper()) if len(x) == 1 and cased(x) == cased(c)}
+        named |= other
+    return [c for c in normal(text, rule.get("unicode")) if not (c.isascii() and c.isalnum()) and c not in named and not (space(c) and "spaces" in named)]
 
 
 def visible(text):
@@ -68,11 +92,12 @@ def visible(text):
 
 
 def other_form(left, right, ignore, form):
-    """Whether the two are equal once written in NFKC, which the rule did not ask for. What the rule ignores is looked for
-    before that and also after taking it out as the rule writes it: NFKC would rewrite some of it and bring it back."""
-    if apply(left, ignore, "NFKC") == apply(right, ignore, "NFKC"):
+    """Whether the two are equal once written in NFKC and fully case folded, which the rule did not ask for. What the rule
+    ignores is looked for before that and also after taking it out as the rule writes it: NFKC would rewrite some of it and
+    bring it back."""
+    if apply(left, ignore, "NFKC", True) == apply(right, ignore, "NFKC", True):
         return True
-    return apply(apply(left, ignore, form), ignore, "NFKC") == apply(apply(right, ignore, form), ignore, "NFKC")
+    return apply(apply(left, ignore, form), ignore, "NFKC", True) == apply(apply(right, ignore, form), ignore, "NFKC", True)
 
 
 def strict(pairs_of_keys):
@@ -162,8 +187,9 @@ def judge(rules, origin, form, left, right, today):
     a, b = apply(left, ignore, uni), apply(right, ignore, uni)
     if not any(c.isalnum() for c in a) or not any(c.isalnum() for c in b):
         return "review", mark, "empty", []
-    # Without a word from the policy, two forms of one character are neither the same nor different.
-    if uni is None and a != b and other_form(left, right, ignore, uni):
+    # What only an unnamed rewriting makes equal is neither the same nor different: full case folding under any rule, and
+    # NFKC when the policy says nothing about forms.
+    if a != b and (apply(left, ignore, uni, True) == apply(right, ignore, uni, True) or uni is None and other_form(left, right, ignore, uni)):
         return "review", mark, "unicode-form", []
     if rule["unnamed"] == "review":
         loose = sorted(set(unnamed(left, rule) + unnamed(right, rule)))

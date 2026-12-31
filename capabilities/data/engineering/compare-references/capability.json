@@ -83,6 +83,7 @@
     ],
     "prohibitions": [
       "Writing files or using the network",
+      "Answering same because of a transformation the policy does not name (Unicode normalisation, case, spaces, separators, leading zeros): two texts that only such a transformation makes equal go to review",
       "Keeping the policy or the criterion of an origin: it is given each time"
     ]
   },
