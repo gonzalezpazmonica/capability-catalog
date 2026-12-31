@@ -40,6 +40,11 @@ class Tests(unittest.TestCase):
                 got = self.tool(policy, pairs, "--today", "2026-12-30", cwd=HERE / "sample")
                 self.assertEqual(got, (wants, (HERE / "sample" / published).read_text("utf-8")))
 
+    def test_the_card_does_not_say_that_every_reference_is_normalised(self):
+        sources = json.loads((HERE / "capability.json").read_text("utf-8"))["sources"]
+        unicode_annex = next(s for s in sources if "tr15" in s.get("url", ""))
+        self.assertIn("only if its rule says so", unicode_annex["contributes"])
+
     def test_without_a_policy_nothing_is_decided(self):
         for args in ((), ("--pair", "A", "v1", "x", "x")):
             code, out = self.tool(*args)
