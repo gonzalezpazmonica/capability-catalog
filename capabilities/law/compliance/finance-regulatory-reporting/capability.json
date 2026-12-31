@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "joellewis",
+ "id": "finance-regulatory-reporting",
+ "version": "1.0.0",
+ "name": "regulatory-reporting",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/joellewis/finance_skills",
+  "commit": "90a62e205583062044697ad83d97fca1b12ad9b8",
+  "path": "plugins/compliance/skills/regulatory-reporting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guide regulatory filing mechanics and deadlines for investment advisers, broker-dealers, and large traders — which forms to file, where, and by when. Use when the user asks about Form PF filing thresholds, 13F institutional holdings reports, 13H large trader filings, Form ADV amendment filing timing (including the annual updating amendment filed via IARD), FOCUS report preparation, blue sheet requests, CAT reporting infrastructure, or FINRA short interest and TRACE reporting. Also trigger when users mention 'filing deadline calendar', 'do we need to file Form PF', 'crossed the $100M 13F threshold', 'CAT clock synchronization', 'how to respond to a blue sheet request', or 'FOCUS report errors'. (For what the ADV brochure must contain and when it must be delivered to clients, use client-disclosures.)",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/compliance/skills/regulatory-reporting/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/compliance/skills/regulatory-reporting/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/compliance/skills/regulatory-reporting/SKILL.md",
+  "plugins/compliance/skills/regulatory-reporting/references/filing-calendar.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/compliance/skills/regulatory-reporting/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/compliance/skills/regulatory-reporting/SKILL.md"
+ }
+}

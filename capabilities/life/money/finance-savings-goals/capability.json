@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "joellewis",
+ "id": "finance-savings-goals",
+ "version": "1.0.0",
+ "name": "savings-goals",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/joellewis/finance_skills",
+  "commit": "90a62e205583062044697ad83d97fca1b12ad9b8",
+  "path": "plugins/wealth-management/skills/savings-goals/SKILL.md"
+ },
+ "family": {
+  "purpose": "Plan and track savings for specific financial goals including retirement, education, and home purchase. Use when the user asks about required savings rates, 529 plans, retirement accumulation targets, down payment planning, or goal prioritization. Also trigger when users mention 'how much do I need to save each month', 'am I on track for retirement', 'college savings', 'safe withdrawal rate', '4% rule', 'FIRE savings rate', 'catch-up contributions', 'employer match', or ask how to balance competing savings goals.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/wealth-management/skills/savings-goals/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/wealth-management/skills/savings-goals/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/wealth-management/skills/savings-goals/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/wealth-management/skills/savings-goals/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/wealth-management/skills/savings-goals/SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "joellewis",
+ "id": "finance-gips-compliance",
+ "version": "1.0.0",
+ "name": "gips-compliance",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/joellewis/finance_skills",
+  "commit": "90a62e205583062044697ad83d97fca1b12ad9b8",
+  "path": "plugins/compliance/skills/gips-compliance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Ensure firms claiming GIPS compliance under the CFA Institute Global Investment Performance Standards satisfy requirements for composite construction, performance calculation, presentation, and verification. Use when the user asks about building composites, time-weighted return calculation under GIPS, GIPS Reports and pooled fund reports, error correction policies, wrap fee or SMA program performance under GIPS, GIPS verification, or GIPS advertising guidelines. Also trigger when users mention 'claiming GIPS compliance', 'composite membership rules', 'terminated portfolio returns', 'gross vs net of fees under GIPS', or 'GIPS verification findings'. (For SEC Marketing Rule and FINRA 2210 regulatory compliance of marketing materials, use advertising-compliance.)",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/compliance/skills/gips-compliance/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/compliance/skills/gips-compliance/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/compliance/skills/gips-compliance/SKILL.md",
+  "plugins/compliance/skills/gips-compliance/references/presentation-elements.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/compliance/skills/gips-compliance/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/compliance/skills/gips-compliance/SKILL.md"
+ }
+}

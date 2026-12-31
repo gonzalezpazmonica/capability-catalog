@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tradermonty",
+ "id": "trading-economic-calendar-fetcher",
+ "version": "1.0.0",
+ "name": "economic-calendar-fetcher",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/tradermonty/claude-trading-skills",
+  "commit": "bb99b25cc901c7cdfbe4e4b42fd1929903c86119",
+  "path": "skills/economic-calendar-fetcher/SKILL.md"
+ },
+ "family": {
+  "purpose": "Fetch upcoming economic events and data releases using FMP API. Retrieve scheduled central bank decisions, employment reports, inflation data, GDP releases, and other market-moving economic indicators for specified date ranges (default: next 7 days). The script outputs raw JSON or text; the assistant filters, assesses impact, and generates the Markdown report.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/economic-calendar-fetcher/SKILL.md"
+ ],
+ "procedure": [
+  "skills/economic-calendar-fetcher/SKILL.md"
+ ],
+ "judgment": [
+  "skills/economic-calendar-fetcher/SKILL.md",
+  "skills/economic-calendar-fetcher/references/fmp_api_documentation.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-fmp-api-key",
+   "description": "Environment variable `FMP_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: scripts/tests/test_fmp_client_contract.py, scripts/tests/test_get_economic_calendar.py. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/economic-calendar-fetcher/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-fmp-api-key",
+   "resolved_by": "requirement:env-fmp-api-key"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/economic-calendar-fetcher/SKILL.md"
+ }
+}

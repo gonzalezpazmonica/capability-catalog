@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tradermonty",
+ "id": "trading-quant-method-selector",
+ "version": "1.0.0",
+ "name": "quant-method-selector",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/tradermonty/claude-trading-skills",
+  "commit": "bb99b25cc901c7cdfbe4e4b42fd1929903c86119",
+  "path": "skills/quant-method-selector/SKILL.md"
+ },
+ "family": {
+  "purpose": "Choose and combine statistical analysis, feature diagnostics, machine learning, and validation methods for trading edge discovery and backtest research. Use for which statistical test or ML method to use, whether ML is warranted, feature selection or importance, choosing a stock-ranking model or IC test, designing event studies, choosing methods for regime-filter research, judging whether a backtest improvement is statistically credible, or エッジ発掘・特徴量分析・統計と機械学習の使い分け. Not for running a backtest review (backtest-expert), screening stocks, or detecting the current regime. Deliver a question-driven method recommendation and an executable experiment specification, including simpler alternatives, dependence-aware validation, costs, and rejection criteria. Do not claim an untested method is optimal.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for running a backtest review (backtest-expert), screening stocks, or detecting the current regime.",
+   "Do not claim an untested method is optimal."
+  ]
+ },
+ "semantics": [
+  "skills/quant-method-selector/SKILL.md"
+ ],
+ "procedure": [
+  "skills/quant-method-selector/SKILL.md"
+ ],
+ "judgment": [
+  "skills/quant-method-selector/SKILL.md",
+  "skills/quant-method-selector/references/integration.md",
+  "skills/quant-method-selector/references/method-cards.md",
+  "skills/quant-method-selector/references/plan-contract.md",
+  "skills/quant-method-selector/references/selection-workflow.md",
+  "skills/quant-method-selector/references/sources.md",
+  "skills/quant-method-selector/references/validation-protocol.md",
+  "skills/quant-method-selector/references/worked-examples.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: scripts/tests/test_skill_contract.py. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/quant-method-selector/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/quant-method-selector/SKILL.md"
+ }
+}

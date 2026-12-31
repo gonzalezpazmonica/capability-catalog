@@ -106,6 +106,15 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
     - **Microcontrollers**: the 27 of [embedded-engineering-skills](https://github.com/wedsamuel1230/embedded-engineering-skills), where every figure comes with its formula; 20 on [Zephyr](https://github.com/beriberikix/zephyr-agent-skills), without the two that only navigate its own registry; and the assignment of [GPIO pins](https://github.com/bpolania/embedded-agent-skills) on a Raspberry Pi or an ESP32.
     - **Robots** were already served by `program-robots` and its neighbours. For repairing appliances and for electricity at home nothing open was good enough: only forms to fill in before calling a technician.
 
+18. **Money: banking, investment and currencies**, on 30 December 2026, asked for by the maintainer. On finance the catalogue had mostly short templates and the investment banking of one source, and nothing that calculated. She chose 230 skills from four sources:
+
+    - [joellewis/finance_skills](https://github.com/joellewis/finance_skills), all 91: the arithmetic of returns and of the time value of money, wealth management, the advisory practice, the operations of trading and of client accounts, market and reference data, and the compliance of an advisory firm in the United States.
+    - [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills), 89 of its 94: reviewing the market, screens, researching a strategy with honest backtests, sizing, risk and the trade journal. They research and audit; none places an order, as its README says and its code confirms. Left out: five that maintain, test or route its own collection. The tests inside each skill were not taken, because one holds an injection string as test data.
+    - [openaccountant/skills](https://github.com/openaccountant/skills), all 44: the money of a household and of a small business, imports from banks and payment services, and taxes of the United States. Each works with its own assistant, Wilson, or by hand with the section that explains how.
+    - [shakeebshaan/claude-code-quant-skills](https://github.com/shakeebshaan/claude-code-quant-skills), its six: reviewing a backtest, cleaning the data, hedges, indicators, the risk report and the critique of a strategy.
+
+    Trading had been left out of the large rounds (8 and 11); this time the maintainer chose it, for research. `anthropics-verify` left the catalogue the same day: it checks the install scripts of a Microsoft 365 add-in inside its own repository, and it sat among the finance Capabilities.
+
 ## Examined and not adopted
 
 Repositories worth a look that gave the catalogue nothing to adopt, so that the decision is not taken twice:
@@ -190,6 +199,8 @@ Repositories worth a look that gave the catalogue nothing to adopt, so that the 
 | [santiagomoneta/3dprintadvisor](https://github.com/santiagomoneta/3dprintadvisor) and [codeofaxel/kiln](https://github.com/codeofaxel/kiln) | Driving a printer over the network | The first installs Klipper modules and macros on the printer's computer through Moonraker, after asking, and overlaps the Ender 3 V2 one. The second is about using its own server, under the AGPL-3.0 |
 | [Oldcircle/geo-sleuth](https://github.com/Oldcircle/geo-sleuth) | Finds where a photo was taken, within metres, MIT | It would locate a person from their photos just as well, and it hands images to reverse searches of third parties. Its discipline of verification went to `investigate-with-open-sources` |
 | [dev-Armaan/satellites](https://github.com/dev-Armaan/satellites) (Watched) and [uber/h3](https://github.com/uber/h3) | Which satellites passed over a place and what they saw, MIT; a hexagonal grid for the Earth, Apache-2.0 | An application and a library, with no `SKILL.md` |
+| [kooooooma/skills](https://github.com/kooooooma/skills) | Three skills, Apache-2.0: a guide to financial markets for bank developers, a code scanner and an issue log | Only the first is about money, and the 91 of finance_skills cover its derivatives, collateral and margins |
+| [6missedcalls/personal-finance-skill](https://github.com/6missedcalls/personal-finance-skill) | Personal finance with 75 tools in seven extensions, MIT | It needs its own extensions and servers, and it can trade in a brokerage account |
 | Open Infrastructure Map, QLever, rustworkx, deck.gl, funes, inferrax, Graphiti, rustify, grad, open-factory-spec, Fluree, fastsh, sleepytoken, ontology-driven-observability | Maps, graphs, engines and libraries | Programs, not method: they hold no `SKILL.md` |
 | Libraries and engines such as OpenTripPlanner, VROOM, EPUBCheck, Ace, OpenLineage, pySHACL or JHOVE | Programs, not method | Named in the method that needs them, as an optional route |
 

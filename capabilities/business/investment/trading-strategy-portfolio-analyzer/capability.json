@@ -1,0 +1,85 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tradermonty",
+ "id": "trading-strategy-portfolio-analyzer",
+ "version": "1.0.0",
+ "name": "strategy-portfolio-analyzer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/tradermonty/claude-trading-skills",
+  "commit": "bb99b25cc901c7cdfbe4e4b42fd1929903c86119",
+  "path": "skills/strategy-portfolio-analyzer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Compare explicit, fully funded, long-only allocations of one starting capital across several strategies from dated net series. Builds the base portfolio, a candidate funded from named sources, the same capital moved to cash or to a passive control, leave-one-out and a fixed grid, keeps every result including the losers, and reports redundancy from returns and, separately, from holdings, risk contributions, signed metric differences, a crisis-benefit versus normal-period-drag split and risk limit breaches. Use when someone asks what changes if a candidate strategy is funded from an existing portfolio, which risks are already owned, or whether holding more cash would do the same. Research-only beta; offline and standard library only; never optimizes weights, never issues trade instructions and never claims an audit passed. Do not use for brokerage holdings review (portfolio-manager), factor attribution (residual-edge-analyzer), position sizing (volatility-target-sizer) or significance and disposition (trading-strategy-auditor).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for brokerage holdings review (portfolio-manager), factor attribution (residual-edge-analyzer), position sizing (volatility-target-sizer) or significance and disposition (trading-strategy-auditor)."
+  ]
+ },
+ "semantics": [
+  "skills/strategy-portfolio-analyzer/SKILL.md"
+ ],
+ "procedure": [
+  "skills/strategy-portfolio-analyzer/SKILL.md"
+ ],
+ "judgment": [
+  "skills/strategy-portfolio-analyzer/SKILL.md",
+  "skills/strategy-portfolio-analyzer/references/analysis-metrics.md",
+  "skills/strategy-portfolio-analyzer/references/auditor-export.md",
+  "skills/strategy-portfolio-analyzer/references/manifest-schema.md",
+  "skills/strategy-portfolio-analyzer/references/portfolio-math.md",
+  "skills/strategy-portfolio-analyzer/references/report-schema.md",
+  "skills/strategy-portfolio-analyzer/references/series-and-alignment.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: scripts/tests/build_examples.py, scripts/tests/conftest.py, scripts/tests/spa_fixtures.py, scripts/tests/test_auditor_parity.py. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/strategy-portfolio-analyzer/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/strategy-portfolio-analyzer/SKILL.md"
+ }
+}

@@ -3287,6 +3287,15 @@
   [
    "^copilot-",
    "software/languages"
-  ]
+  ],
+  ["^finance-(advertising-compliance|advice-standards|anti-money-laundering|books-and-records|client-disclosures|conflicts-of-interest|examination-readiness|fee-disclosure|fiduciary-standards|gips-compliance|investment-suitability|know-your-customer|privacy-data-security|private-placements|reg-bi|regulatory-reporting|sales-practices)$", "law/compliance"],
+  ["^finance-(advisor-dashboards|client-onboarding|client-reporting-delivery|client-review-prep|crm-client-lifecycle|fee-billing|financial-planning-integration|financial-planning-workflow|next-best-action|order-management-advisor|portfolio-management-systems|proposal-generation|account-maintenance|account-opening-compliance|account-opening-workflow|account-transfers|corporate-actions|reconciliation|stp-automation|workflow-automation|data-quality|integration-patterns|market-data|reference-data|return-calculations|statistics-fundamentals|time-value-of-money)$", "business/finance"],
+  ["^finance-(emergency-fund|savings-goals|debt-management|retirement-decumulation|insurance-planning|psychology)$", "life/money"],
+  ["^finance-", "business/investment"],
+  ["^trading-(japan-trader-tax-guide|kanchi-dividend-us-tax-accounting)$", "law/tax"],
+  ["^(trading|quant)-", "business/investment"],
+  ["^open-accountant-(quarterly-taxes|sales-tax-nexus|tax-prep|home-office-deduction|state-tax-estimator|tax-penalty-calc)$", "law/tax"],
+  ["^open-accountant-(charitable-giving|debt-payoff|emergency-fund|financial-goals|insurance-audit|lifestyle-creep|net-worth|spending-review|subscription-audit|zero-based-budget)$", "life/money"],
+  ["^open-accountant-", "business/accounting"]
  ]
 }

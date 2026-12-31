@@ -1,0 +1,21 @@
+{
+ "repository": "https://github.com/shakeebshaan/claude-code-quant-skills",
+ "commit": "6b39f8feb4a77f486eed509e40c02a0c69b7750f",
+ "skills": {
+  "quant-backtest-review": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/backtest-review/SKILL.md"]},
+  "quant-data-scrub": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/data-scrub/SKILL.md"]},
+  "quant-hedge-lab": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/hedge-lab/SKILL.md"]},
+  "quant-indicator-design": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/indicator-design/SKILL.md"]},
+  "quant-risk-report": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/risk-report/SKILL.md"]},
+  "quant-strategy-critique": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/strategy-critique/SKILL.md"]}
+ },
+ "files": {
+  "LICENSE": {"size": 1068, "sha256": "ce5cd07379799bb66228c2fee8ecb791569284b7e3765cc402b09777649175a6"},
+  "skills/backtest-review/SKILL.md": {"size": 2523, "sha256": "cc55be136884840b16bc80a35eeee0ea274b336a091c2e4d4daaf5f1241bdde8"},
+  "skills/data-scrub/SKILL.md": {"size": 2817, "sha256": "6e22e1ab014369bd8391aba5561b618674cd0b0b7cc483b56ee62e17d13d15f0"},
+  "skills/hedge-lab/SKILL.md": {"size": 3155, "sha256": "0b06eb53c7df2b74cc6c29f29a7de82da36dcec68a17946ba149730dd3b1d632"},
+  "skills/indicator-design/SKILL.md": {"size": 2617, "sha256": "eeca3537a797d5b6f7c9151eb3f161f6dc53d267aa1397dbed21073b4b153cea"},
+  "skills/risk-report/SKILL.md": {"size": 2516, "sha256": "a37764f92178c6db0b0b9a1b312c2ae1972a69cd0fa9a22631aa5aa003564dea"},
+  "skills/strategy-critique/SKILL.md": {"size": 2221, "sha256": "e0051aa01664882c918eaa64d2cce1b2e0ec1c64602e4ed9519a481f8a9e77d2"}
+ }
+}

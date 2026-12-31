@@ -1,0 +1,85 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tradermonty",
+ "id": "trading-strategy-research-journal",
+ "version": "1.0.0",
+ "name": "strategy-research-journal",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/tradermonty/claude-trading-skills",
+  "commit": "bb99b25cc901c7cdfbe4e4b42fd1929903c86119",
+  "path": "skills/strategy-research-journal/SKILL.md"
+ },
+ "family": {
+  "purpose": "Keep an offline, append-only research journal for a strategy family. Records hypotheses and their revisions, every trial and run, holdout views, selections, rejections with reasons and reopen criteria, and pivots, so the history survives restarts and a change of assistant. Reconstructs an as-of timeline, diffs two revisions, counts attempted runs, scored trials, discarded variants, replays and failed attempts separately, and flags validation periods that were already seen. Use after several backtest rounds when someone asks what was tried, what changed after seeing results, why variants were rejected, or whether the holdout is still untouched. Research record only; works offline with local files and never authorizes trading. Do not use to run backtests, to keep trade or position journals (use trader-memory-core), or to judge significance (use trading-strategy-auditor).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use to run backtests, to keep trade or position journals (use trader-memory-core), or to judge significance (use trading-strategy-auditor)."
+  ]
+ },
+ "semantics": [
+  "skills/strategy-research-journal/SKILL.md"
+ ],
+ "procedure": [
+  "skills/strategy-research-journal/SKILL.md"
+ ],
+ "judgment": [
+  "skills/strategy-research-journal/SKILL.md",
+  "skills/strategy-research-journal/references/counting-rules.md",
+  "skills/strategy-research-journal/references/event-schema.md",
+  "skills/strategy-research-journal/references/holdout-protection.md",
+  "skills/strategy-research-journal/references/ledger-export.md",
+  "skills/strategy-research-journal/references/rejection-taxonomy.md",
+  "skills/strategy-research-journal/references/views-schema.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: scripts/tests/build_examples.py, scripts/tests/conftest.py, scripts/tests/journal_fixtures.py, scripts/tests/test_acceptance.py. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/strategy-research-journal/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/strategy-research-journal/SKILL.md"
+ }
+}

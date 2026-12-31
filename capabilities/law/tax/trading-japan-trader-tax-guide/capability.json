@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tradermonty",
+ "id": "trading-japan-trader-tax-guide",
+ "version": "1.0.0",
+ "name": "japan-trader-tax-guide",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/tradermonty/claude-trading-skills",
+  "commit": "bb99b25cc901c7cdfbe4e4b42fd1929903c86119",
+  "path": "skills/japan-trader-tax-guide/SKILL.md"
+ },
+ "family": {
+  "purpose": "Educational workflow and reference guide for Japan-resident solo traders holding US stocks and ETFs. Covers New NISA vs tokutei-kouza (特定口座) account placement, 10% US dividend withholding and foreign tax credit (外国税額控除) interplay, and capital-gains / loss-carryforward basics for swing trades. Not tax or legal advice.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/japan-trader-tax-guide/SKILL.md"
+ ],
+ "procedure": [
+  "skills/japan-trader-tax-guide/SKILL.md"
+ ],
+ "judgment": [
+  "skills/japan-trader-tax-guide/SKILL.md",
+  "skills/japan-trader-tax-guide/references/nisa_vs_tokutei_and_ftc.md",
+  "skills/japan-trader-tax-guide/references/swing_trade_capital_gains_jp.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/japan-trader-tax-guide/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/japan-trader-tax-guide/SKILL.md"
+ }
+}
