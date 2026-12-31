@@ -1,0 +1,5 @@
+# Case management of a town hall: each information and service, and its level in the dimensions it affects
+information case-files: C=MEDIO I=MEDIO T=BAJO A=MEDIO
+information register-of-residents: C=MEDIO I=MEDIO
+service online-office: I=BAJO T=BAJO A=MEDIO D=BAJO
+service payment-of-fees: I=MEDIO T=MEDIO A=MEDIO D=BAJO

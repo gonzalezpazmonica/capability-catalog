@@ -401,6 +401,8 @@
   }
  },
  "rules": [
+  ["^(select-ens-measures|comply-with-the-spanish-security-framework)$", "security/governance"],
+  ["^notify-a-cyber-incident-in-spain$", "law/compliance"],
   ["^rodeaguirre-market-niche$", "business/sales"],
   ["^cuadro-(make-video|art-direction)$", "content/video"],
   ["^frontend-cite$", "software/frontend"],

@@ -1,0 +1,127 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "comply-with-the-spanish-security-framework",
+  "version": "1.0.0",
+  "name": "Comply with Spain's National Security Framework",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "ens",
+    "esquema-nacional-de-seguridad",
+    "spain",
+    "public-sector",
+    "conformity",
+    "security-compliance"
+  ],
+  "related": [
+    "select-ens-measures",
+    "notify-a-cyber-incident-in-spain",
+    "cybersecurity-implementing-iso-27001-information-security-management",
+    "grc-nis2",
+    "run-a-public-procedure",
+    "check-law-in-force"
+  ],
+  "sources": [
+    {
+      "name": "Real Decreto 311/2022, Esquema Nacional de Seguridad, consolidated text",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191",
+      "license": "Official text, not subject to copyright (art. 13 LPI)",
+      "contributes": "Scope, roles, measures, profiles, audits, conformity and annexes I to III"
+    },
+    {
+      "name": "Instrucción técnica de seguridad de notificación de incidentes",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-5370",
+      "license": "Official text",
+      "contributes": "Which incidents go to the CCN and when"
+    },
+    {
+      "name": "Ley Orgánica 3/2018, first additional provision",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673",
+      "license": "Official text",
+      "contributes": "ENS measures for personal data in public services"
+    },
+    {
+      "name": "Código de la Ciberseguridad, first edition 2026, AEAD",
+      "url": "https://administracionelectronica.gob.es/content/dam/pae/pae-estrategias/pae-seguridad-inicio/CODIGO%20DE%20LA%20CIBERSEGURIDAD_accesible.pdf",
+      "license": "Compilation of official texts",
+      "contributes": "The map of norms, instructions and guides that make up the framework"
+    }
+  ],
+  "family": {
+    "purpose": "Brings an information system into line with Spain's National Security Framework (Esquema Nacional de Seguridad, ENS, Real Decreto 311/2022) and keeps it there: whether it applies, who decides what, the valuation and the category, the Declaración de Aplicabilidad, the evidence, the declaration or certification of conformity, the audits and the incidents. Use it for a public body or for a company that provides services or solutions to one (ENS, adecuación al ENS, categoría del sistema, certificación de conformidad, proveedor del sector público).",
+    "inputs": [
+      "The entity, the system and the services it supports, and the contract when it is a provider"
+    ],
+    "outputs": [
+      "Whether the ENS applies and why, the roles and who decides each thing, the category and the measures with what sets each, the conformity due and its calendar, and what to check before signing"
+    ],
+    "exclusions": [
+      "Valuing the information on behalf of whoever is responsible for it",
+      "Issuing a certification of conformity, which only an accredited body does"
+    ]
+  },
+  "determinism": {
+    "tools": [
+      {
+        "name": "select-ens-measures",
+        "run": "select-ens-measures <valuations.txt> --names",
+        "does": "gives the levels of the system, its category and the measures of annex II with their reinforcements and what decides each, from the valuation of each information and service — a tool of this catalogue",
+        "instead_of": "reading the table of annex II by hand",
+        "checks": "it names the item that sets each level and ends with the source and the next steps"
+      }
+    ],
+    "model_for": "deciding whether the ENS applies, ordering the roles, and reviewing the evidence and the conformity; the valuations belong to the people responsible for the information and the services"
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Nobody responsible for the information or the services has valued them",
+      "A specific compliance profile of the CCN applies and has not been read"
+    ],
+    "prohibitions": [
+      "Setting the levels of the information and services on behalf of whoever is responsible for them",
+      "Presenting a self-assessment or this method as a certification of conformity"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "A synthesis of Real Decreto 311/2022 and its instruction on incidents, read in the consolidated texts of the BOE on 31 December 2026. It has not been followed on a real system.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  },
+  "locales": {
+    "es": {
+      "name": "Cumplir el Esquema Nacional de Seguridad",
+      "purpose": "Adecúa un sistema de información al Esquema Nacional de Seguridad (Real Decreto 311/2022) y lo mantiene: si se aplica, quién decide qué, la valoración y la categoría, la Declaración de Aplicabilidad, las evidencias, la declaración o certificación de conformidad, las auditorías y los incidentes. Para un organismo público o para una empresa que le presta servicios o le provee soluciones (ENS, adecuación al ENS, categoría del sistema, certificación de conformidad, proveedor del sector público)."
+    }
+  }
+}

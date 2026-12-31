@@ -1,0 +1,136 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "notify-a-cyber-incident-in-spain",
+  "version": "1.0.0",
+  "name": "Notify a cybersecurity incident in Spain",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "incident-notification",
+    "ccn-cert",
+    "incibe-cert",
+    "spain",
+    "gdpr-breach",
+    "dora",
+    "cyber-resilience-act"
+  ],
+  "related": [
+    "comply-with-the-spanish-security-framework",
+    "select-ens-measures",
+    "spanish-law-proteccion-datos-brecha",
+    "respond-and-learn-from-incidents",
+    "defense-incident-triage",
+    "grc-nis2",
+    "grc-dora",
+    "check-law-in-force"
+  ],
+  "sources": [
+    {
+      "name": "Real Decreto 311/2022, art. 33",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191",
+      "license": "Official text, not subject to copyright (art. 13 LPI)",
+      "contributes": "Who in the public sector notifies whom"
+    },
+    {
+      "name": "Instrucción técnica de seguridad de notificación de incidentes",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-5370",
+      "license": "Official text",
+      "contributes": "Threshold, moment, tool and evidence in the public sector"
+    },
+    {
+      "name": "Real Decreto-ley 12/2018",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12257",
+      "license": "Official text",
+      "contributes": "Reference CSIRTs and the duty of essential operators and digital service providers"
+    },
+    {
+      "name": "Real Decreto 43/2021",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-1192",
+      "license": "Official text",
+      "contributes": "Levels, notifications and the reporting window"
+    },
+    {
+      "name": "Regulation (EU) 2016/679, arts. 33 and 34",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "license": "© European Union, reuse authorised",
+      "contributes": "Personal data breaches"
+    },
+    {
+      "name": "Commission Delegated Regulation (EU) 2025/301",
+      "url": "https://eur-lex.europa.eu/eli/reg_del/2025/301/oj",
+      "license": "© European Union, reuse authorised",
+      "contributes": "DORA time limits"
+    },
+    {
+      "name": "European Commission, CRA reporting obligations",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-reporting",
+      "license": "© European Union",
+      "contributes": "Cyber Resilience Act time limits and platform"
+    }
+  ],
+  "family": {
+    "purpose": "Works out who must be told about a cybersecurity incident in Spain, through which channel and by when: the CCN-CERT for the public sector under the ENS, the INCIBE-CERT for its private providers, the reference CSIRT for essential operators and digital service providers, the AEPD for personal data, the financial supervisor under DORA and ENISA's platform under the Cyber Resilience Act, with NIS2 still untransposed. Use it in the first hours of an incident and to prepare the procedure before one (notificar un ciberincidente, CCN-CERT, INCIBE-CERT, brecha de datos, AEPD 72 horas).",
+    "inputs": [
+      "What happened, when the entity became aware of it, who the entity is and which data and services are affected"
+    ],
+    "outputs": [
+      "Every duty that the incident opens, with its recipient, its channel, its threshold and its deadlines, and what to send in each notification"
+    ],
+    "exclusions": [
+      "Containing or investigating the incident: use respond-and-learn-from-incidents",
+      "Duties under the law of another country"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "The moment of awareness is not known and nobody can establish it",
+      "A sector rule or a contract sets its own notification and has not been read"
+    ],
+    "prohibitions": [
+      "Sending a notification on behalf of the entity without the yes of whoever is authorised to send it",
+      "Presenting the windows of NIS2 as Spanish law in force"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "A synthesis of RD 311/2022, its instruction on incidents, RDL 12/2018, RD 43/2021, the GDPR, the delegated rules of DORA and the Commission's page on the Cyber Resilience Act, read on 31 December 2026. It has not been followed in a real incident.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  },
+  "locales": {
+    "es": {
+      "name": "Notificar un ciberincidente en España",
+      "purpose": "Determina a quién hay que avisar de un incidente de ciberseguridad en España, por qué canal y en qué plazo: el CCN-CERT para el sector público bajo el ENS, el INCIBE-CERT para sus proveedores privados, el CSIRT de referencia para operadores esenciales y proveedores de servicios digitales, la AEPD para datos personales, el supervisor financiero con DORA y la plataforma de ENISA con el Reglamento de Ciberresiliencia, con NIS2 aún sin transponer. Para las primeras horas de un incidente y para preparar el procedimiento antes (notificar un ciberincidente, CCN-CERT, INCIBE-CERT, brecha de datos, AEPD 72 horas)."
+    }
+  }
+}

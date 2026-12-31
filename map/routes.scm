@@ -250,6 +250,10 @@ hermes-oss-forensics: has this repository been compromised, a strange commit has
 # security/cryptography
 defense-secrets-audit: key pushed to the repo, leaked secret, token in git, I published a password by mistake, the key is written in the code; clave subida al repo, secreto filtrado, token en git, he publicado una contraseña por error, la clave está escrita en el código
 
+# security/governance
+comply-with-the-spanish-security-framework: comply with the ENS, Spain's national security framework, a public body asks us for the ENS certification, bring our system into line with the ENS; adecuación al ENS, cumplir el Esquema Nacional de Seguridad, certificación de conformidad con el ENS, nos piden el ENS para un contrato público
+select-ens-measures: which ENS measures apply to our system, ENS category of a system, declaration of applicability; qué medidas del ENS aplican, categoría BÁSICA MEDIA o ALTA del sistema, declaración de aplicabilidad, medidas y refuerzos del anexo II
+
 # knowledge/research
 research-with-sources: research a topic, find reliable information, report with sources, state of the art, I was told something and want to check it, what is known about this; investigar un tema, buscar información fiable, informe con fuentes, estado del arte, me han contado algo y quiero comprobarlo, qué se sabe de esto
 source-independence: several sources say the same, is this news true, confirm a claim, two reports give different figures, everybody copies the same number; varias fuentes dicen lo mismo, es verdad esta noticia, confirmar una afirmación, dos informes dan cifras distintas, todos copian el mismo dato
@@ -436,6 +440,9 @@ openaccountants-es-income-tax: spanish income tax return, irpf, how much do I ow
 openaccountants-es-vat-return: spanish vat, quarterly vat, modelo 303; iva, modelo 303, iva trimestral
 openaccountants-es-autonomous-worker: self-employed in Spain, register as self-employed; soy autónomo, cuota de autónomos, darme de alta
 openaccountants-spain-payroll: spanish payroll, social security, net salary; nómina, seguridad social, sueldo neto
+
+# law/compliance
+notify-a-cyber-incident-in-spain: whom do we notify after a cyberattack in Spain, notify the CCN-CERT, notify INCIBE, deadline to report a cyber incident, report a major ICT incident under DORA; a quién notificamos un ciberincidente, notificar al CCN-CERT, notificar a INCIBE-CERT, plazo para notificar un incidente de ciberseguridad
 
 # people/hiring
 hodios-ask-for-raise: ask for a pay rise; pedir un aumento de sueldo
