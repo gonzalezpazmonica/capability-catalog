@@ -1,0 +1,119 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "write-a-design-md",
+  "version": "1.0.0",
+  "name": "Write a DESIGN.md",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "design-system",
+    "design-tokens",
+    "design-md",
+    "interface",
+    "agents"
+  ],
+  "related": [
+    "design-interface",
+    "design-a-visual-identity",
+    "anthropics-design-system",
+    "heydamir-unslop"
+  ],
+  "sources": [
+    {
+      "name": "google-labs-code/design.md",
+      "url": "https://github.com/google-labs-code/design.md/tree/326ec860e51fce0241ce4d750df0fe880a374759",
+      "commit": "326ec860e51fce0241ce4d750df0fe880a374759",
+      "license": "Apache-2.0",
+      "contributes": "The format, tokens in YAML and reasons in prose, the order of its sections, and the tool that checks, compares and exports it"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Escribir un DESIGN.md",
+      "purpose": "Escribe o actualiza el DESIGN.md de tu propio producto, el fichero que dice a los agentes de programación cómo se ve su interfaz y por qué, en el formato abierto de Google Labs, y lo comprueba con la herramienta de ese formato. Úsala para recoger el sistema de diseño de un producto para los agentes, sacarlo del código que ya existe o mantenerlo al día (DESIGN.md, design tokens, Stitch)."
+    }
+  },
+  "family": {
+    "purpose": "Writes or updates the DESIGN.md of the person's own product, the file that tells coding agents how its interface looks and why, in the open format of Google Labs, and checks it with that format's tool. Use it to record a product's design system for agents, draw one out of existing code, or keep it current (DESIGN.md, design tokens, Stitch).",
+    "inputs": [
+      "The product's code, its brand book or an approved design plan"
+    ],
+    "outputs": [
+      "A DESIGN.md without lint errors, with inferred values marked"
+    ],
+    "exclusions": [
+      "Choosing a visual direction: use design-interface",
+      "Creating a brand from nothing: use design-a-visual-identity",
+      "Describing another company's look"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "lint",
+        "run": "npx -p @google/design.md designmd lint DESIGN.md",
+        "does": "checks the structure, the references between tokens, the contrast of each component and the order of the sections",
+        "instead_of": "rereading the file to find what is wrong",
+        "checks": "it reports no error and exits with 0; read its warnings too"
+      },
+      {
+        "name": "diff",
+        "run": "npx -p @google/design.md designmd diff <old.md> DESIGN.md",
+        "does": "lists the tokens added, removed and changed between two versions",
+        "instead_of": "comparing two files by eye"
+      },
+      {
+        "name": "export",
+        "run": "npx -p @google/design.md designmd export --format dtcg DESIGN.md > tokens.json",
+        "does": "writes the same tokens for code: dtcg, json-tailwind, css-tailwind or tailwind",
+        "instead_of": "copying values into the theme by hand",
+        "checks": "it exits with 0; it does not lint, so lint first"
+      }
+    ],
+    "model_for": "what each value is for and what the product never does, which no file holds by itself"
+  },
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "The code and the brand book disagree on a value and nobody has said which one wins."
+    ],
+    "prohibitions": [
+      "Presenting another company's design as the product's"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of the specification. Its tool, version 0.5.0, was tried here on 31 December 2026: lint ended with 1 on a reference to a token that did not exist, and warned about a colour no component used and about sections out of order. Its effect on agents has not been measured.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

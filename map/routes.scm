@@ -40,6 +40,9 @@ code-outline: list the functions of this file, classes and methods with line num
 # software/databases
 copilot-postgresql-optimization: slow postgres query, postgres index, explain analyze; consulta lenta postgres, índice postgres, explain analyze
 
+# software/mobile
+nsh-build-apps: native shell, nsh app, one app for ios, android and the desktop in rust or tsx; native shell, app con nsh, una sola app para ios, android y escritorio en rust o tsx
+
 # testing/design
 test-first: tdd, write tests, tests before code, cover with tests, unit test, add tests for this, missing tests, make sure this keeps working when I change it; tdd, escribir tests, pruebas antes del código, cubrir con tests, test unitario, añade pruebas para esto, faltan pruebas, que esto siga funcionando cuando lo cambie
 
@@ -329,6 +332,9 @@ storytold-effectcraft: animate a title in effectcraft, motion graphics with effe
 break-down-a-script-to-act-it: I have an audition on Friday and two pages, how do I play this scene, my character is angry the whole time, learn a monologue, record a self-tape; tengo un casting el viernes y dos páginas, cómo interpreto esta escena, mi personaje está enfadado todo el rato, aprenderme un monólogo, grabar un self-tape
 
 # design/interface
+heydamir-unslop: my app looks made by ai, take the ai look off this screen, purple gradients and glows everywhere, the dashboard looks vibecoded, make my landing page look designed; mi app parece hecha con ia, quítale el aspecto de ia a esta pantalla, degradados morados y brillos por todas partes, el panel parece hecho con ia, que mi landing parezca diseñada
+write-a-design-md: design.md, the agents change our colours and fonts, one file with our colours, type and spacing for the ai; design.md, los agentes nos cambian los colores y las fuentes, un fichero con nuestros colores, tipografía y espaciado para la ia
+nsh-design-guides: design a screen in native shell, the design guide of nsh; diseñar una pantalla en native shell, la guía de diseño de nsh
 design-interface: landing page, improve the screen, confusing button, web design, ux, nice looking app, layout, people get lost filling in the form, the page looks crowded, what is wrong with this screen; landing, mejorar la pantalla, botón confuso, diseño web, ux, app bonita, maquetar, la gente se pierde rellenando el formulario, la página está recargada, qué falla en esta pantalla
 jakubkrehel-better-interface: review my whole interface and tell me what to fix first, my app looks amateur; revisa toda mi interfaz y dime qué arreglo primero, mi aplicación parece de aficionado
 jakubkrehel-viewport-audit: my website looks bad on a phone, it breaks on a tablet, check the app at every screen size; mi web se ve mal en el móvil, se descuadra en la tableta, revisa la aplicación en todos los tamaños de pantalla

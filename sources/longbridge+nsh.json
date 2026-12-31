@@ -1,0 +1,23 @@
+{
+ "repository": "https://github.com/longbridge/nsh",
+ "commit": "dc025e6ad930443351b494b85383aec95f93b8ec",
+ "skills": {
+  "nsh-build-apps": {"license": "LICENSE-APACHE", "basis": "file", "files": ["LICENSE-APACHE", "skills/nsh/SKILL.md", "skills/nsh/references/coding-guides.md", "skills/nsh/references/mixed.md", "skills/nsh/references/rust-recipe.md", "skills/nsh/references/rust-testing.md", "skills/nsh/references/rust-ui.md", "skills/nsh/references/rust.md", "skills/nsh/references/tooling.md", "skills/nsh/references/tsx-recipe.md", "skills/nsh/references/tsx.md"]},
+  "nsh-design-guides": {"license": "LICENSE-APACHE", "basis": "file", "files": ["LICENSE-APACHE", "skills/nsh-design-guides/SKILL.md", "skills/nsh-design-guides/references/design-guides.md"]}
+ },
+ "files": {
+  "LICENSE-APACHE": {"size": 10297, "sha256": "ec75427ad955e3c740f22e7dc3f6db6fc5b2cc1d9135c2af91cece8dd47a2d38"},
+  "skills/nsh-design-guides/SKILL.md": {"size": 6123, "sha256": "2e411b86626262f958c319c90ed63b0e0591cbc4b7d57a871fd32343b81cd647"},
+  "skills/nsh-design-guides/references/design-guides.md": {"size": 140961, "sha256": "e66684b574dacf1d26b2b576e1bc040ccad15e7305e810ca173a38a981ba439e"},
+  "skills/nsh/SKILL.md": {"size": 25772, "sha256": "48b594e62caa35fb4270ad6fd78493203b443b7b20d581a7190944bb37f938ce"},
+  "skills/nsh/references/coding-guides.md": {"size": 70631, "sha256": "22753d2317fd3d1febe6a9e1dcb55106456322fc1c696478896d922f1a74fff3"},
+  "skills/nsh/references/mixed.md": {"size": 28876, "sha256": "32281ccf79a9d35cb222e43adce5e3ec4c73d2e4870a0eb811a72a4cf6dae449"},
+  "skills/nsh/references/rust-recipe.md": {"size": 20265, "sha256": "0715d6438d21a506609e2eda164b6ea1bb8ff122049aeb5ae5eb7b22af653576"},
+  "skills/nsh/references/rust-testing.md": {"size": 13670, "sha256": "bce7a46d3a22fc81f81b12a9b70bd6c20603a0582794702fc57c564042621c28"},
+  "skills/nsh/references/rust-ui.md": {"size": 36588, "sha256": "bfe1f1255b96d813e8907210bc410f68f5841ae9faedc5238684a211336d9c27"},
+  "skills/nsh/references/rust.md": {"size": 35770, "sha256": "f9cc321b1652b6d472df49047481915674c24006f9add288ae2bc6e5ee31c9dc"},
+  "skills/nsh/references/tooling.md": {"size": 25652, "sha256": "866d285795c2a8ba6bbbf502c15072053808c2e19f146620d527516860a9c64c"},
+  "skills/nsh/references/tsx-recipe.md": {"size": 8778, "sha256": "550383c9d3839a6d77003e8689f81c536f284b55db1256a4e0f064c1769ad0e8"},
+  "skills/nsh/references/tsx.md": {"size": 37056, "sha256": "eaff00345958a05bb6788e70949234c72b37f0c5d87d17f0237390c015a0859d"}
+ }
+}

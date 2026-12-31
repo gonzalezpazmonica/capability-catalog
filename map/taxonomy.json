@@ -401,6 +401,8 @@
   }
  },
  "rules": [
+  ["^(heydamir-unslop|nsh-design-guides|write-a-design-md)$", "design/interface"],
+  ["^nsh-build-apps$", "software/mobile"],
   ["^deal-with-a-bank-in-spain$", "life/money"],
   ["^(price-a-currency-conversion|pay-in-another-currency)$", "life/money"],
   ["^(work-out-a-loan|value-cash-flows)$", "business/finance"],
