@@ -108,20 +108,25 @@ def forms_apart(left, right, ignore, form):
     return apply(left, ignore, form, True) == apply(right, ignore, form, True) or form is None and other_form(left, right, ignore, form)
 
 
-def without(text, signs):
-    """The text as given, with these taken out before it is written in any form."""
-    return "".join(c for c in text if c not in signs)
+def without(text, signs, marked=False):
+    """The text as given, with these taken out before it is written in any form; if `marked`, with the marks that stand on them."""
+    kept, out = [], False
+    for c in text:
+        out = c in signs or marked and out and unicodedata.category(c)[0] == "M"
+        if not out:
+            kept.append(c)
+    return "".join(kept)
 
 
 def alike(left, right, ignore, more, form):
     """Whether the two are equal once `more` is ignored too, taken out with the rest or after it: taking a separator out
     first would change which zeros lead a number. Or taken out of the texts as given, where a sign has not yet joined the
-    mark that follows it."""
+    mark that follows it: alone, or with the marks on it."""
     more = more | {cased(x) for x in more if len(x) == 1}  # a sign with a case, as Ⓐ, is looked for in text without case
     after = (apply(apply(x, ignore, form), more, form) for x in (left, right))
     if forms_apart(left, right, ignore | more, form) or len(set(after)) == 1:
         return True
-    return forms_apart(without(left, more), without(right, more), ignore | more, form)
+    return any(forms_apart(without(left, more, x), without(right, more, x), ignore | more, form) for x in (False, True))
 
 
 def visible(text):

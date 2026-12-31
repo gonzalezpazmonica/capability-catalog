@@ -42,7 +42,7 @@ A JSON object with a list of `rules`, one for each origin and version of its for
 
 **What the policy does not say is not decided.** Leaving `case` out of `ignore` does not say that capital letters count: `keep` says it. When only case, spaces, separators or signs that the rule neither ignores nor keeps hold two texts apart, they go to review with `unnamed-difference` (or `unnamed-character`, with `unnamed: review`). When something that counts also separates them, they are different, and the reason names only that. Zeros are always said: `leading_zeros` is required.
 
-A sign is still a sign when `unicode` rewrites it: NFKC writes the acute accent `´` as a space and a mark, and a rule that names neither sends it to review; `keep` with `spaces` and U+0301 says it counts. A letter, a digit or a mark is not a separator: with `unnamed: count` it counts though the rule does not name it, also the accent of a decomposed `é` with `unicode: none`. A sign that NFKC writes as letters or digits, such as `™` as `TM`, differs as text.
+A sign is still a sign when `unicode` rewrites it: NFKC writes the acute accent `´` as a space and a mark, and a rule that names neither sends it to review; `keep` with `spaces` and U+0301 says it counts. A letter, a digit or a mark is not a separator: with `unnamed: count` it counts though the rule does not name it, also the accent of a decomposed `é` with `unicode: none`. A mark that follows a sign stands on that sign and goes with it: `e῭` against `e` goes to review, and so does a sign given composed or taken apart. A sign that NFKC writes as letters or digits, such as `™` as `TM`, differs as text.
 
 Under a rule that ignores and keeps nothing:
 

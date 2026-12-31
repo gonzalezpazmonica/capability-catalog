@@ -395,6 +395,11 @@ class Tests(unittest.TestCase):
         self.assertGreater(tried, 10)
         self.assertEqual((len(wrong), wrong[:3]), (0, []))
 
+    def test_a_sign_written_with_letters_or_digits_differs_as_text(self):
+        for sign in ("\u2122", "\u2105", "\u339d"):
+            with self.subTest(ascii(sign)):
+                self.assertEqual(judged(f"AB{sign}17", "AB17", ignore=[], keep=[], unnamed="count", unicode="NFKC")[0], "different")
+
     def test_the_reason_names_a_sign_as_it_was_given(self):
         rule = {**BASE, "ignore": [], "keep": ["/"], "unnamed": "count", "unicode": "NFKC"}
         answer, _, reason, about = TOOL.judge([rule], "A", "v1", "AB\u00b4/17", "AB17", "2026-12-30")
