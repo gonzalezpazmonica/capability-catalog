@@ -1,0 +1,132 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "deal-with-a-bank-in-spain",
+ "version": "1.0.0",
+ "name": "Deal with a bank in Spain",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "retail-banking",
+  "spain",
+  "unauthorised-payment",
+  "basic-payment-account",
+  "mortgage",
+  "bank-complaint"
+ ],
+ "related": [
+  "work-out-a-loan",
+  "pay-in-another-currency",
+  "advise-on-money",
+  "finance-lending",
+  "check-law-in-force"
+ ],
+ "sources": [
+  {
+   "name": "Banco de España, unauthorised use of cards",
+   "url": "https://clientebancario.bde.es/f/webcb/RCL/PodemosAyudarte/InformesActividad/Memoria2018usonoautorizadotarjeta.pdf",
+   "license": "Official",
+   "contributes": "Unauthorised payments under Real Decreto-ley 19/2018"
+  },
+  {
+   "name": "Banco de España, the basic payment account",
+   "url": "https://clientebancario.bde.es/f/webcb/RCL/ActualidadEducacionFinanciera/Iniciativas/GuiaCuentapagobasicaaccesible.pdf",
+   "license": "Official",
+   "contributes": "Fee and free scheme"
+  },
+  {
+   "name": "Banco de España, compensation for early repayment of a mortgage",
+   "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/comisiones/comisionesproductosbancarios/compensacion-o-comision-por-reembolso-o-amortizacion-anticipada-total-o-parcial.html",
+   "license": "Official",
+   "contributes": "Limits under Ley 5/2019"
+  },
+  {
+   "name": "Banco de España, how to claim",
+   "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/consultasreclama/comorealizarrecl/",
+   "license": "Official",
+   "contributes": "Steps and deadlines of a claim"
+  },
+  {
+   "name": "Finreg360, convalidation of Real Decreto-ley 44/2026",
+   "url": "https://finreg360.com/alerta/la-diputacion-permanente-convalida-el-real-decreto-ley-de-credito-al-consumo-3/",
+   "license": "Analysis",
+   "contributes": "Dates and the 22 % cap of the new consumer credit law"
+  }
+ ],
+ "family": {
+  "purpose": "Helps a person in Spain deal with their bank: an account without abusive fees, a card payment they did not make, the guarantee of their deposits, a mortgage or a consumer loan and its early repayment, and the complaint when the bank does not answer, with the rights and deadlines of Spanish and European law as of December 2026. Use it for everyday banking and for a dispute (cuenta de pago básica, cargo no reconocido, comisiones, hipoteca, préstamo al consumo, reclamar al banco, Banco de España).",
+  "inputs": [
+   "What happened, the product and its date, and what the bank said"
+  ],
+  "outputs": [
+   "The right that applies, the deadline that is running, the next step and where to claim"
+  ],
+  "exclusions": [
+   "Investment advice",
+   "A dispute that is already in court"
+  ]
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "work-out-a-loan",
+    "run": "work-out-a-loan <terms.txt> [--repay X --after N --keep term|instalment]",
+    "does": "checks the APR and the total of a loan or a mortgage, and what an early repayment saves — a tool of this catalogue",
+    "instead_of": "comparing loans by their monthly instalment",
+    "checks": "it says whether the published figures match"
+   }
+  ],
+  "model_for": "telling which rule and deadline apply, and drafting the claim"
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The date of the debit, of the contract or of the claim is not known",
+   "The matter is already before a court or involves a foreclosure"
+  ],
+  "prohibitions": [
+   "Promising that the bank will refund",
+   "Sending a claim on the person's behalf without their yes"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "A synthesis of the Banco de España's explanations of Real Decreto-ley 19/2018, Ley 5/2019, the basic payment account and claims, and of analyses of Real Decreto-ley 44/2026, read on 31 December 2026. It has not been followed in real disputes.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ },
+ "locales": {
+  "es": {
+   "name": "Tratar con el banco en España",
+   "purpose": "Ayuda a una persona en España a tratar con su banco: una cuenta sin comisiones abusivas, un pago con tarjeta que no hizo, la garantía de sus depósitos, una hipoteca o un préstamo al consumo y su amortización anticipada, y la reclamación cuando el banco no responde, con los derechos y plazos de la ley española y europea a diciembre de 2026. Para la banca de cada día y para un conflicto (cuenta de pago básica, cargo no reconocido, comisiones, hipoteca, préstamo al consumo, reclamar al banco, Banco de España)."
+  }
+ }
+}

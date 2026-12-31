@@ -1,0 +1,12 @@
+# Provenance: Deal with a bank in Spain
+
+The text is new. The sources contribute facts and criterion; their wording has not been copied. They were read on 31 December 2026.
+
+| Source | What it contributes | Licence |
+|---|---|---|
+| [Banco de España, unauthorised use of cards, report of 2018](https://clientebancario.bde.es/f/webcb/RCL/PodemosAyudarte/InformesActividad/Memoria2018usonoautorizadotarjeta.pdf) | 13 months to notify, immediate refund, 50 euros since 2019 under Real Decreto-ley 19/2018 | Official |
+| [Banco de España, the basic payment account](https://clientebancario.bde.es/f/webcb/RCL/ActualidadEducacionFinanciera/Iniciativas/GuiaCuentapagobasicaaccesible.pdf) and [its leaflet](https://www.bde.es/f/webbe/INF/MenuHorizontal/AreasActuacion/conducta/ficheros/Sesion2Tripticocuentadepagobasica.pdf) | 3 euros a month at most; free for two years, renewable, for people in vulnerability | Official |
+| [Real Decreto 164/2019](https://www.boe.es/buscar/pdf/2019/BOE-A-2019-4906-consolidado.pdf) | The free scheme, and the fee set by Orden ECE/228/2019 | Official text |
+| [Banco de España, compensation for early repayment of a mortgage](https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/comisiones/comisionesproductosbancarios/compensacion-o-comision-por-reembolso-o-amortizacion-anticipada-total-o-parcial.html) and [its blog on early cancellation](https://clientebancario.bde.es/pcb/es/blog/cancelacion-anticipada-prestamo-hipotecario.html) | Limits for contracts from 16 June 2019, and the switch from variable to fixed | Official |
+| [Banco de España, how to claim](https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/consultasreclama/comorealizarrecl/) and [the steps of a claim](https://www.bde.es/wbe/es/punto-informacion/contenidos/gestiones/reclamaciones/) | Customer service first; 15 business days, one month or two; the report in 90 days | Official |
+| [Finreg360, 22 December 2026](https://finreg360.com/alerta/la-diputacion-permanente-convalida-el-real-decreto-ley-de-credito-al-consumo-3/), [Primera Lectura](https://primeralecturaediciones.com/?p=20254137) and [Comunidad de Madrid, consumer credit](https://www.comunidad.madrid/consumo/creditos-consumo) | Real Decreto-ley 44/2026 replaces Ley 16/2011 from 25 January 2027, the 22 % cap from 25 February 2027, and the 14 days to withdraw | Analysis and official information, for the dates |
