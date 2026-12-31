@@ -1,0 +1,159 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "count-a-legal-deadline-in-spain",
+ "version": "1.0.0",
+ "name": "Count a legal deadline in Spain",
+ "kind": "tool",
+ "license": "MIT",
+ "tags": [
+  "deadline",
+  "plazo",
+  "working-days",
+  "dias-habiles",
+  "lec",
+  "lrjs",
+  "ljca",
+  "ley-39-2015",
+  "august",
+  "holidays"
+ ],
+ "related": [
+  "count-working-days",
+  "spanish-law-procesal-calculadora-plazos",
+  "spanish-law-clinica-juridica-plazos",
+  "run-a-public-procedure",
+  "check-law-in-force"
+ ],
+ "sources": [
+  {
+   "name": "Ley 39/2015, del Procedimiento Administrativo Común, art. 30",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "How administrative deadlines are counted"
+  },
+  {
+   "name": "Ley 1/2000, de Enjuiciamiento Civil, arts. 130 to 135",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a130",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "Non-working days, urgent matters, months and the filing until 15:00 of the next working day"
+  },
+  {
+   "name": "Ley 36/2011, reguladora de la jurisdicción social, arts. 43 and 45",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936#a43",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "August and 24 December to 6 January in labour courts and the proceedings where they count"
+  },
+  {
+   "name": "Ley 29/1998, reguladora de la Jurisdicción Contencioso-administrativa, art. 128",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1998-16718#a128",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "August does not run in administrative courts"
+  },
+  {
+   "name": "Ley Orgánica 6/1985, del Poder Judicial, arts. 182 to 185",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666#acientoochentaydos",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "Non-working days for every court and how procedural deadlines are counted"
+  },
+  {
+   "name": "Código Civil, art. 5",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a5",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "Deadlines of private law"
+  },
+  {
+   "name": "Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, fiestas laborales para el año 2027 (BOE-A-2026-21254)",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "The national and regional holidays of 2027"
+  },
+  {
+   "name": "Resolución de 5 de noviembre de 2026, de la Secretaría de Estado de Función Pública, días inhábiles de 2027 (BOE-A-2026-23826)",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23826",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "The non-working days of 2027 for deadlines of the State administration, checked against the holidays"
+  },
+  {
+   "name": "Resolución de 18 de noviembre de 2025, de la Secretaría de Estado de Función Pública, días inhábiles de 2026 (BOE-A-2025-23702)",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-23702",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "The non-working days of 2026"
+  }
+ ],
+ "family": {
+  "purpose": "Counts when a legal deadline in Spain runs out, by the rules of the law that sets it, without a model: Ley 39/2015 for administrative procedure, the LEC for civil courts, the LRJS for labour courts, the LJCA for administrative courts and the Civil Code for private law. It starts the day after the notification, leaves out Saturdays, Sundays and the holidays of the region in 2026 and 2027, and August and 24 December to 6 January where the law closes them. It moves a last day that is not a working day and says until when a filing in court is still on time. Use it to know when a deadline ends or to check a count (plazo, días hábiles, vencimiento, agosto inhábil, recurso, alegaciones).",
+  "inputs": [
+   "The law, the day of the notification, the deadline in days, months or years, the region, and the local holidays of the town"
+  ],
+  "outputs": [
+   "The day the count starts, the days left out and why, the last day, and until when a filing in court is still on time"
+  ],
+  "exclusions": [
+   "Criminal procedure and deadlines in hours",
+   "Choosing the law or the deadline, or deciding when a notification counts as made",
+   "What suspends or interrupts a deadline"
+  ]
+ },
+ "tool": {
+  "usage": "[CASE] --law LAW --from DATE (--days N | --months N | --years N) [--region R] [--off DATE ...] [--natural] [--urgent] [--show-days]",
+  "sample": [
+   "appeal-cantabria-2027-07.txt"
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "Calcular un plazo legal en España",
+   "purpose": "Calcula cuándo vence un plazo legal en España con las reglas de la norma que lo fija, sin modelo: la Ley 39/2015 para el procedimiento administrativo, la LEC para los juzgados civiles, la LRJS para los sociales, la LJCA para los contencioso-administrativos y el Código Civil para el derecho privado. Empieza el día siguiente a la notificación, quita los sábados, los domingos y los festivos de la comunidad en 2026 y 2027, y agosto y del 24 de diciembre al 6 de enero donde la ley los cierra. Si el último día no es hábil, lo pasa al siguiente y dice hasta cuándo se puede presentar un escrito en el juzgado. Para saber cuándo vence un plazo o comprobar una cuenta (plazo, días hábiles, vencimiento, agosto inhábil, recurso, alegaciones)."
+  }
+ },
+ "semantics": [
+  "README.md"
+ ],
+ "procedure": [
+  "tool.py"
+ ],
+ "judgment": [
+  "README.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "`python3` 3.9 or later."
+  }
+ ],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "It prints an error or the output does not fit what was asked",
+   "The deadline ends in a year whose holidays it does not know, or the local holidays of the town were not given"
+  ],
+  "prohibitions": [
+   "Writing files or using the network"
+  ]
+ },
+ "evidence": {
+  "status": "partial",
+  "scope": "The sample is an appeal of twenty days notified in Cantabria on 15 July 2027, counted by hand against the calendar the BOE published for 2027, and it runs twice in every build. Tests check each of the five laws: August and 24 December to 6 January in the courts, urgent matters, months with and without August, a last day that moves, the residence and the seat of art. 30.6, Arán and an island of Canarias. The holidays of 2027 were checked one by one against both resolutions of the BOE. It has not been compared with the count of a court or of an administrative office.",
+  "resources": [
+   "expected.txt"
+  ]
+ },
+ "needs": [
+  {
+   "concept": "program",
+   "resolved_by": "tool.py"
+  },
+  {
+   "concept": "expected output of the sample",
+   "resolved_by": "expected.txt"
+  },
+  {
+   "concept": "interpreter",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "README.md"
+ }
+}

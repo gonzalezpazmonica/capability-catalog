@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "run-a-public-procedure",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "Administrative procedure and public service",
   "kind": "skill",
   "license": "MIT",
@@ -18,7 +18,8 @@
     "reconstruct-procurement-history",
     "validate-eforms-notice",
     "validate-open-data-metadata",
-    "civic-plain-language-notice-rewriter"
+    "civic-plain-language-notice-rewriter",
+    "count-a-legal-deadline-in-spain"
   ],
   "sources": [
     {
@@ -109,5 +110,17 @@
   "entrypoints": {
     "operational": "SKILL.md",
     "cognitive": "SKILL.md"
+  },
+  "determinism": {
+    "tools": [
+      {
+        "name": "count-a-legal-deadline-in-spain",
+        "run": "count-a-legal-deadline-in-spain --law 39/2015 --from <notification> --days <n> --region <residence>,<seat>",
+        "does": "counts the deadline to its last day by art. 30 of Ley 39/2015, leaving out the weekends and the holidays of the residence and the seat — a tool of this catalogue, `load count-a-legal-deadline-in-spain` for its usage",
+        "instead_of": "counting working days by hand on a calendar",
+        "checks": "the output names every holiday it left out and the BOE calendar it used"
+      }
+    ],
+    "model_for": "competence, evidence, the hearing of the interested party and the wording of the decision"
   }
 }

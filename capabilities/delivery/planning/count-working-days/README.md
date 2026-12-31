@@ -13,6 +13,6 @@ For example, `python3 tool.py 2026-12-21 2027-01-08 --off 2026-12-25 2027-01-01 
 ```
 
 - **Gives:** the count with both ends included, or the date reached.
-- **Not for:** knowing the holidays of a place, or legal deadlines.
+- **Not for:** knowing the holidays of a place, or legal deadlines in Spain, which [`count-a-legal-deadline-in-spain`](../../../law/general/count-a-legal-deadline-in-spain/) counts by the rules of their law.
 - **Keep in mind:** holidays must be given: it knows none.
 - It only reads and uses no network. `python3 tool.py --help` lists its options.

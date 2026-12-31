@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "count-working-days",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "Count working days",
   "kind": "tool",
   "license": "MIT",
@@ -11,6 +11,9 @@
     "calendar",
     "deadline",
     "capacity"
+  ],
+  "related": [
+    "count-a-legal-deadline-in-spain"
   ],
   "tool": {
     "usage": "FROM TO_OR_DAYS [--off YYYY-MM-DD…] [--off-file FILE]",
@@ -38,7 +41,7 @@
       "The count with both ends included, or the date reached"
     ],
     "exclusions": [
-      "Knowing the holidays of a place, or legal deadlines"
+      "Knowing the holidays of a place, or legal deadlines in Spain, which have rules of their own: use count-a-legal-deadline-in-spain"
     ]
   },
   "semantics": [

@@ -1,0 +1,6 @@
+# An appeal against a judgment of a civil court in Cantabria (recurso de apelación: twenty days
+# from the notification, LEC art. 458.1), notified on Thursday 15 July 2027.
+law: lec
+from: 2027-07-15
+days: 20
+region: cantabria
