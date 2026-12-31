@@ -15279,5 +15279,18 @@
   "skills": {
    "workflow": "skills/workflow/SKILL.md"
   }
+ },
+ "ast-grep/agent-skill": {
+  "commit": "eeaf83b410a230308f611dccdb8c701c1c667e20",
+  "license": "MIT",
+  "prefix": "ast-grep",
+  "terms": {
+   "licence": "MIT",
+   "file": "ast-grep/.claude-plugin/plugin.json"
+  },
+  "skills": {
+   "outline": "ast-grep/skills/ast-grep-outline/SKILL.md",
+   "search": "ast-grep/skills/ast-grep/SKILL.md"
+  }
  }
 }

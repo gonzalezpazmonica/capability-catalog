@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "map-code",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "name": "Map code so you do not have to reread it",
   "kind": "skill",
   "license": "MIT",
@@ -19,7 +19,9 @@
     "graphify-graphify",
     "codegraphcontext-codegraphcontext",
     "athola-blast-radius",
-    "isolate-third-party-tool"
+    "isolate-third-party-tool",
+    "ast-grep-outline",
+    "ast-grep-search"
   ],
   "improves": [
     "savia-skill-codebase-map"
@@ -72,6 +74,12 @@
       "path": "understand-anything-plugin/skills/understand-domain/SKILL.md",
       "license": "MIT",
       "contributes": "Business flows from their entry points, tied to the code that supports each step"
+    },
+    {
+      "name": "ast-grep/agent-skill",
+      "url": "https://github.com/ast-grep/agent-skill/tree/eeaf83b410a230308f611dccdb8c701c1c667e20",
+      "license": "MIT",
+      "contributes": "Outline before reading, and searching by syntax"
     }
   ],
   "locales": {
@@ -117,6 +125,20 @@
         "run": "code-outline PATH --find <name>",
         "does": "gives the outline of a file and where each definition is — a tool of this catalogue, `load code-outline` for its usage",
         "instead_of": "reading the file to find one function"
+      },
+      {
+        "name": "ast-grep outline",
+        "run": "ast-grep outline <file or folder> --items exports",
+        "does": "prints the declarations and members of a file, or the public surface of a folder, with their lines, from the syntax tree (ast-grep 0.50 or later)",
+        "instead_of": "reading a whole file to learn its structure",
+        "checks": "each entry carries the line where the declaration starts"
+      },
+      {
+        "name": "ast-grep run",
+        "run": "ast-grep run --pattern '<code with $VARIABLES>' --lang <language> <path>",
+        "does": "finds code by its syntax tree, so a call is not confused with a comment or a string that names it",
+        "instead_of": "a regular expression that also matches text",
+        "checks": "no output means the pattern does not occur"
       },
       {
         "name": "find-doc-section",

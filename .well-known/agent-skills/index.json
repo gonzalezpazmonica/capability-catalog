@@ -650,7 +650,7 @@
    "type": "skill-md",
    "description": "Builds or uses a map of a repository (files, symbols, calls, dependencies) so an agent knows where to start, what breaks if something changes and what to load, without crawling files. Use it in unfamiliar or large repositories, before a refactor or when exploration burns tokens (code graph, codebase map, call graph, blast radius, code intelligence).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/software/comprehension/map-code/SKILL.md",
-   "digest": "sha256:1557f24e3af25655d1f6937a202bd4b316b3dc2737ffef946f8158dacf794c23"
+   "digest": "sha256:8b6750738d81e7607313377cf24ddbc49d7332fd6318411210318b349feaf026"
   },
   {
    "name": "measure-an-engineering-team",

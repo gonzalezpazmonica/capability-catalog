@@ -23,7 +23,7 @@ Three levels, loaded from top to bottom and only as far as needed:
 
 1. **Index**, one screen: each area with its purpose in a sentence, its entry file and what depends on it.
 2. **Area:** public interfaces, main types, what it uses, what not to touch and the command that tests it.
-3. **The code**, only the files the question needs.
+3. **The code**, only the files the question needs. Before opening a file, read its outline: `ast-grep outline <file>` lists its declarations and their members with line numbers, and `ast-grep outline <folder> --items exports` gives the public surface of a folder. Then open only the range the outline points to.
 
 Add a table **“if you want to… start at…”** with the real tasks of the project: it saves more than any list of files. Next to it, for people: why it is built this way, what surprises and where it hurts. That part is written by someone who knows it; the rest is generated.
 
@@ -38,7 +38,7 @@ Prefer **one query that returns the code and the paths** to many small ones. But
 ## 4. Trust it as far as it goes
 
 - Each relation is **extracted** from the code or **inferred**. The second is a clue.
-- No static map sees reflection, dependency injection, names built at run time, events, SQL, configuration or other repositories. For “what breaks if I change this?”, add a text search and the tests.
+- No static map sees reflection, dependency injection, names built at run time, events, SQL, configuration or other repositories. For “what breaks if I change this?”, add a search and the tests. A search by syntax (`ast-grep run --pattern '<code with $VARIABLES>' --lang <language>`) finds the calls and not the comments or strings that mention them.
 - “No results” means it did not find it.
 
 ## 5. Keep it fresh
