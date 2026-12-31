@@ -40,7 +40,15 @@ A JSON object with a list of `rules`, one for each origin and version of its for
 
 **Only what the policy names makes two texts the same.** `case` joins one character with one character of the same form, such as `É` with `é`, `Σ` with `ς` or a wide `Ａ` with a wide `ａ`. Full Unicode case folding does more: it writes the Kelvin sign as `k`, the micro sign as the Greek `μ`, the ligature `ﬁ` as `fi` and `ß` as `ss`. With `case` ignored, two texts that only that makes equal go to review with `unicode-form`, unless `unicode` names the form (`NFKC` for the ligature; no form joins `ß` and `ss`, so they go to review under any rule that ignores `case`). Nor does `case` turn the iota written under a letter (U+0345) into the letter `ι`.
 
-**What the policy does not say is not decided.** Leaving `case` out of `ignore` does not say that capital letters count: `keep` says it. When only case, spaces, separators or signs that the rule neither ignores nor keeps hold two texts apart, they go to review with `unnamed-difference` (or `unnamed-character`, with `unnamed: review`). When something that counts also separates them, they are different, and the reason names only that. Zeros are always said: `leading_zeros` is required.
+**What the policy does not say is not decided.** Leaving `case` out of `ignore` does not say that capital letters count: `keep` says it. Zeros are always said: `leading_zeros` is required.
+
+**Every combination of what is not said is tried.** A transformation is unnamed when the rule has it in neither `ignore` nor `keep`: case, spaces (all kinds together), each separator or sign by itself, and the form of the characters (NFKC without `unicode`, and full case folding). The answer follows from the sets of them:
+
+- **same** only by what is in `ignore` (and the form that `unicode` names);
+- **review** if the two texts become equal with any set of unnamed transformations taken too, whether with what the rule ignores, after it, or out of the text as given. The reason is `unnamed-difference` and names the smallest such set, the first in order if there are several (`unicode-form` when the form alone does it; with `unnamed: review`, `unnamed-character` comes first);
+- **different** only if no set makes them equal. The reason then names only what the rule says counts.
+
+A part can be enough when all of it is not. With the zeros ignored and nothing else said, `12/7` and `12/0 7` go to review: without the space they read `12/07`, which is `12/7`; without the slash too, `127` and `1207`, where the zero leads no number. A reference with more than 12 unnamed transformations is not tried set by set (they would be thousands): if it gets this far it goes to review, never to different.
 
 A sign is still a sign when `unicode` rewrites it: NFKC writes the acute accent `´` as a space and a mark, and a rule that names neither sends it to review; `keep` with `spaces` and U+0301 says it counts. A letter, a digit or a mark is not a separator: with `unnamed: count` it counts though the rule does not name it, also the accent of a decomposed `é` with `unicode: none`. A mark that follows a sign stands on that sign and goes with it: `e῭` against `e` goes to review, and so does a sign given composed or taken apart. A sign that NFKC writes as letters or digits, such as `™` as `TM`, differs as text.
 
@@ -61,7 +69,7 @@ Under a rule that ignores and keeps nothing:
 
 The letters and digits of ASCII are always covered. Every other character is covered when `ignore` or `keep` names it, or, with `case` ignored, names its other case.
 
-Leading zeros are taken off after what is ignored is removed, so an ignored separator no longer starts a number: with `-` ignored, `1-02` is `102` and differs from `1-2`; with `/` kept, `1/02` and `1/2` are the same.
+Leading zeros are taken off after what is ignored is removed, so an ignored separator no longer starts a number: with `-` ignored, `1-02` is `102` and differs from `1-2`; with `/` kept, `1/02` and `1/2` are the same. With `-` unnamed and `unnamed: count`, `1-02` and `1-2` are `same ignored-difference: leading zeros`: the hyphen stands in both, so the zero leads the number after it, and ignoring the zeros, which the rule does say, is all it takes to make them equal. Nothing unnamed has to be taken away. A rule that wants them apart says `-` in `ignore` (they read `102` and `12`) or counts the zeros.
 
 Name each character as the rule writes the text. NFC, NFKC and, in `ignore`, `case` rewrite some characters (NFKC writes the non-breaking hyphen U+2011 as U+2010): a rule that names one of them is rejected, and the error says what to name instead.
 
@@ -80,7 +88,7 @@ The policy is written and kept by whoever owns the references, for instance in t
 | review | `unicode-form` | They differ only in the form of a character and the rule has no `unicode`, or `case` is ignored and only full case folding, which changes how many characters write it or their form, makes them equal |
 | review | `unnamed-character` | A character the rule does not cover, with `unnamed: review` |
 | review | `invisible-difference` | They differ only in what cannot be seen |
-| review | `unnamed-difference` | Only case, spaces, separators or signs that the rule neither ignores nor keeps hold them apart |
+| review | `unnamed-difference` | Some set of the transformations that the rule neither ignores nor keeps makes them equal, or there are more than 12 to try |
 
 **Exit code** 0 if every pair was decided; 1 if one goes to review, differs from what was expected, or on an error.
 

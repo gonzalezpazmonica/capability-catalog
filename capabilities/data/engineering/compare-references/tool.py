@@ -3,7 +3,8 @@
 
 The policy has one rule for each origin and version of its format: what does not count (case, spaces, separators named
 one by one), what counts, whether leading zeros count, and what to do with a character it does not name. What it says
-neither counts nor does not: if only that keeps two references apart, a person decides. There is no
+neither counts nor does not: every set of such things is tried, and if taking any of them away makes the two references
+equal, a person decides. There is no
 rule built in: without a policy nothing is decided. The answer is same, different or review, with a reason from a closed
 list: identical, ignored-difference, counted-difference, text-differs, no-rule, rule-not-in-force, rules-conflict,
 rule-expired, empty, unicode-form, unnamed-character, invisible-difference, unnamed-difference. Exit code 0 if every pair was decided;
@@ -12,6 +13,7 @@ import argparse
 import csv
 import datetime
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -23,6 +25,8 @@ STATES = ("in force", "proposed", "suspended", "withdrawn")
 REQUIRED = ("origin", "format", "state", "ignore", "leading_zeros", "unnamed")
 CHOICES = {"state": STATES, "leading_zeros": ("count", "ignore"), "unnamed": ("review", "count"), "unicode": ("NFC", "NFKC", "none")}
 TEXTS = ("origin", "format", "id", "review_by", "source", "why", "note")
+FORM = "Unicode form"  # as a transformation a rule may leave unsaid: NFKC without `unicode`, and full case folding
+MOST = 12  # unsaid transformations in a pair whose sets are all tried (4096); with more, the pair goes to review
 
 
 def shown(item):
@@ -118,15 +122,46 @@ def without(text, signs, marked=False):
     return "".join(kept)
 
 
-def alike(left, right, ignore, more, form):
-    """Whether the two are equal once `more` is ignored too, taken out with the rest or after it: taking a separator out
-    first would change which zeros lead a number. Or taken out of the texts as given, where a sign has not yet joined the
-    mark that follows it: alone, or with the marks on it."""
-    more = more | {cased(x) for x in more if len(x) == 1}  # a sign with a case, as Ⓐ, is looked for in text without case
-    after = (apply(apply(x, ignore, form), more, form) for x in (left, right))
-    if forms_apart(left, right, ignore | more, form) or len(set(after)) == 1:
+def alike(left, right, ignore, took, form):
+    """Whether the two are equal once the transformations in `took` are applied too. They are taken with what the rule
+    ignores or after it (taking a separator out first would change which zeros lead a number), or out of the texts as
+    given, where a sign has not yet joined the mark that follows it: alone, or with the marks on it."""
+    loose = FORM in took
+    more = set(took) - {FORM}
+    more |= {cased(x) for x in more if len(x) == 1}  # a sign with a case, as Ⓐ, is looked for in text without case
+    both = ignore | more
+    second = "NFKC" if loose and form is None else form
+    ways = (lambda x: apply(x, both, form), lambda x: apply(apply(x, ignore, form), more, second, loose),
+            lambda x: apply(without(x, more), both, form), lambda x: apply(without(x, more, True), both, form))
+    if any(way(left) == way(right) for way in ways):
         return True
-    return any(forms_apart(without(left, more, x), without(right, more, x), ignore | more, form) for x in (False, True))
+    given = (lambda x: x, lambda x: without(x, more), lambda x: without(x, more, True))
+    return loose and any(forms_apart(out(left), out(right), both, form) for out in given)
+
+
+def transformations(more, ignore, form):
+    """What the rule leaves unsaid, each as what it takes: case, all the spaces together (a rule names them so), each
+    other sign, and the form of the characters."""
+    case = ["case"] if "case" in more else []
+    spaces = sorted(c for c in more - {"case"} if space(c))
+    out = [case, spaces, *([c] for c in sorted(more - {"case"}) if not space(c))]
+    if form is None or case or "case" in ignore:
+        out.append([FORM])
+    return [t for t in out if t]
+
+
+def enough(left, right, ignore, unsaid_ones, form):
+    """The smallest set of transformations that makes the two equal, the first in order if several do; none, if no set
+    does. All sets are tried: taking more away does not always keep two texts equal (a zero may stop leading a number).
+    With more than MOST, they are not tried and all are given."""
+    if len(unsaid_ones) > MOST:
+        return [x for t in unsaid_ones for x in t]
+    for n in range(1, len(unsaid_ones) + 1):
+        for some in itertools.combinations(unsaid_ones, n):
+            took = [x for t in some for x in t]
+            if alike(left, right, ignore, took, form):
+                return took
+    return []
 
 
 def visible(text):
@@ -245,14 +280,13 @@ def judge(rules, origin, form, left, right, today):
         return "same", mark, "ignored-difference", aside or ["Unicode form"]
     if apply(visible(left), ignore, uni) == apply(visible(right), ignore, uni):
         return "review", mark, "invisible-difference", sorted({c for c in left + right if c != " " and (c.isspace() or unicodedata.category(c) in ("Cf", "Cc"))}) or ["a space at one end"]
-    # Nor is it different while only what the rule does not say keeps the two apart
+    # Nor is it different while some set of what the rule does not say would make the two equal
     more = unsaid(left, right, rule)
-    if alike(left, right, ignore, more, uni):
-        about = [x for x in sorted(more - {"case"}) if not alike(left, right, ignore, more - {x}, uni)]
-        about = (["case"] if "case" in more and not alike(left, right, ignore, more - {"case"}, uni) else []) + about
+    took = enough(left, right, ignore, transformations(more, ignore, uni), uni)
+    if took:
         # Named as the rule writes them, which is what its owner can name
-        about = [y for x in about or sorted(more) for y in (unnamed(x, rule) if len(x) == 1 else [x])]
-        return "review", mark, "unnamed-difference", sorted(set(about), key=lambda x: (x != "case", x))
+        about = [y for x in took for y in (unnamed(x, rule) if len(x) == 1 else [x])]
+        return "review", mark, "unnamed-difference", sorted(set(about), key=lambda x: (x != "case", x == FORM, x))
     # A difference that counts is left: the reason names only what the rule says
     ignore |= more
     left, right = without(left, more), without(right, more)

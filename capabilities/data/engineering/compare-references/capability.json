@@ -84,6 +84,7 @@
     "prohibitions": [
       "Writing files or using the network",
       "Answering same or different because of something the policy does not say: two texts that only another form of a character, case, spaces or separators keep apart go to review unless the rule names it, in `ignore`, in `keep` or in `unicode`",
+      "Answering different while some set of the transformations the policy names in neither `ignore` nor `keep` (case, spaces, each separator or sign, the form of the characters) makes the two texts equal: every set is tried and such a pair goes to review; with more than 12 of them it goes to review untried. Same comes only from what `ignore` and `unicode` name",
       "Keeping the policy or the criterion of an origin: it is given each time"
     ]
   },
