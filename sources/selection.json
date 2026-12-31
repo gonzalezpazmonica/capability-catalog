@@ -15351,5 +15351,16 @@
    "build-apps": "skills/nsh/SKILL.md",
    "design-guides": "skills/nsh-design-guides/SKILL.md"
   }
+ },
+ "anomalyco/blood": {
+  "commit": "3acea56cbbdad58cfe9e2448a6cac6c38a67c2a9",
+  "license": "MIT",
+  "prefix": "blood",
+  "notices": {
+   "language": "Blood is pre-alpha, with no backward compatibility before 1.0; this text follows the syntax of v0.0.28. Its cryptography and TLS are not audited, and its ownership checker still accepts some unsafe programs. Installing the compiler is an installation: ask first."
+  },
+  "skills": {
+   "language": "skills/blood/SKILL.md"
+  }
  }
 }

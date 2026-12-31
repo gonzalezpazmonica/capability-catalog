@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anomalyco",
+ "id": "blood-language",
+ "version": "1.0.0",
+ "name": "language",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/anomalyco/blood",
+  "commit": "3acea56cbbdad58cfe9e2448a6cac6c38a67c2a9",
+  "path": "skills/blood/SKILL.md"
+ },
+ "family": {
+  "purpose": "Write, test and ship Blood code, or work on the Blood compiler. Use when a task touches `.blood` files, a `package.blood` or `workspace.blood`, a Blood store directory, `@derive`, the compiler under `compiler/`, or a Blood diagnostic that needs decoding.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/blood/SKILL.md"
+ ],
+ "procedure": [
+  "skills/blood/SKILL.md"
+ ],
+ "judgment": [
+  "skills/blood/SKILL.md",
+  "skills/blood/references/errors.md",
+  "skills/blood/references/language.md",
+  "skills/blood/references/packages.md",
+  "skills/blood/references/traps.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Blood is pre-alpha, with no backward compatibility before 1.0; this text follows the syntax of v0.0.28. Its cryptography and TLS are not audited, and its ownership checker still accepts some unsafe programs. Installing the compiler is an installation: ask first."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/blood/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/blood/SKILL.md"
+ }
+}

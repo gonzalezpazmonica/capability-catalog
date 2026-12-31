@@ -1,0 +1,31 @@
+{
+ "repository": "https://github.com/anomalyco/blood",
+ "commit": "3acea56cbbdad58cfe9e2448a6cac6c38a67c2a9",
+ "skills": {
+  "blood-language": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/blood/SKILL.md", "skills/blood/examples/byte_keys.blood", "skills/blood/examples/bytes.blood", "skills/blood/examples/cli/main.blood", "skills/blood/examples/concurrency.blood", "skills/blood/examples/defer.blood", "skills/blood/examples/filter.blood", "skills/blood/examples/hello.blood", "skills/blood/examples/idioms.blood", "skills/blood/examples/ints.blood", "skills/blood/examples/io.blood", "skills/blood/examples/kqueue_server.blood", "skills/blood/examples/memfs.blood", "skills/blood/examples/par_bytes_tests.blood", "skills/blood/examples/smoke.blood", "skills/blood/examples/top3.blood", "skills/blood/examples/tour.blood", "skills/blood/references/errors.md", "skills/blood/references/language.md", "skills/blood/references/packages.md", "skills/blood/references/traps.md"]}
+ },
+ "files": {
+  "LICENSE": {"size": 1064, "sha256": "b1fe69afe2f6fe0884efc8936dab69bbdf3a319b3828a965ee1304fbd6a60021"},
+  "skills/blood/SKILL.md": {"size": 19136, "sha256": "e3d631b82ce5c1d70a2b740e20ee3a93721b15b14c0b1a7e4d1b0b4d46c93a7f"},
+  "skills/blood/examples/byte_keys.blood": {"size": 1981, "sha256": "d37bc19c750383b12bb84c319c527199b833420cf79911fc8646c62d0212509f"},
+  "skills/blood/examples/bytes.blood": {"size": 4046, "sha256": "1b1b31690849542be8325bb34587bc8d28b7e7cbac3d0945fdee7b996248fe58"},
+  "skills/blood/examples/cli/main.blood": {"size": 1363, "sha256": "6de76cd74b5a465c5e0bf69bfc3aaec79ba85543401fe644cc9cb329c2e12931"},
+  "skills/blood/examples/concurrency.blood": {"size": 2770, "sha256": "0939ac1f90878240cec8872453dc85e2c1fa706062e9fde2a5e9e492bca3600c"},
+  "skills/blood/examples/defer.blood": {"size": 2105, "sha256": "2f304ae7e3c474d084571baae028adaf1b44657e32f6b9f0817057f2dd1164ab"},
+  "skills/blood/examples/filter.blood": {"size": 2185, "sha256": "e91d751d27d41bd01189395b564d3cf1c000871771c13c5bd10bb1c5e6113224"},
+  "skills/blood/examples/hello.blood": {"size": 255, "sha256": "90952b3bd9a04af11e374e0821c904e8120da63d1ec1a9161668d7f3afc08e9e"},
+  "skills/blood/examples/idioms.blood": {"size": 4569, "sha256": "83d4d94fba15ae894064b159f8bf9668a23bd686ee1166108cfdb08ac11d9fa4"},
+  "skills/blood/examples/ints.blood": {"size": 3811, "sha256": "02ba76faa045520e70e74d277d756354994b21f07ca822d2cf5aef5e1738a3ac"},
+  "skills/blood/examples/io.blood": {"size": 2673, "sha256": "ee6589c606ec32c805037ae9e86222a25c7c3328c663ae86499542b0fb97b0fd"},
+  "skills/blood/examples/kqueue_server.blood": {"size": 13739, "sha256": "8b720ff475dae18fd5c902e9e3a53b16361f42fdcdfa544d6b918250271602fd"},
+  "skills/blood/examples/memfs.blood": {"size": 2314, "sha256": "0323cb15b05c0cd3c98f33d6a6766aac52c0ba7f5b076c4cb1cf6ae7644a5898"},
+  "skills/blood/examples/par_bytes_tests.blood": {"size": 2325, "sha256": "edcda6d27812125d3d7bc162f665910379e11fd872c05f06eedc3f9f1c8d6801"},
+  "skills/blood/examples/smoke.blood": {"size": 3876, "sha256": "7246ffe3daa63e020d827827c035e5bdb7f1e6ebaefef27a682672a1debec645"},
+  "skills/blood/examples/top3.blood": {"size": 2429, "sha256": "cfcd2659931183210cd7108551dbb5fd0401a58e0033c95fbbc96af285cf95cf"},
+  "skills/blood/examples/tour.blood": {"size": 2826, "sha256": "783551c54cb3a654bb9f3676d390d22029d197c4a5be50fb5f6694a33da759db"},
+  "skills/blood/references/errors.md": {"size": 14498, "sha256": "5a0efa4ac2dc89d104d5af09d10937367faf8b5fec58362ed0a31b8ea92bd964"},
+  "skills/blood/references/language.md": {"size": 42455, "sha256": "9ec91bcc05911a06c9d69c466bd1d012e22decf8594592a8dd39bfdc02cbae22"},
+  "skills/blood/references/packages.md": {"size": 12267, "sha256": "a1bd2f4a1576d45b2d40e8a60af6fcc30d47530bb288173b5120121e648897d4"},
+  "skills/blood/references/traps.md": {"size": 25995, "sha256": "a9e8d472ed0222b0f1cec459eb0243e4d8badd7084b5e7d53420f232fce2c5db"}
+ }
+}

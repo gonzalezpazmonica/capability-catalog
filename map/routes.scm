@@ -6,6 +6,7 @@
 design-modules-and-apis: design an api, interface between services, split into modules, coupling, new endpoint, how should these two programs talk to each other, where do I draw the line between modules; diseñar api, interfaz entre servicios, separar en módulos, acoplamiento, contrato entre equipos, endpoint nuevo, cómo deberían hablar estos dos programas, dónde separo las partes
 
 # software/languages
+blood-language: blood language, a .blood file, write it in blood, an error of the blood compiler; lenguaje blood, un fichero .blood, escríbelo en blood, un error del compilador de blood
 savia-agent-dotnet-developer: program in c#, develop in dotnet; programar en c#, desarrollar en dotnet
 dotnet-webapi: asp.net api, dotnet web api, minimal api controller; api en asp.net, web api dotnet, controlador minimal api
 savia-agent-java-developer: program in java, spring boot; programar en java, spring boot
