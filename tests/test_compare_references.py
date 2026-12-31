@@ -59,6 +59,8 @@ class Tests(unittest.TestCase):
         bad += [{k: v for k, v in BASE.items() if k != gone} for gone in ("origin", "format", "state", "ignore", "leading_zeros", "unnamed")]
         texts = [json.dumps({"rules": [r]}) for r in bad]
         texts += ['{"rules": []}', '{"rules": {}}', "[]", "{", json.dumps({"rules": [BASE], "default": "same"}), '{"rules": [], "rules": []}']
+        texts += ['{"rules": [], "rules": %s}' % json.dumps([BASE]),
+                  '{"rules": [{"origin": "B", %s]}' % json.dumps(BASE)[1:]]
         for text in texts:
             with self.subTest(text):
                 (self.tmp / "policy.json").write_text(text, "utf-8")
@@ -141,6 +143,32 @@ class Tests(unittest.TestCase):
         code, out = self.tool("policy.json", "--pair", "A", "v1", "x", "x")
         self.assertEqual((code, out.count("\n")), (1, 1), out)
         self.assertTrue(out.startswith("review rules-conflict: one<U+000A>two, other  "), out)
+
+    def test_spaces_of_every_kind_are_ignored_together(self):
+        for space in ("\u00a0", "\u2003", "\t"):
+            with self.subTest(repr(space)):
+                self.assertEqual(self.one(f"AB{space}17", "AB17"), ("same", "ignored-difference"))
+
+    def test_zeros_are_taken_off_after_what_is_ignored(self):
+        self.assertEqual(self.one("1-02", "1-2", leading_zeros="ignore"), ("different", "text-differs"))
+        self.assertEqual(self.one("1/02", "1/2", leading_zeros="ignore"), ("same", "ignored-difference"))
+
+    def test_folded_text_is_written_in_the_form_of_the_rule_again(self):
+        # Case folding takes ǰ apart: unless NFC puts it together again, ignoring the caron would leave a plain j
+        self.assertEqual(self.one("\u01f01", "j1", ignore=["case", "\u030c"], unnamed="count")[0], "different")
+
+    def test_what_cannot_be_seen_in_a_reference_is_written_out(self):
+        (self.tmp / "policy.json").write_text(json.dumps({"rules": [BASE]}), "utf-8")
+        code, out = self.tool("policy.json", "--pair", "A", "v1", "AB\u200b17", "AB\n17", "--pair", "A", "v1", "x", "x")
+        self.assertEqual(code, 1)
+        self.assertIn("A/v1  “AB<U+200B>17” “AB<U+000A>17”  review ", out)
+
+    def test_the_date_of_a_run_is_a_date(self):
+        (self.tmp / "policy.json").write_text(json.dumps({"rules": [BASE]}), "utf-8")
+        for today in ("30/12/2026", "20261230", "2026-13-01", "soon"):
+            with self.subTest(today):
+                code, out = self.tool("policy.json", "--pair", "A", "v1", "x", "x", "--today", today)
+                self.assertEqual((code, out), (1, "error: --today takes a date as 2026-12-30\n"))
 
     def test_zeros_count_unless_the_policy_says_so(self):
         self.assertEqual(self.one("AB-0017", "AB17"), ("different", "counted-difference"))

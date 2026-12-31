@@ -40,6 +40,8 @@ A JSON object with a list of `rules`, one for each origin and version of its for
 
 The letters and digits of ASCII are always covered. Every other character is covered when `ignore` or `keep` names it.
 
+Leading zeros are taken off after what is ignored is removed, so an ignored separator no longer starts a number: with `-` ignored, `1-02` is `102` and differs from `1-2`; with `/` kept, `1/02` and `1/2` are the same.
+
 Name each character as the rule writes the text. NFC, NFKC and, in `ignore`, `case` rewrite some characters (NFKC writes the non-breaking hyphen U+2011 as U+2010): a rule that names one of them is rejected, and the error says what to name instead.
 
 The policy is written and kept by whoever owns the references, for instance in their knowledge base, and given to the tool each time. The tool keeps nothing: another organisation uses it with its own policy without seeing yours. The output names the SHA-256 of the policy, so that each answer can be tied to the exact edition of the rules.
