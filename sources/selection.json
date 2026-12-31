@@ -15362,5 +15362,16 @@
   "skills": {
    "language": "skills/blood/SKILL.md"
   }
+ },
+ "AirsupHQ/factory-skill": {
+  "commit": "9fde7554e6a30e77ea1008dec08f2ba8d8d37f27",
+  "license": "MIT",
+  "prefix": "airsup",
+  "notices": {
+   "factory": "A model to reason about a line, not an engineering design: its cycle times are typical values of each process unless the plant gives its own, and an industrial engineer checks it before anyone decides on it. It needs Node; the screenshot also needs Playwright. A factory takes 10 to 25 minutes."
+  },
+  "skills": {
+   "factory": "SKILL.md"
+  }
  }
 }

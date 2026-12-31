@@ -505,6 +505,7 @@ deepmind-pubchem-database: chemical compound, molecule, chemical properties; com
 model-water-and-crops: water my garden, vegetable garden, irrigation, crop, drought, evapotranspiration, my tomatoes are drying out, how often do I water in summer; regar, huerta, riego, cultivo, sequía, evapotranspiración, se me secan los tomates, cada cuánto riego en verano
 
 # engineering/industrial
+airsup-factory: how many machines does my line need, where is the bottleneck of the factory, simulate a production line, show me the plant in 3d; cuántas máquinas necesita mi línea, dónde está el cuello de botella de la fábrica, simular una línea de producción, enséñame la planta en 3d
 troubleshoot-a-process-unit: the column has lost purity, product off specification, the tower floods, high pressure drop, the mass balance does not close; la columna ha perdido pureza, producto fuera de especificación, la torre se inunda, no cierra el balance
 write-a-maintenance-procedure: maintenance procedure for a pump, hold points and signatures, work instruction with torque values, check the maintenance records, a signature is missing in the records; procedimiento de mantenimiento de una bomba, puntos de espera, revisar los registros, falta una firma
 plc-develop: program a conveyor belt, write a program for a siemens plc, automate a machine; programar un autómata, programar una cinta transportadora, programa para un plc siemens, automatizar una máquina, diagrama de contactos

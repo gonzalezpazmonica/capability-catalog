@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "AirsupHQ",
+ "id": "airsup-factory",
+ "version": "1.0.0",
+ "name": "factory",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/AirsupHQ/factory-skill",
+  "commit": "9fde7554e6a30e77ea1008dec08f2ba8d8d37f27",
+  "path": "SKILL.md"
+ },
+ "family": {
+  "purpose": "Turn a one line description of a factory (\"a line that makes 2,000 e-bike motors a day\", \"a bakery that bakes 10,000 croissants an hour\", \"a battery cell gigafactory\") into a single self-contained HTML page with a live 3D tilt-shift miniature of that factory, driven by a real discrete event simulation (stations, cycle times, batches, finite buffers, shifts, breakdowns, scrap) with a live HUD for throughput against target, takt, utilization, WIP, lead time and the bottleneck, where clicking a station lets you add a machine or change a cycle time and watch the bottleneck move. Use it whenever someone wants to see, size, explain or pitch a production line, plant, assembly line, process or factory, asks \"how many machines do I need\", \"where is the bottleneck\", \"can this line make N a day\", wants a factory simulation or digital twin demo, or describes a product and a volume, even if they never say \"simulation\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A model to reason about a line, not an engineering design: its cycle times are typical values of each process unless the plant gives its own, and an industrial engineer checks it before anyone decides on it. It needs Node; the screenshot also needs Playwright. A factory takes 10 to 25 minutes."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}

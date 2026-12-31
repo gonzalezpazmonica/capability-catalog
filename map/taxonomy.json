@@ -401,6 +401,7 @@
   }
  },
  "rules": [
+  ["^airsup-factory$", "engineering/industrial"],
   ["^blood-language$", "software/languages"],
   ["^(heydamir-unslop|nsh-design-guides|write-a-design-md)$", "design/interface"],
   ["^nsh-build-apps$", "software/mobile"],
