@@ -359,6 +359,25 @@ class Tests(unittest.TestCase):
                     self.assertEqual(judged(left, right, ignore=[], keep=[], unicode=uni, unnamed="count")[0], "review")
         self.assertEqual(judged("A-\u03031", "\u00c31", ignore=["-"], keep=[], unicode=None, unnamed="count"), FORM)
 
+    def test_a_text_with_one_more_unnamed_sign_is_never_different(self):
+        # Wherever the sign stands, also before a mark that a form joins to it or writes twice
+        pieces = ("1", "0", "e", "<", "\u0301", "\u0303", "\u0338")
+        signs = (" ", "-", "\u00b4", "\u02dc", "\u1ffe", "\ufe65")
+        texts = ["".join(p) for n in (1, 2, 3) for p in itertools.product(pieces, repeat=n)]
+        wrong = []
+        for uni, ignore, zeros in itertools.product(("NFC", "NFKC", None), ([], ["case", "spaces"]), ("count", "ignore")):
+            for text in texts:
+                for sign, at in itertools.product(signs, range(len(text) + 1)):
+                    with_it = text[:at] + sign + text[at:]
+                    if judged(text, with_it, ignore=ignore, keep=[], leading_zeros=zeros, unnamed="count", unicode=uni)[0] == "different":
+                        wrong.append((ascii(text), ascii(with_it), uni, ignore, zeros))
+        self.assertEqual((len(wrong), wrong[:5]), (0, []))
+
+    def test_the_reason_names_a_sign_as_it_was_given(self):
+        rule = {**BASE, "ignore": [], "keep": ["/"], "unnamed": "count", "unicode": "NFKC"}
+        answer, _, reason, about = TOOL.judge([rule], "A", "v1", "AB\u00b4/17", "AB17", "2026-12-30")
+        self.assertEqual((answer, reason, about), ("different", "counted-difference", ["/"]))
+
     def test_an_unnamed_letter_or_mark_counts(self):
         # They are not separators: with `unnamed: count` they set two references apart, and the guide says so
         for left, right, uni in (("AB\u00f1", "AB", None), ("e\u03011", "e1", "none")):
