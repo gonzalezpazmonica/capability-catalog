@@ -75,7 +75,8 @@ def written(text, fold, form, loose=False):
 def apply(text, ignore, form, loose=False):
     """The reference as its rule compares it. `ignore` holds words and single characters."""
     text = written(text, "case" in ignore, form, loose)
-    text = "".join(c for c in text if not (space(c) and "spaces" in ignore) and c not in ignore)
+    # What stood on both sides of a removed character meets: a letter and its mark are written as one again
+    text = normal("".join(c for c in text if not (space(c) and "spaces" in ignore) and c not in ignore), form)
     return re.sub(r"(?<!\d)0+(?=\d)", "", text) if "leading zeros" in ignore else text
 
 
