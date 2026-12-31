@@ -15292,5 +15292,40 @@
    "outline": "ast-grep/skills/ast-grep-outline/SKILL.md",
    "search": "ast-grep/skills/ast-grep/SKILL.md"
   }
+ },
+ "rodeaguirre/skill-nicho": {
+  "commit": "18c00981d82d877d888c393151f5d460d573395c",
+  "license": "MIT",
+  "prefix": "rodeaguirre",
+  "skills": {
+   "market-niche": "SKILL.md"
+  },
+  "notices": {
+   "market-niche": "Written in Spanish. It keeps each niche in a folder named by a configuration file of the project (`nicho.config.md`), and drafts messages without sending, publishing or setting prices: the person who decides does that."
+  }
+ },
+ "rodeaguirre/cuadro": {
+  "commit": "4681e60ffe545ad47c0998bd2a4874d0a2edb35b",
+  "license": "MIT",
+  "prefix": "cuadro",
+  "skills": {
+   "make-video": "skills/make-video/SKILL.md",
+   "art-direction": "skills/art-direction/SKILL.md"
+  },
+  "notices": {
+   "make-video": "It needs a checkout of the cuadro repository: the library and its docs live two folders above this skill. It asks before installing Python or FFmpeg, and never publishes.",
+   "art-direction": "It needs a checkout of the cuadro repository and a video project made with it; it stops for the person to choose among three stills."
+  }
+ },
+ "rodeaguirre/front-cite": {
+  "commit": "ae3736684f0571ae7bfb228976af72f78069c338",
+  "license": "Apache-2.0",
+  "prefix": "frontend",
+  "skills": {
+   "frontend-cite": "integrations/skill/frontend-cite/SKILL.md"
+  },
+  "notices": {
+   "frontend-cite": "It needs the frontend-cite program from the same repository (0.2.0, not on npm yet, tried only on Windows). Transcription downloads whisper.cpp and a model only after the person's yes; screenshots in an export can hold personal data."
+  }
  }
 }

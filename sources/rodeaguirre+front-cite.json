@@ -1,0 +1,12 @@
+{
+ "repository": "https://github.com/rodeaguirre/front-cite",
+ "commit": "ae3736684f0571ae7bfb228976af72f78069c338",
+ "skills": {
+  "frontend-cite": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "THIRD_PARTY.md", "integrations/skill/frontend-cite/SKILL.md"]}
+ },
+ "files": {
+  "LICENSE": {"size": 11356, "sha256": "a9d31587e90bded9474efd2aba1311488db69395ad375d088c4153d5180e78f1"},
+  "THIRD_PARTY.md": {"size": 895, "sha256": "d8fba49c5804bbf35b6b34a63ce7d6ef4848577e30e238c7f767a2b2bec4cab5"},
+  "integrations/skill/frontend-cite/SKILL.md": {"size": 6966, "sha256": "204dc65ad497ad9cc6f2870bb85cb2790ab2852385885967d86fce787b3f4450"}
+ }
+}

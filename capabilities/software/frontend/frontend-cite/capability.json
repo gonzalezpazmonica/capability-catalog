@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "rodeaguirre",
+ "id": "frontend-cite",
+ "version": "1.0.0",
+ "name": "frontend-cite",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/rodeaguirre/front-cite",
+  "commit": "ae3736684f0571ae7bfb228976af72f78069c338",
+  "path": "integrations/skill/frontend-cite/SKILL.md"
+ },
+ "family": {
+  "purpose": "Open a Frontend Cite review of a web interface and, when the user is done, turn their citations (pointed element or area, screenshot, spoken note) into grouped, traceable change proposals. Use when the user asks to review, point at or give feedback on a frontend while using it (\"abrime una revisión del frontend\", \"I want to point at things in the UI and tell you what to change\"), or asks to process a finished Frontend Cite session.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "integrations/skill/frontend-cite/SKILL.md"
+ ],
+ "procedure": [
+  "integrations/skill/frontend-cite/SKILL.md"
+ ],
+ "judgment": [
+  "integrations/skill/frontend-cite/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "It needs the frontend-cite program from the same repository (0.2.0, not on npm yet, tried only on Windows). Transcription downloads whisper.cpp and a model only after the person's yes; screenshots in an export can hold personal data."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "integrations/skill/frontend-cite/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "integrations/skill/frontend-cite/SKILL.md"
+ }
+}
