@@ -291,9 +291,9 @@
   {
    "name": "design-electrical-installation",
    "type": "skill-md",
-   "description": "Helps to plan loads, circuits, protections and paperwork under Spanish regulations, and to talk to the installer. Use it for renovations, distribution boards, vehicle charging, self-consumption or household faults (REBT, circuit breaker, residual-current device, electrical installation).",
+   "description": "Helps to plan loads, circuits, protections and paperwork under Spanish regulations, to tell what a person may do at home from what is the installer's, and to talk to the installer. Use it for renovations, distribution boards, vehicle charging, self-consumption, household faults or small jobs at home (REBT, circuit breaker, residual-current device, electrical installation).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/engineering/electrical/design-electrical-installation/SKILL.md",
-   "digest": "sha256:5cc0e3743bec393aafc1c99be6a9397359cb096481cbf536bba9e949801c7d9d"
+   "digest": "sha256:83b914729c8879d6bde63932f8729d793627b30391732bcc26f01cc49fa36ebc"
   },
   {
    "name": "design-electronic-circuit",
@@ -896,6 +896,13 @@
    "description": "Lowers salt, sugar, fat or an additive in a food product keeping what that ingredient was doing: preservation, texture, water, colour and taste. Use it for sodium reduction, cooked meat product, sausage, reformulation, shelf life, water activity, potassium chloride or sensory test.",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/primary/food/reformulate-a-food-product/SKILL.md",
    "digest": "sha256:ad617ee4651bc682233e683d680a4a399f7ec238a25a935f2841517dc4e979dd"
+  },
+  {
+   "name": "repair-household-appliances",
+   "type": "skill-md",
+   "description": "Works out why a household appliance fails and who should mend it, safely and in order: what is dangerous and whose it is, the guarantee before opening anything, the checks a person can make, the error code, the part and where to get it, and when to call. Use it for a washing machine, dishwasher, fridge, freezer, dryer, microwave or small appliance that stops working, leaks or shows a fault (appliance repair, broken washing machine, fridge not cooling).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/trades/maintenance/repair-household-appliances/SKILL.md",
+   "digest": "sha256:3d7e9e3f494b66fa0ca125efb32d799aa33a499304e8ff510206d2bff1fb3545"
   },
   {
    "name": "rescue-data-from-a-failing-drive",

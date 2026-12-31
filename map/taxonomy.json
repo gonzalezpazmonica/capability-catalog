@@ -524,6 +524,8 @@
   ["^embedded-(analog-front-end-design|bom-and-enclosure|emc-precompliance|hardware-selection-and-layout|power-rail-design|signal-integrity-review)$", "engineering/electronics"],
   ["^(embedded|zephyr)-", "engineering/embedded"],
   ["^gpio-config$", "engineering/embedded"],
+  ["^cost-a-3d-print$", "trades/crafts"],
+  ["^repair-household-appliances$", "trades/maintenance"],
   ["^(ippon-.*|llmfit-.*)$", "ai/inference"],
   ["^(chrome-a11y-debugging)$", "testing/accessibility"],
   ["^(chrome-(devtools|devtools-cli|troubleshooting)|moli-cdp-server)$", "testing/automation"],

@@ -1,0 +1,103 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "cost-a-3d-print",
+  "version": "1.0.0",
+  "name": "Cost a 3D print",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "3d-printing",
+    "g-code",
+    "filament",
+    "cost"
+  ],
+  "related": [
+    "almanac-prepare-print-model",
+    "almanac-select-print-material",
+    "printlint-check",
+    "text-to-cad-print3d"
+  ],
+  "tool": {
+    "usage": "FILE... [--density G_CM3] [--price PER_KG] [--watts W] [--kwh PRICE] [--hourly PRICE] [--copies N]",
+    "sample": [
+      "frame.gcode",
+      "hook.gcode",
+      "--density",
+      "1.27",
+      "--price",
+      "30",
+      "--watts",
+      "120",
+      "--kwh",
+      "0.25"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Calcular el coste de una impresión 3D",
+      "purpose": "Lee el G-code de una impresión y da los metros, el volumen y los gramos de filamento de sus movimientos de extrusión, el tiempo del laminador o el de los movimientos, la energía y el coste, por pieza y en total. Para presupuestar una impresión o saber cuánto gasta, con PrusaSlicer, OrcaSlicer, Bambu Studio o Cura (filamento, gramos, precio)."
+    }
+  },
+  "family": {
+    "purpose": "Reads the G-code of a print and gives the metres, volume and grams of filament of its extrusion moves, the time from the slicer or from the moves, the energy and the cost, per part and in total. Use it to quote a print or to know what it uses, from PrusaSlicer, OrcaSlicer, Bambu Studio or Cura (filament, grams, price).",
+    "inputs": [
+      "G-code files or sliced .gcode.3mf, and the prices"
+    ],
+    "outputs": [
+      "Filament, mass, time, energy and cost per file and in total, and whether the slicer's own figure agrees"
+    ],
+    "exclusions": [
+      "Slicing a model",
+      "Binary G-code, which has to be exported as text first"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build, and a test checks its counts against moves whose filament is known. The comments it reads are those that Moonraker reads from each slicer. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

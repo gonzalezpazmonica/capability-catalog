@@ -289,6 +289,38 @@ class Tests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("no transcript for: dos", out)
 
+    def test_a_print_costs_what_its_moves_push(self):
+        # Relative extrusion: 100 mm pushed, 2 retracted and given back; then a tool change
+        self.write(rel__gcode="; filament_density = 1.24\n; filament_cost = 20\nG21\nG90\nM83\nG1 X0 Y0 F6000\nG1 X60 E60 F1800\n"
+                              "G1 E-2 F2100\nG1 X0 F6000\nG1 E2 F2100\nG1 X40 E40 F1800\nT1\nG1 X0 E25 F1800\n")
+        out = self.run_tool("cost-a-3d-print", "rel.gcode")[1]
+        mm3 = 125 * 3.141592653589793 * 1.75 ** 2 / 4
+        self.assertIn(f"0.12 m of 1.75 mm filament (diameter assumed), {mm3 / 1000:.1f} cm³, {mm3 / 1000 * 1.24:.1f} g at 1.24 g/cm³ (the file)", out)
+        self.assertIn("tool 1: 0.03 m", out)
+        # Absolute extrusion with resets: what counts is each move's difference, not the last value
+        self.write(abs__gcode=";FLAVOR:Marlin\n;TIME:3600\n;Filament used: 0.3m\nM82\nG92 E0\nG1 X10 E100 F600\nG1 E95 F2400\n"
+                              "G92 E0\nG1 E5 F2400\nG1 X20 E205 F600\n")
+        out = self.run_tool("cost-a-3d-print", "abs.gcode", "--density", "1", "--price", "10", "--watts", "100", "--kwh", "0.5")[1]
+        self.assertIn("0.30 m of", out)
+        self.assertIn("1 h 00 min by the slicer", out)
+        self.assertIn("0.05 of energy, 0.100 kWh at 100 W", out)
+        self.assertIn("the slicer counted 0.30 m: the same", out)
+        # Without a slicer's time, the lower bound of the moves; with an edited file, the difference is said
+        self.write(bare__gcode=";Filament used: 0.05m\nM83\nG1 X0 F6000\nG1 X6000 E100 F6000\n")
+        out = self.run_tool("cost-a-3d-print", "bare.gcode")[1]
+        self.assertIn("1 min at least, from the moves", out)
+        self.assertIn("mass unknown: give --density", out)
+        self.assertIn("the slicer counted 0.05 m, 100 % less", out)
+        # A sliced 3MF is read from inside; binary G-code is refused
+        import zipfile
+        with zipfile.ZipFile(self.tmp / "plate.gcode.3mf", "w") as z:
+            z.writestr("Metadata/plate_1.gcode", "M83\nG1 X10 E10 F600\n")
+        self.assertIn("plate.gcode.3mf (Metadata/plate_1.gcode): 0.01 m", self.run_tool("cost-a-3d-print", "plate.gcode.3mf", "--copies", "2")[1])
+        (self.tmp / "b.bgcode").write_bytes(b"GCDE\x01")
+        code, out = self.run_tool("cost-a-3d-print", "b.bgcode")
+        self.assertEqual(code, 1)
+        self.assertIn("binary G-code", out)
+
     def test_broken_links_are_named(self):
         self.write(a__md="# Café & té\n[x](gone.md) [y](#café--té) [z](#nope) `[w](no.md)`\n```\n[v](no.md)\n```\n")
         code, text = self.run_tool("check-markdown-links", ".")
