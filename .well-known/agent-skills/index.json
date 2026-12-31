@@ -233,6 +233,13 @@
    "digest": "sha256:0d2dcf6573aa8ddddda71edc6f5f2c6a77281f699929cf5074e3e5ad115a3c0c"
   },
   {
+   "name": "deal-with-a-bank-in-spain",
+   "type": "skill-md",
+   "description": "Helps a person in Spain deal with their bank: an account without abusive fees, a card payment they did not make, the guarantee of their deposits, a mortgage or a consumer loan and its early repayment, and the complaint when the bank does not answer, with the rights and deadlines of Spanish and European law as of December 2026. Use it for everyday banking and for a dispute (cuenta de pago básica, cargo no reconocido, comisiones, hipoteca, préstamo al consumo, reclamar al banco, Banco de España).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/life/money/deal-with-a-bank-in-spain/SKILL.md",
+   "digest": "sha256:0f907ccd4de4a7fb948f400a0614049e31339c8b55a2f559fd76ecf472674b4d"
+  },
+  {
    "name": "debug-root-cause",
    "type": "skill-md",
    "description": "Finds the cause of a failure before touching the code and proves that the fix removes it. Use it for a bug, a broken or flaky test, a build error, a regression or something that stopped working (debug, fix, root cause).",

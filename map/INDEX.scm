@@ -1,5 +1,5 @@
 # Capability map
-> 89c7b24508a4 | 12036 Capabilities | next: map/<domain>.scm
+> d5d4b6d540d8 | 12037 Capabilities | next: map/<domain>.scm
 
 software (856) — Write, change, review or understand code
 testing (392) — Decide what to test, write tests or judge a test suite
@@ -19,7 +19,7 @@ people (189) — Hire, support, develop or look after people
 education (383) — Prepare, teach or assess learning
 science (868) — Prove, compute, experiment or find scientific evidence
 engineering (741) — Circuits, devices, machines, energy and robots
-life (260) — Someone is in danger, or it is about home, family, money, travel or free time
+life (261) — Someone is in danger, or it is about home, family, money, travel or free time
 health (343) — Attend, record or organise the care of people and animals
 trades (464) — Build, install, repair or maintain on site
 primary (133) — Produce food, fibre or timber, and manage land and water
