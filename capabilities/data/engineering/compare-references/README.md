@@ -38,9 +38,22 @@ A JSON object with a list of `rules`, one for each origin and version of its for
 | `review_by` | | After that date the rule is not used. `--today` fixes the date of a run |
 | `id`, `source`, `why`, `note` | | Texts for people; `id` and the reason go with each answer in `--json` |
 
-**Only what the policy names makes two texts the same.** `case` joins one character with one character of the same form, such as `É` with `é`, `Σ` with `ς` or a wide `Ａ` with a wide `ａ`. Full Unicode case folding does more: it writes the Kelvin sign as `k`, the micro sign as the Greek `μ`, the ligature `ﬁ` as `fi` and `ß` as `ss`. Two texts that only that makes equal go to review with `unicode-form`, unless `unicode` names the form (`NFKC` for the ligature; `ß` and `ss` go to review under any rule).
+**Only what the policy names makes two texts the same.** `case` joins one character with one character of the same form, such as `É` with `é`, `Σ` with `ς` or a wide `Ａ` with a wide `ａ`. Full Unicode case folding does more: it writes the Kelvin sign as `k`, the micro sign as the Greek `μ`, the ligature `ﬁ` as `fi` and `ß` as `ss`. With `case` ignored, two texts that only that makes equal go to review with `unicode-form`, unless `unicode` names the form (`NFKC` for the ligature; no form joins `ß` and `ss`, so they go to review under any rule that ignores `case`). Nor does `case` turn the iota written under a letter (U+0345) into the letter `ι`.
 
-The letters and digits of ASCII are always covered. Every other character is covered when `ignore` or `keep` names it.
+What the rule does not name never makes two texts the same, but it does not always send them to review. Under a rule that ignores and keeps nothing:
+
+| Only difference | Texts | `unnamed: count` | `unnamed: review` |
+|---|---|---|---|
+| capital letters | `ab1` `AB1` | different `counted-difference` | different `counted-difference` |
+| a space inside | `A B1` `AB1` | different `counted-difference` | review `unnamed-character` |
+| a separator | `A-B1` `AB1` | different `counted-difference` | review `unnamed-character` |
+| a zero in front | `X07` `X7` | different `counted-difference` | different `counted-difference` |
+| a space at one end | `AB1 ` `AB1` | review `invisible-difference` | review `unnamed-character` |
+| ß for ss | `ß1` `ss1` | different `counted-difference` | review `unnamed-character` |
+| another form, no `unicode` | `ﬁ1` `fi1` | review `unicode-form` | review `unicode-form` |
+| another form, `unicode: NFC` | `Ａ1` `A1` | different `counted-difference` | review `unnamed-character` |
+
+The letters and digits of ASCII are always covered. Every other character is covered when `ignore` or `keep` names it, or, with `case` ignored, names its other case.
 
 Leading zeros are taken off after what is ignored is removed, so an ignored separator no longer starts a number: with `-` ignored, `1-02` is `102` and differs from `1-2`; with `/` kept, `1/02` and `1/2` are the same.
 
@@ -58,7 +71,7 @@ The policy is written and kept by whoever owns the references, for instance in t
 | different | `text-differs` | They differ in more than that |
 | review | `no-rule`, `rule-not-in-force`, `rules-conflict`, `rule-expired` | There is not exactly one rule that can be used |
 | review | `empty` | One is empty or has only separators |
-| review | `unicode-form` | They differ only in the form of a character, or in how many characters write it, and the rule does not name that |
+| review | `unicode-form` | They differ only in the form of a character and the rule has no `unicode`, or `case` is ignored and only full case folding, which changes how many characters write it or their form, makes them equal |
 | review | `unnamed-character` | A character the rule does not cover, with `unnamed: review` |
 | review | `invisible-difference` | They differ only in what cannot be seen |
 

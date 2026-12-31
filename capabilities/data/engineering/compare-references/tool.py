@@ -47,9 +47,10 @@ def space(c):
 
 
 def shape(c):
-    """What a change of case must leave as it was: whether NFC keeps the character, and its compatibility tags (wide, circle…)."""
+    """What a change of case must leave as it was: whether NFC keeps the character, whether it combines (U+0345 would become
+    the letter iota) and its compatibility tags (wide, circle…)."""
     parts = (unicodedata.decomposition(x) for x in unicodedata.normalize("NFD", c))
-    return unicodedata.normalize("NFC", c) == c, [p.split()[0] for p in parts if p.startswith("<")]
+    return unicodedata.normalize("NFC", c) == c, unicodedata.combining(c), [p.split()[0] for p in parts if p.startswith("<")]
 
 
 def cased(c):
@@ -204,7 +205,7 @@ def judge(rules, origin, form, left, right, today):
     if apply(visible(left), ignore, uni) == apply(visible(right), ignore, uni):
         return "review", mark, "invisible-difference", sorted({c for c in left + right if c != " " and (c.isspace() or unicodedata.category(c) in ("Cf", "Cc"))}) or ["a space at one end"]
     counted = [w for w in ("case", "spaces", "leading zeros", "Unicode form") if w not in ignore]
-    counted += sorted({c for c in normal(left + right, uni) if not c.isalnum() and not c.isspace()} - ignore)
+    counted += sorted({c for c in normal(left, uni) + normal(right, uni) if not c.isalnum() and not c.isspace()} - ignore)
 
     def without(more):
         if "Unicode form" in more:
