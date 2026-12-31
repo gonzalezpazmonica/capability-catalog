@@ -1,6 +1,6 @@
 # Write a DESIGN.md
 
-Writes or updates the DESIGN.md of the person's own product, the file that tells coding agents how its interface looks and why, in the open format of Google Labs, and checks it with that format's tool. Use it to put a design system in writing for agents, draw one out of existing code, or keep it current (DESIGN.md, design tokens, Stitch).
+Writes or updates the DESIGN.md of the person's own product, the file that tells coding agents how its interface looks and why, in the open format of Google Labs, and checks it with that format's tool. Use it to record a product's design system for agents, draw one out of existing code, or keep it current (DESIGN.md, design tokens, Stitch).
 
 - [Instructions](SKILL.md)
 - [Test cases](cases.md)

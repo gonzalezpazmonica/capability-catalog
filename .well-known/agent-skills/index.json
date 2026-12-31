@@ -1348,9 +1348,9 @@
   {
    "name": "write-a-design-md",
    "type": "skill-md",
-   "description": "Writes or updates the DESIGN.md of the person's own product, the file that tells coding agents how its interface looks and why, in the open format of Google Labs, and checks it with that format's tool. Use it to put a design system in writing for agents, draw one out of existing code, or keep it current (DESIGN.md, design tokens, Stitch).",
+   "description": "Writes or updates the DESIGN.md of the person's own product, the file that tells coding agents how its interface looks and why, in the open format of Google Labs, and checks it with that format's tool. Use it to record a product's design system for agents, draw one out of existing code, or keep it current (DESIGN.md, design tokens, Stitch).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/design/interface/write-a-design-md/SKILL.md",
-   "digest": "sha256:6262652ded2d8341785f4c500ef7436f393f60398610b7aff7a3411a92876506"
+   "digest": "sha256:abcbf3d43bf032ad82f35bb1d24300cc52106bdbc09d3a221f1e660dfee8bda2"
   },
   {
    "name": "write-a-maintenance-procedure",

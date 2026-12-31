@@ -31,11 +31,11 @@
   "locales": {
     "es": {
       "name": "Escribir un DESIGN.md",
-      "purpose": "Escribe o actualiza el DESIGN.md de tu propio producto, el fichero que dice a los agentes de programación cómo se ve su interfaz y por qué, en el formato abierto de Google Labs, y lo comprueba con la herramienta de ese formato. Úsala para dejar por escrito un sistema de diseño para agentes, sacarlo del código que ya existe o mantenerlo al día (DESIGN.md, design tokens, Stitch)."
+      "purpose": "Escribe o actualiza el DESIGN.md de tu propio producto, el fichero que dice a los agentes de programación cómo se ve su interfaz y por qué, en el formato abierto de Google Labs, y lo comprueba con la herramienta de ese formato. Úsala para recoger el sistema de diseño de un producto para los agentes, sacarlo del código que ya existe o mantenerlo al día (DESIGN.md, design tokens, Stitch)."
     }
   },
   "family": {
-    "purpose": "Writes or updates the DESIGN.md of the person's own product, the file that tells coding agents how its interface looks and why, in the open format of Google Labs, and checks it with that format's tool. Use it to put a design system in writing for agents, draw one out of existing code, or keep it current (DESIGN.md, design tokens, Stitch).",
+    "purpose": "Writes or updates the DESIGN.md of the person's own product, the file that tells coding agents how its interface looks and why, in the open format of Google Labs, and checks it with that format's tool. Use it to record a product's design system for agents, draw one out of existing code, or keep it current (DESIGN.md, design tokens, Stitch).",
     "inputs": [
       "The product's code, its brand book or an approved design plan"
     ],
