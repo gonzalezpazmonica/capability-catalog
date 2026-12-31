@@ -333,7 +333,7 @@ break-down-a-script-to-act-it: I have an audition on Friday and two pages, how d
 
 # design/interface
 heydamir-unslop: my app looks made by ai, take the ai look off this screen, purple gradients and glows everywhere, the dashboard looks vibecoded, make my landing page look designed; mi app parece hecha con ia, quítale el aspecto de ia a esta pantalla, degradados morados y brillos por todas partes, el panel parece hecho con ia, que mi landing parezca diseñada
-write-a-design-md: design.md, design tokens for coding agents, the agents change our colours and fonts, one file with our colours, type and spacing for the ai; design.md, tokens de diseño para agentes, los agentes nos cambian los colores y las fuentes, un fichero con nuestros colores, tipografía y espaciado para la ia
+write-a-design-md: design.md, the agents change our colours and fonts, one file with our colours, type and spacing for the ai; design.md, los agentes nos cambian los colores y las fuentes, un fichero con nuestros colores, tipografía y espaciado para la ia
 nsh-design-guides: design a screen in native shell, the design guide of nsh; diseñar una pantalla en native shell, la guía de diseño de nsh
 design-interface: landing page, improve the screen, confusing button, web design, ux, nice looking app, layout, people get lost filling in the form, the page looks crowded, what is wrong with this screen; landing, mejorar la pantalla, botón confuso, diseño web, ux, app bonita, maquetar, la gente se pierde rellenando el formulario, la página está recargada, qué falla en esta pantalla
 jakubkrehel-better-interface: review my whole interface and tell me what to fix first, my app looks amateur; revisa toda mi interfaz y dime qué arreglo primero, mi aplicación parece de aficionado
