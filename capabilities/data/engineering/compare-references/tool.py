@@ -26,7 +26,7 @@ TEXTS = ("origin", "format", "id", "review_by", "source", "why", "note")
 
 def shown(item):
     if len(item) > 1:
-        return item
+        return printable(item)
     if item.isspace() or unicodedata.category(item) in ("Cf", "Cc", "Cs"):
         return f"U+{ord(item):04X}"
     return f"“{item}”" if item.isascii() else f"“{item}” (U+{ord(item):04X})"
