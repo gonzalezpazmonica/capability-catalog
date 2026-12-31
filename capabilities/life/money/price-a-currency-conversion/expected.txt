@@ -1,0 +1,5 @@
+2026-12-30 120.00 USD: 115.80 euros against 113.24 at 1.0597, mark-up 2.26 %
+2026-12-30 2,450.00 CZK: 101.95 euros against 100.04 at 24.489, mark-up 1.90 %
+2026-12-31 64.00 GBP: 78.33 euros against 76.69 at 0.83448 (rate of 2026-12-30), mark-up 2.13 %
+2026-12-31 35.00 CHF: 38.92 euros against 38.00 at 0.9210 (rate of 2026-12-30), mark-up 2.42 %
+4 conversions: 335.00 euros against 327.98 at the ECB rate, 7.02 more (2.14 %).

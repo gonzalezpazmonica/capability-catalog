@@ -772,6 +772,13 @@
    "digest": "sha256:4df3549d209f09e146f874d9d4fd3662a6c57b52b2462221d797806916fa35e4"
   },
   {
+   "name": "pay-in-another-currency",
+   "type": "skill-md",
+   "description": "Keeps the cost of paying, withdrawing, sending or receiving money in another currency in view: whether to accept the offer to charge in euros at a terminal or a cash machine, what a transfer abroad will really cost and deliver, and how much a card statement paid over the ECB reference rate, with the rights that Regulation (EU) 2021/1230 gives. Use it before a trip, at the till, before a transfer, or after a statement (pagar en otra divisa, conversión dinámica de divisa, cobrar en euros, transferencia internacional, comisión de cambio).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/life/money/pay-in-another-currency/SKILL.md",
+   "digest": "sha256:f1897968473c4f59d6877418a693f0f2d05c9c597f3f2870a94c872c78585a94"
+  },
+  {
    "name": "plan-a-drone-flight",
    "type": "skill-md",
    "description": "Prepares a drone flight: whether it fits the open category, airspace and permissions, people on the ground, weather, battery, crew and what to do when something fails. Use it for drone operations, EASA A1, A2 and A3, UAS geographical zones, aerial photos, inspection, mapping or a pre-flight checklist.",

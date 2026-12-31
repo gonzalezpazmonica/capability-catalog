@@ -416,6 +416,30 @@ class Tests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("not a date as YYYY-MM-DD: 2020-13-01", out)
 
+    def test_a_conversion_is_priced_against_the_ecb_rate_of_its_day(self):
+        # The ECB's historical CSV: a Sunday takes the rate of the Friday before
+        self.write(hist__csv="Date,USD,JPY,BGN,CZK,\n2026-12-28,1.0600,172.10,N/A,24.500,\n2026-12-24,1.0500,171.00,N/A,24.400,\n")
+        out = self.run_tool("price-a-currency-conversion", "hist.csv", "--foreign", "120", "USD", "--euros", "115.80", "--on", "2026-12-27")[1]
+        self.assertIn("ECB reference rate for USD on 2026-12-24: 1.0500 per euro, the latest on or before 2026-12-27", out)
+        self.assertIn("120.00 USD at that rate is 114.29 euros", out)
+        self.assertIn("Charged 115.80: 1.51 more, a mark-up of 1.33 % over the ECB rate", out)
+        # The ECB's daily XML, and an offer to charge in euros against the bank's own mark-up
+        self.write(daily__xml="<gesmes:Envelope><Cube><Cube time='2026-12-30'><Cube currency='USD' rate='1.0597'/>"
+                              "<Cube currency='CZK' rate='24.489'/></Cube></Cube></gesmes:Envelope>")
+        out = self.run_tool("price-a-currency-conversion", "daily.xml", "--foreign", "2450", "CZK", "--offer", "104.90", "--bank-fee", "3")[1]
+        self.assertIn("Offer to charge in euros: 104.90, a mark-up of 4.85 %", out)
+        self.assertIn("with your bank adding 3.00 %: 103.05. Paying in CZK costs 1.85 less.", out)
+        # Money received in euros falls short of the reference
+        out = self.run_tool("price-a-currency-conversion", "daily.xml", "--foreign", "500", "USD", "--euros", "465.20", "--receive")[1]
+        self.assertIn("You got 465.20: 6.63 less, a mark-up of 1.43 % over the ECB rate", out)
+        # A currency without a rate, or before the first date, is an error
+        code, out = self.run_tool("price-a-currency-conversion", "hist.csv", "--foreign", "10", "GBP", "--euros", "12")
+        self.assertEqual(code, 1)
+        self.assertIn("no ECB rate for GBP", out)
+        code, out = self.run_tool("price-a-currency-conversion", "hist.csv", "--foreign", "10", "USD", "--euros", "9", "--on", "2026-12-01")
+        self.assertEqual(code, 1)
+        self.assertIn("no ECB rate for USD on or before 2026-12-01", out)
+
     def test_broken_links_are_named(self):
         self.write(a__md="# Café & té\n[x](gone.md) [y](#café--té) [z](#nope) `[w](no.md)`\n```\n[v](no.md)\n```\n")
         code, text = self.run_tool("check-markdown-links", ".")

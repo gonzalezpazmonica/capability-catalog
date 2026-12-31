@@ -4,7 +4,7 @@ Someone is in danger, or it is about home, family, money, travel or free time. G
 
 - [First aid and preparedness](#first-aid-and-preparedness): 2
 - [Home, garden and car](#home-garden-and-car): 55
-- [Personal and family money](#personal-and-family-money): 45
+- [Personal and family money](#personal-and-family-money): 47
 - [Trips and travel](#trips-and-travel): 24
 - [Children, partner, relatives and pets](#children-partner-relatives-and-pets): 34
 - [Games, hobbies and art for pleasure](#games-hobbies-and-art-for-pleasure): 31
@@ -81,6 +81,8 @@ Someone is in danger, or it is about home, family, money, travel or free time. G
 
 | Capability | Purpose | Origin | Licence |
 |---|---|---|---|
+| [pay-in-another-currency](../capabilities/life/money/pay-in-another-currency/) | Keeps the cost of paying, withdrawing, sending or receiving money in another currency in view: whether to accept the offer to charge in euros at a terminal or a cash machine, what a transfer abroad will really cost and… | This catalogue | MIT |
+| [price-a-currency-conversion](../capabilities/life/money/price-a-currency-conversion/) | Prices a currency conversion against the euro reference rate of the ECB, without a model: what a card payment, a cash withdrawal or a transfer in another currency cost over that rate, in euros and as a percentage… | This catalogue | MIT |
 | [finance-debt-management](../capabilities/life/money/finance-debt-management/) | Provide frameworks for managing and paying off personal debt effectively. Use when the user asks about debt payoff strategies (avalanche vs snowball), refinancing decisions, debt consolidation, debt-to-income ratios,… | joellewis/finance_skills | MIT |
 | [finance-emergency-fund](../capabilities/life/money/finance-emergency-fund/) | Size and structure an emergency fund based on individual circumstances, income stability, and expense profile. Use when the user asks about emergency fund sizing, how many months of expenses to save, where to keep… | joellewis/finance_skills | MIT |
 | [finance-insurance-planning](../capabilities/life/money/finance-insurance-planning/) | Integrate insurance into a financial plan: decide what risks to retain vs transfer, size life insurance with needs-based and human-life-value analysis, and evaluate disability, long-term care, annuity, and liability… | joellewis/finance_skills | MIT |

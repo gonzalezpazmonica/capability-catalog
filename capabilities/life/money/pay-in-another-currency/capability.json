@@ -1,0 +1,115 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "pay-in-another-currency",
+ "version": "1.0.0",
+ "name": "Pay in another currency",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "currency-conversion",
+  "dynamic-currency-conversion",
+  "card-abroad",
+  "international-transfer",
+  "ecb-reference-rate"
+ ],
+ "related": [
+  "price-a-currency-conversion",
+  "finance-currencies-and-fx",
+  "advise-on-money",
+  "value-cash-flows"
+ ],
+ "sources": [
+  {
+   "name": "Regulation (EU) 2021/1230 on cross-border payments",
+   "url": "https://eur-lex.europa.eu/eli/reg/2021/1230/oj/eng",
+   "license": "© European Union, reuse authorised",
+   "contributes": "Charges, conversion mark-ups and what must be disclosed"
+  },
+  {
+   "name": "Banco de España, report on claims of 2018",
+   "url": "https://clientebancario.bde.es/f/webcb/RCL/PodemosAyudarte/InformesActividad/Memoria2018traspasosytransferenciasGASTOSOPERACION.pdf",
+   "license": "Official",
+   "contributes": "Who pays the charges of a transfer"
+  },
+  {
+   "name": "ECB, euro foreign exchange reference rates",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "license": "© European Central Bank, reuse with the source",
+   "contributes": "The rates and when they are published"
+  }
+ ],
+ "family": {
+  "purpose": "Keeps the cost of paying, withdrawing, sending or receiving money in another currency in view: whether to accept the offer to charge in euros at a terminal or a cash machine, what a transfer abroad will really cost and deliver, and how much a card statement paid over the ECB reference rate, with the rights that Regulation (EU) 2021/1230 gives. Use it before a trip, at the till, before a transfer, or after a statement (pagar en otra divisa, conversión dinámica de divisa, cobrar en euros, transferencia internacional, comisión de cambio).",
+  "inputs": [
+   "The amount and currency, what is offered or what was charged, and the bank's own mark-up when known"
+  ],
+  "outputs": [
+   "The mark-up of each option in euros and percent, the cheaper one, and what to ask or claim"
+  ],
+  "exclusions": [
+   "Investing in currencies or hedging a business: use finance-currencies-and-fx"
+  ]
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "price-a-currency-conversion",
+    "run": "price-a-currency-conversion <ecb-rates> --foreign <amount> <code> --offer <euros> --bank-fee <percent>",
+    "does": "measures a conversion, an offer to charge in euros or a whole statement against the ECB reference rate — a tool of this catalogue",
+    "instead_of": "estimating the rate in the head at the till",
+    "checks": "it names the ECB rate and the date it used"
+   }
+  ],
+  "model_for": "telling which rule applies to the payment and what to ask the bank"
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The rate or the amount charged is not known and cannot be asked"
+  ],
+  "prohibitions": [
+   "Presenting the ECB rate as a legal limit on what a bank may charge"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "A synthesis of Regulation (EU) 2021/1230 and of the Banco de España's explanation of charges, read on 31 December 2026. It has not been followed on real payments.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ },
+ "locales": {
+  "es": {
+   "name": "Pagar en otra divisa",
+   "purpose": "Tiene a la vista lo que cuesta pagar, sacar, enviar o recibir dinero en otra divisa: si aceptar que un datáfono o un cajero cobre en euros, lo que costará y llegará de una transferencia al extranjero, y cuánto pagó un extracto de tarjeta sobre el tipo de referencia del BCE, con los derechos que da el Reglamento (UE) 2021/1230. Antes de un viaje, en la caja, antes de una transferencia o tras un extracto (pagar en otra divisa, conversión dinámica de divisa, cobrar en euros, transferencia internacional, comisión de cambio)."
+  }
+ }
+}
