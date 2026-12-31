@@ -41,11 +41,15 @@ def normal(text, form):
     return unicodedata.normalize(form, text) if form in ("NFC", "NFKC") else text
 
 
+def written(text, fold, form):
+    """The text as a rule writes it: in its Unicode form and, if case does not count, folded. A rule names characters so."""
+    text = normal(text, form)
+    return normal(text.casefold(), form) if fold else text
+
+
 def apply(text, ignore, form):
     """The reference as its rule compares it. `ignore` holds words and single characters."""
-    text = normal(text, form)
-    if "case" in ignore:
-        text = normal(text.casefold(), form)
+    text = written(text, "case" in ignore, form)
     text = "".join(c for c in text if not (c.isspace() and "spaces" in ignore) and c not in ignore)
     return re.sub(r"(?<!\d)0+(?=\d)", "", text) if "leading zeros" in ignore else text
 
@@ -61,6 +65,14 @@ def unnamed(text, rule):
 def visible(text):
     """What a person sees: every space as one, without invisible characters or spaces at the ends."""
     return "".join(" " if c.isspace() else c for c in text if c.isspace() or unicodedata.category(c) not in ("Cf", "Cc")).strip()
+
+
+def other_form(left, right, ignore, form):
+    """Whether the two are equal once written in NFKC, which the rule did not ask for. What the rule ignores is looked for
+    before that and also after taking it out as the rule writes it: NFKC would rewrite some of it and bring it back."""
+    if apply(left, ignore, "NFKC") == apply(right, ignore, "NFKC"):
+        return True
+    return apply(apply(left, ignore, form), ignore, "NFKC") == apply(apply(right, ignore, form), ignore, "NFKC")
 
 
 def strict(pairs_of_keys):
@@ -95,7 +107,12 @@ def fault(rule):
             letter = isinstance(x, str) and len(x) == 1 and (x.isalnum() and (k == "ignore" or x.isascii()) or x.isspace())
             if not isinstance(x, str) or (x not in words and (len(x) != 1 or letter)):
                 return f"cannot have {json.dumps(x)} in “{k}”: say {', '.join(words)} or one separator each time"
-    both = sorted(set(rule["ignore"]) & set(rule.get("keep", [])))
+            # A kept character covers its other case by itself; an ignored one is looked for in the folded text.
+            as_text = x if x in words else written(x, k == "ignore" and "case" in rule["ignore"], rule.get("unicode"))
+            if as_text != x:
+                return f"cannot have {json.dumps(x)} in “{k}”: this rule writes it as {json.dumps(as_text)}, name that"
+    fold = "case" in rule["ignore"]
+    both = sorted(set(rule["ignore"]) & {x if x == "spaces" else written(x, fold, rule.get("unicode")) for x in rule.get("keep", [])})
     if both:
         return f"both ignores and keeps {json.dumps(both[0])}"
     if "review_by" in rule:
@@ -146,7 +163,7 @@ def judge(rules, origin, form, left, right, today):
     if not any(c.isalnum() for c in a) or not any(c.isalnum() for c in b):
         return "review", mark, "empty", []
     # Without a word from the policy, two forms of one character are neither the same nor different.
-    if uni is None and a != b and apply(left, ignore, "NFKC") == apply(right, ignore, "NFKC"):
+    if uni is None and a != b and other_form(left, right, ignore, uni):
         return "review", mark, "unicode-form", []
     if rule["unnamed"] == "review":
         loose = sorted(set(unnamed(left, rule) + unnamed(right, rule)))
@@ -164,8 +181,9 @@ def judge(rules, origin, form, left, right, today):
     counted += sorted({c for c in normal(left + right, uni) if not c.isalnum() and not c.isspace()} - ignore)
 
     def without(more):
-        f = "NFKC" if "Unicode form" in more else uni
-        return apply(left, ignore | more, f) == apply(right, ignore | more, f)
+        if "Unicode form" in more:
+            return other_form(left, right, ignore | more, uni)
+        return apply(left, ignore | more, uni) == apply(right, ignore | more, uni)
 
     if without(set(counted)):
         return "different", mark, "counted-difference", [x for x in counted if not without(set(counted) - {x})] or counted
