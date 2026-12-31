@@ -682,8 +682,8 @@ hodios-plan-trip-budget: how much will the trip cost; cuánto costará el viaje,
 hermes-maps: which pharmacies are nearby, how long does it take from here to there, distance between two addresses, restaurants near the hotel; qué farmacias hay cerca, cuánto se tarda de aquí a allí, distancia entre dos direcciones, restaurantes cerca del hotel
 
 # life/money
-pay-in-another-currency: pay in euros or in the local currency, the card terminal abroad offers euros, how much will arrive of a transfer abroad, currency charges on my card; pagar en euros o en la moneda local, el datáfono me ofrece cobrar en euros, cuánto llegará de una transferencia al extranjero, comisión de cambio de la tarjeta
-price-a-currency-conversion: how much did the exchange rate cost me, mark-up over the ECB rate, check the currency charges of my card statement; cuánto me ha costado el cambio de divisa, recargo sobre el tipo del BCE, revisar el extracto de la tarjeta en otra moneda
+pay-in-another-currency: the card terminal abroad offers to charge in euros, dynamic currency conversion, how much will arrive of a transfer abroad, currency charges of my card; el datáfono del extranjero ofrece cobrar en euros, conversión dinámica de divisa, cuánto llegará de una transferencia internacional, comisión de cambio de divisa de la tarjeta
+price-a-currency-conversion: how much did the exchange rate cost me, mark-up over the ECB rate, check the currency charges of my card statement; cuánto me ha costado el tipo de cambio, recargo sobre el tipo del BCE, revisar las comisiones de cambio de divisa del extracto
 hodios-budget-for-holidays-and-gifts: pay for Christmas without debt; pagar la Navidad sin endeudarse, presupuesto de regalos
 hodios-cut-monthly-costs: we spend too much each month; gastamos demasiado cada mes, recortar gastos de casa
 hodios-negotiate-with-creditor: I cannot pay the loan; no puedo pagar el préstamo, negociar la deuda con el banco

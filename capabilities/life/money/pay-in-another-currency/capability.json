@@ -109,7 +109,7 @@
  "locales": {
   "es": {
    "name": "Pagar en otra divisa",
-   "purpose": "Tiene a la vista lo que cuesta pagar, sacar, enviar o recibir dinero en otra moneda: si aceptar que un datáfono o un cajero cobre en euros, lo que costará y llegará de una transferencia al extranjero, y cuánto pagó un extracto de tarjeta sobre el tipo de referencia del BCE, con los derechos que da el Reglamento (UE) 2021/1230. Antes de un viaje, en la caja, antes de una transferencia o tras un extracto (pagar en otra divisa, conversión dinámica de divisa, cobrar en euros, transferencia internacional, comisión de cambio)."
+   "purpose": "Tiene a la vista lo que cuesta pagar, sacar, enviar o recibir dinero en otra divisa: si aceptar que un datáfono o un cajero cobre en euros, lo que costará y llegará de una transferencia al extranjero, y cuánto pagó un extracto de tarjeta sobre el tipo de referencia del BCE, con los derechos que da el Reglamento (UE) 2021/1230. Antes de un viaje, en la caja, antes de una transferencia o tras un extracto (pagar en otra divisa, conversión dinámica de divisa, cobrar en euros, transferencia internacional, comisión de cambio)."
   }
  }
 }

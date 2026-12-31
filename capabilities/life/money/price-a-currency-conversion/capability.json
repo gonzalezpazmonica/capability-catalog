@@ -56,7 +56,7 @@
  "locales": {
   "es": {
    "name": "Medir el coste de un cambio de divisa",
-   "purpose": "Mide un cambio de moneda contra el tipo de referencia del euro del BCE, sin modelo: lo que costó sobre ese tipo un pago con tarjeta, una retirada o una transferencia en otra divisa, en euros y como recargo porcentual; cuál cuesta menos entre que te cobren en euros y que convierta tu banco; y lo que pagó un extracto entero. En la caja, tras una transferencia o con un extracto (comisión de cambio, conversión dinámica de divisa, tipo de cambio del BCE)."
+   "purpose": "Mide un cambio de divisa contra el tipo de referencia del euro del BCE, sin modelo: lo que costó sobre ese tipo un pago con tarjeta, una retirada o una transferencia en otra divisa, en euros y como recargo porcentual; cuál cuesta menos entre que te cobren en euros y que convierta tu banco; y lo que pagó un extracto entero. En la caja, tras una transferencia o con un extracto (comisión de cambio, conversión dinámica de divisa, tipo de cambio del BCE)."
   }
  },
  "semantics": [
