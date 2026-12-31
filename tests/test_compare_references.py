@@ -349,6 +349,16 @@ class Tests(unittest.TestCase):
         self.assertEqual((answer, reason, about), ("review", "unnamed-difference", [" ", "\u0301"]))
         self.assertEqual(judged("AB\u00b417", "AB17", ignore=[], keep=["spaces", "\u0301"], unnamed="count", unicode="NFKC"), COUNTED)
 
+    def test_taking_a_character_out_leaves_the_text_in_the_form_of_the_rule(self):
+        # A separator between a letter and its mark: without it they are one character again, as on the other side
+        for uni in ("NFC", "NFKC"):
+            for sign, ignore in (("-", ["-"]), (" ", ["spaces"]), ("_", ["_"])):
+                with self.subTest(unicode=uni, sign=sign):
+                    left, right = f"A{sign}\u03031", "A\u03031"
+                    self.assertEqual(judged(left, right, ignore=ignore, keep=[], unicode=uni, unnamed="count"), ("same", "ignored-difference"))
+                    self.assertEqual(judged(left, right, ignore=[], keep=[], unicode=uni, unnamed="count")[0], "review")
+        self.assertEqual(judged("A-\u03031", "\u00c31", ignore=["-"], keep=[], unicode=None, unnamed="count"), FORM)
+
     def test_an_unnamed_letter_or_mark_counts(self):
         # They are not separators: with `unnamed: count` they set two references apart, and the guide says so
         for left, right, uni in (("AB\u00f1", "AB", None), ("e\u03011", "e1", "none")):
