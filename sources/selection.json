@@ -15271,5 +15271,13 @@
    "risk-report": "skills/risk-report/SKILL.md",
    "strategy-critique": "skills/strategy-critique/SKILL.md"
   }
+ },
+ "es-ine/mcp": {
+  "commit": "547e52c8e1af60a00a3e895a5f32af3e0cfc0ef8",
+  "license": "EUPL-1.2",
+  "prefix": "ine",
+  "skills": {
+   "workflow": "skills/workflow/SKILL.md"
+  }
  }
 }

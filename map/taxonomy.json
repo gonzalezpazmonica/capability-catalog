@@ -401,6 +401,7 @@
   }
  },
  "rules": [
+  ["^(ine-workflow|read-ine-data|use-spanish-official-statistics)$", "data/analysis"],
   ["^pydantic-pydantic$", "software/languages"],
   ["^pydantic-logfire-evals$", "agents/evaluation"],
   ["^pydantic-logfire-gateway$", "ai/inference"],

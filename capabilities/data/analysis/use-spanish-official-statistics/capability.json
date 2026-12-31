@@ -1,0 +1,144 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "use-spanish-official-statistics",
+  "version": "1.0.0",
+  "name": "Use Spain's official statistics",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "official-statistics",
+    "ine",
+    "spain",
+    "epa",
+    "cpi"
+  ],
+  "related": [
+    "ine-workflow",
+    "read-ine-data",
+    "check-law-in-force",
+    "research-with-sources",
+    "check-quotes"
+  ],
+  "sources": [
+    {
+      "name": "INE, EPA frequently asked questions",
+      "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736176918&menu=faq&idp=1254735976595",
+      "license": "Official",
+      "contributes": "What the EPA measures and why it differs from registered unemployment"
+    },
+    {
+      "name": "INE, methodology of the CPI base 2025",
+      "url": "https://www.ine.es/metodologia/t25/metodologia_IPC_base_2025.pdf",
+      "license": "Official",
+      "contributes": "Base 2025 since January 2026"
+    },
+    {
+      "name": "INE, Reference Index of Housing Rentals",
+      "url": "https://www.ine.es/uc/oC7D0Ncd",
+      "license": "Official",
+      "contributes": "Which rents are revised with the IRAV"
+    },
+    {
+      "name": "INE, Estadística Continua de Población",
+      "url": "https://www.ine.es/inebaseDYN/ecp30282/docs/meto_ECP.pdf",
+      "license": "Official",
+      "contributes": "Quarterly resident population"
+    },
+    {
+      "name": "Law 12/1989 on public statistics",
+      "url": "https://www.boe.es/buscar/pdf/1989/BOE-A-1989-10767-consolidado.pdf",
+      "license": "Official text",
+      "contributes": "Statistical secrecy"
+    },
+    {
+      "name": "INE, open data",
+      "url": "https://www.ine.es/dyngs/DAB/es/index.htm?cid=1722",
+      "license": "Official",
+      "contributes": "The licence of the data"
+    }
+  ],
+  "family": {
+    "purpose": "Finds the official figure of Spain that answers a question, reads it without mistaking what it measures, and cites it: which source and table, which unit, which period, whether INE will revise it, and what it cannot say. Use it for unemployment, prices and inflation, population, wages, housing, GDP or any figure of INE and the other official producers (INE data, EPA, CPI, padrón, official statistics of Spain).",
+    "inputs": [
+      "The question, the place and the period"
+    ],
+    "outputs": [
+      "The figure with its unit, period, source, table and type of datum, what it does not say and how to check it"
+    ],
+    "exclusions": [
+      "Interpreting a contract that refers to an index",
+      "Statistics of other countries, except to compare through Eurostat"
+    ]
+  },
+  "determinism": {
+    "tools": [
+      {
+        "name": "INE JSON API",
+        "run": "curl -s 'https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/<table>?nult=<N>&tip=A&tv=<variable>:<value>' > data.json",
+        "does": "downloads the series of a table, filtered, without a key",
+        "instead_of": "copying tables from the website",
+        "checks": "the answer is a list of series, each with its Data"
+      },
+      {
+        "name": "read-ine-data",
+        "run": "read-ine-data data.json --table <table>",
+        "does": "gives each series' latest value, its change against the period before and a year earlier, in points for rates, and whether INE will revise it — a tool of this catalogue",
+        "instead_of": "reading the JSON and working out the changes by hand",
+        "checks": "it ends naming how many series it read and where to check them"
+      }
+    ],
+    "model_for": "choosing which source and series answer the question, and saying what the figure does not say; with INE's MCP server connected, ine-workflow finds the table instead of the API calls"
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "No official table answers the question, or the one that comes close measures something else",
+      "The answer would rest on a secret cell or on a breakdown below what the sample sustains"
+    ],
+    "prohibitions": [
+      "Giving a figure as INE's that did not come from INE",
+      "Working out a value that statistical confidentiality hides"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "A synthesis of INE's documentation and of Law 12/1989, read on 31 December 2026. Its examples come from answers of the API of that day. It has not been followed on real questions.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  },
+  "locales": {
+    "es": {
+      "name": "Usar las estadísticas oficiales de España",
+      "purpose": "Encuentra la cifra oficial de España que responde a una pregunta, la lee sin confundir lo que mide y la cita: qué fuente y tabla, qué unidad, qué periodo, si el INE la revisará y qué no puede decir. Para paro, precios e inflación, población, salarios, vivienda, PIB o cualquier cifra del INE y de los demás productores oficiales (datos del INE, EPA, IPC, padrón, estadística oficial)."
+    }
+  }
+}

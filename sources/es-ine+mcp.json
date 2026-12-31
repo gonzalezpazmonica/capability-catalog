@@ -1,0 +1,11 @@
+{
+ "repository": "https://github.com/es-ine/mcp",
+ "commit": "547e52c8e1af60a00a3e895a5f32af3e0cfc0ef8",
+ "skills": {
+  "ine-workflow": {"license": "LICENSE.md", "basis": "header", "files": ["LICENSE.md", "skills/workflow/SKILL.md"]}
+ },
+ "files": {
+  "LICENSE.md": {"size": 14167, "sha256": "21c8059361fd2e946dd8aee3af0b8a57d405e3d2754afe2ec3ccac445c60871a"},
+  "skills/workflow/SKILL.md": {"size": 8051, "sha256": "4026d68a660063a8abc5e549959e15dda1c0ae5cbdb59f96867b75cf2f44dfdc"}
+ }
+}

@@ -182,6 +182,8 @@ k-dense-statistical-analysis: which statistical test, significance, regression, 
 query-table: total by month from a csv, join two csv files, sql over a spreadsheet export, average per group; total por mes de un csv, unir dos csv, sql sobre una exportación, media por grupo
 profile-table: what is in this csv, empty cells and duplicates in a dataset, column types; qué hay en este csv, celdas vacías y duplicados, tipos de las columnas
 compare-json: differences between two json files, what changed in this configuration; diferencias entre dos json, qué ha cambiado en esta configuración
+use-spanish-official-statistics: how many unemployed are there in Spain, unemployment rate of the EPA, inflation in Spain this month, official population of a municipality, data of the INE; cuántos parados hay en España, tasa de paro de la EPA, cuánto ha subido el IPC, población oficial de un municipio, datos del INE, estadística oficial
+read-ine-data: read a json downloaded from the INE api, what changed in an INE series; leer el json de la api del INE, qué ha cambiado en una serie del INE
 
 # data/engineering
 match-records: who is repeated in this list, find duplicate customers in a csv, join two lists without a common id, same person with a typo in the name; quién está repetido en esta lista, buscar clientes duplicados en un csv, cruzar dos listas sin un identificador común, la misma persona con una errata en el nombre
