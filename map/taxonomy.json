@@ -401,6 +401,10 @@
   }
  },
  "rules": [
+  ["^deal-with-the-administration-in-spain$", "life/organisation"],
+  ["^claim-unemployment-or-sick-pay-in-spain$", "law/labour"],
+  ["^settle-an-inheritance-in-spain$", "law/notarial"],
+  ["^go-to-court-in-spain-without-a-lawyer$", "law/litigation"],
   ["^count-a-legal-deadline-in-spain$", "law/general"],
   ["^spanish-law-clinica-juridica-", "law/general"],
   ["^spanish-law-estudiante-derecho-", "education/learning"],

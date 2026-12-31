@@ -1,0 +1,128 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "claim-unemployment-or-sick-pay-in-spain",
+ "version": "1.0.0",
+ "name": "Claim unemployment or sick pay in Spain",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "spain",
+  "unemployment-benefit",
+  "sick-leave",
+  "social-security",
+  "sepe",
+  "reclamacion-previa"
+ ],
+ "related": [
+  "count-a-legal-deadline-in-spain",
+  "deal-with-the-administration-in-spain",
+  "spanish-law-laboral-revision-despido",
+  "spanish-law-laboral-indemnizacion",
+  "check-law-in-force"
+ ],
+ "sources": [
+  {
+   "name": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "Who qualifies for the unemployment benefit, the fifteen days, its length and amount, and the sick leave"
+  },
+  {
+   "name": "Real Decreto-ley 31/2026, para la mejora de la acción protectora de la Seguridad Social",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-21872",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "The base of a sick leave from 1 December 2026"
+  },
+  {
+   "name": "Ley 36/2011, reguladora de la jurisdicción social",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "The reclamación previa and the deadline to sue"
+  },
+  {
+   "name": "Seguridad Social, temporary incapacity",
+   "url": "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10952/28362/28365",
+   "license": "Official information",
+   "contributes": "The percentages of the sick pay"
+  }
+ ],
+ "family": {
+  "purpose": "Helps an employee in Spain claim the contributory unemployment benefit and understand sick pay: who qualifies, the fifteen working days to apply, how long the benefit lasts and what it pays, who pays each day of a sick leave, and how to challenge a refusal, as in force on 31 December 2026. Use it after losing a job or when off work ill or after an accident (paro, prestación por desempleo, SEPE, baja médica, incapacidad temporal, reclamación previa).",
+  "inputs": [
+   "How and when the job ended, or when the sick leave began and why, the days of contributions in the last six years, and any notice received from the SEPE or the INSS"
+  ],
+  "outputs": [
+   "Whether the person qualifies and the last day to apply, the length and band of the benefit, who pays each day of a sick leave, and the deadlines to challenge a refusal"
+  ],
+  "exclusions": [
+   "The unemployment subsidies and the benefit of the self-employed",
+   "Permanent incapacity",
+   "Whether the person is fit to work, which is for the doctor"
+  ]
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "count-a-legal-deadline-in-spain",
+    "run": "count-a-legal-deadline-in-spain --law 39/2015 --from <last day of work or of the holidays> --days 15 --region <region>",
+    "does": "counts the fifteen working days to apply and the thirty days of a reclamación previa to their last day — a tool of this catalogue, `load count-a-legal-deadline-in-spain` for its usage",
+    "instead_of": "counting working days on a calendar",
+    "checks": "the output names every holiday it left out"
+   }
+  ],
+  "model_for": "whether the end of the job is legal unemployment, and the wording of the application or the reclamación previa"
+ },
+ "locales": {
+  "es": {
+   "name": "Pedir el paro o cobrar una baja en España",
+   "purpose": "Ayuda a una persona trabajadora por cuenta ajena en España a pedir la prestación contributiva por desempleo y a entender la baja por incapacidad temporal: quién tiene derecho, los quince días hábiles para pedirla, cuánto dura y cuánto paga, quién paga cada día de la baja y cómo reclamar una denegación, según lo vigente a 31 de diciembre de 2026. Para después de perder el empleo, o estando de baja por enfermedad o accidente (paro, prestación por desempleo, SEPE, baja médica, incapacidad temporal, reclamación previa)."
+  }
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The day the job ended or the leave began is not known",
+   "The person is self-employed, or asks about a subsidy or a permanent incapacity",
+   "A refusal, a challenged dismissal or a disputed discharge: a labour lawyer, a graduado social or a union adviser should see it"
+  ],
+  "prohibitions": [
+   "Judging whether the person is fit to work",
+   "Promising the amount before the office decides",
+   "Filing anything on the person's behalf without their yes"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Each rule cites its article in the consolidated texts of the Ley General de la Seguridad Social and the Ley reguladora de la jurisdicción social in the BOE, or the Seguridad Social, read on 31 December 2026. It has not been followed in real claims.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}

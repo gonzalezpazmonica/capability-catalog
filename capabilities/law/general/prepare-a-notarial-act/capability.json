@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "prepare-a-notarial-act",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Notarial acts and property registers",
   "kind": "skill",
   "license": "MIT",
@@ -14,7 +14,8 @@
     "power-of-attorney"
   ],
   "related": [
-    "check-law-in-force"
+    "check-law-in-force",
+    "settle-an-inheritance-in-spain"
   ],
   "sources": [
     {

@@ -1,0 +1,114 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "deal-with-the-administration-in-spain",
+ "version": "1.0.0",
+ "name": "Deal with the administration in Spain",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "spain",
+  "public-administration",
+  "notification",
+  "silence",
+  "administrative-appeal",
+  "ley-39-2015"
+ ],
+ "related": [
+  "count-a-legal-deadline-in-spain",
+  "run-a-public-procedure",
+  "check-law-in-force",
+  "deal-with-a-bank-in-spain"
+ ],
+ "sources": [
+  {
+   "name": "Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "Notifications, registries, deadlines, silence and appeals"
+  },
+  {
+   "name": "Ley 29/1998, reguladora de la Jurisdicción Contencioso-administrativa",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1998-16718",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "The time to go to court and August"
+  }
+ ],
+ "family": {
+  "purpose": "Helps a person in Spain deal with a public administration: receive and read a notification, file a document with any registry and keep its receipt, answer a request in time, know when silence means yes or no, and appeal a decision, by Ley 39/2015 as in force on 31 December 2026. Use it for a letter or an electronic notice from an office, a request to correct an application, or a decision to appeal (notificación, requerimiento, subsanar, silencio administrativo, recurso de alzada, reposición, sede electrónica).",
+  "inputs": [
+   "The notification or the letter, the day it was made available or delivered, and what the person wants to do"
+  ],
+  "outputs": [
+   "When it counts as received, the deadline and its last day, where to file and what proof to keep, what the silence means and which appeal lies"
+  ],
+  "exclusions": [
+   "The work of the office that handles the procedure",
+   "A case already in court",
+   "Taxes, Social Security and sanctions beyond saying that their own rules come first"
+  ]
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "count-a-legal-deadline-in-spain",
+    "run": "count-a-legal-deadline-in-spain --law 39/2015 --from <day received> (--days N | --months N) --region <residence>,<office>",
+    "does": "counts the deadline to its last day with the holidays of the residence and of the office — a tool of this catalogue, `load count-a-legal-deadline-in-spain` for its usage",
+    "instead_of": "counting working days on a calendar",
+    "checks": "the output names every holiday it left out"
+   }
+  ],
+  "model_for": "reading the notification, choosing the appeal and drafting the filing"
+ },
+ "locales": {
+  "es": {
+   "name": "Tratar con la Administración en España",
+   "purpose": "Ayuda a una persona en España a tratar con una Administración pública: recibir y leer una notificación, presentar un escrito en cualquier registro y guardar el justificante, contestar un requerimiento a tiempo, saber cuándo el silencio es un sí o un no y recurrir una resolución, según la Ley 39/2015 vigente a 31 de diciembre de 2026. Para una carta o un aviso electrónico de una oficina, un requerimiento de subsanación o una resolución que se quiere recurrir (notificación, requerimiento, subsanar, silencio administrativo, recurso de alzada, reposición, sede electrónica)."
+  }
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The day the notice was made available or delivered is not known",
+   "The matter is a tax, Social Security or a sanction, whose own rules come first",
+   "A sanction or a large amount is at stake: a lawyer should see it"
+  ],
+  "prohibitions": [
+   "Promising how the office will decide",
+   "Filing anything on the person's behalf without their yes"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Each rule cites its article in the consolidated texts of Ley 39/2015 and Ley 29/1998 in the BOE, read on 31 December 2026. It has not been followed in real procedures.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}
