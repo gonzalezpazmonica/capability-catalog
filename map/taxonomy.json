@@ -401,6 +401,9 @@
   }
  },
  "rules": [
+  ["^rodeaguirre-market-niche$", "business/sales"],
+  ["^cuadro-(make-video|art-direction)$", "content/video"],
+  ["^frontend-cite$", "software/frontend"],
   ["^ast-grep-(outline|search)$", "software/comprehension"],
   ["^(ine-workflow|read-ine-data|use-spanish-official-statistics)$", "data/analysis"],
   ["^pydantic-pydantic$", "software/languages"],

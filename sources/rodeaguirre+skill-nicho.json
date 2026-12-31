@@ -1,0 +1,18 @@
+{
+ "repository": "https://github.com/rodeaguirre/skill-nicho",
+ "commit": "18c00981d82d877d888c393151f5d460d573395c",
+ "skills": {
+  "rodeaguirre-market-niche": {"license": "LICENSE", "basis": "file", "files": [".gitattributes", "LICENSE", "README.md", "SKILL.md", "assets/nicho.config.md", "assets/panel.md", "references/configuracion.md", "references/entrevista.md", "references/produccion.md"]}
+ },
+ "files": {
+  ".gitattributes": {"size": 19, "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"},
+  "LICENSE": {"size": 1068, "sha256": "a0ebdffe01bfe593f5fe666142a40643c9cedb02a83c3f646f1be0c8ffdb5a52"},
+  "README.md": {"size": 2938, "sha256": "5367ffd13414b4d6913db7a274ba0709a06e9c75688fbe6c82afe98bc42443fb"},
+  "SKILL.md": {"size": 5120, "sha256": "957becbb8a2476fc1ebd4bb0c179495d3aef795798291272ba405f1f29880efd"},
+  "assets/nicho.config.md": {"size": 1617, "sha256": "69f541d89107408147106ee333fd268dd17c5510459585395f16a96dff2e4896"},
+  "assets/panel.md": {"size": 1986, "sha256": "932a0581ce23d3267167610794487c5e5564be3e622afa4f8ba67597dd1ae519"},
+  "references/configuracion.md": {"size": 3160, "sha256": "a0a397802d89d32c2be5652bc920a5630cc3655598eb0a90a87bcde91e876c9e"},
+  "references/entrevista.md": {"size": 7262, "sha256": "acc6143d6c8fef1525480c659877e7b3b80fd0e0a09ef7d503d8a41ac6e5139d"},
+  "references/produccion.md": {"size": 7377, "sha256": "e2499f8c1e85ded79aebb4bcc1c0f7bc7fa924e4070f264a96152000d66fec7b"}
+ }
+}

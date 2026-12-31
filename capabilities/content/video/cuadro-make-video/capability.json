@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "rodeaguirre",
+ "id": "cuadro-make-video",
+ "version": "1.0.0",
+ "name": "make-video",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/rodeaguirre/cuadro",
+  "commit": "4681e60ffe545ad47c0998bd2a4874d0a2edb35b",
+  "path": "skills/make-video/SKILL.md"
+ },
+ "family": {
+  "purpose": "Make a short animated video with the person, from idea to finished MP4, using the cuadro library on their computer. Use when someone wants to make, animate or render a video, reel, short, story, animated post, explainer, announcement or small 3D scene, or asks for help with cuadro. Handles setup (Python, FFmpeg) and walks a beginner through idea, stills, test cut and final render.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/make-video/SKILL.md"
+ ],
+ "procedure": [
+  "skills/make-video/SKILL.md"
+ ],
+ "judgment": [
+  "skills/make-video/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "It needs a checkout of the cuadro repository: the library and its docs live two folders above this skill. It asks before installing Python or FFmpeg, and never publishes."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/make-video/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/make-video/SKILL.md"
+ }
+}

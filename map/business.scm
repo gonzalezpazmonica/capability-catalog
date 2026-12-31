@@ -1,5 +1,5 @@
 # Business
-> 6704c0fbaf4a | 1545 Capabilities | entry points only; `map business/<subdomain>` lists the rest
+> 7c6e5df76cf7 | 1546 Capabilities | entry points only; `map business/<subdomain>` lists the rest
 
 ## business/management (168) — Management and strategy
 run-a-business — Helps with management: goals, cash, pricing, operations, people, risks and decisions, with clear figures and…
@@ -18,7 +18,7 @@ savia-skill-cost-management — Manages timesheets, budgets, invoices and cost f
 ## business/audit (11) — Audit and risk
 trace-related-party-payments — Finds in ledgers, bank statements and registers the payments that end up with owners, directors, relatives…
 audit-with-evidence — Plans and runs an audit of accounts, processes, systems or compliance: criterion, risk, sample, test,…
-## business/sales (221) — Sales and customers
+## business/sales (222) — Sales and customers
 savia-skill-sales-proposal-writer — Writes personalised B2B consultative proposals with a full table of contents.
 savia-skill-sales-pipeline-analyst — Analyses the health of the sales pipeline with MEDDIC and produces a conservative forecast with deals at risk.
 serve-customers-at-a-counter — Handles a face-to-face or telephone complaint: calm, facts, what you can offer, and what you record. Use it…
