@@ -1,6 +1,6 @@
 ---
 name: serve-customers-at-a-counter
-description: "Handles a face-to-face or telephone complaint: calm, facts, what you can offer, and what you record. Use it for an angry customer, service complaint, refund decision or front desk recovery."
+description: "Handles a face-to-face or telephone complaint: calm, facts, what can be offered, and what gets recorded. Use it for an angry customer, service complaint, refund decision or front desk recovery."
 ---
 
 # Service recovery at the counter

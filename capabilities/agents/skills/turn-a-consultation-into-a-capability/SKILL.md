@@ -1,6 +1,6 @@
 ---
 name: turn-a-consultation-into-a-capability
-description: "Turns what an outside help solved once, such as a frontier model, a paid service or a specialist, into a cheaper route of your own, proven on new cases, kept with its scope and withdrawn when its conditions change. Use it when a task that needed that help will come back, or before the subscription or the budget runs out (organic harness, depend less on a provider, distil a solution)."
+description: "Turns what an outside help solved once, such as a frontier model, a paid service or a specialist, into a cheaper route of one's own, proven on new cases, kept with its scope and withdrawn when its conditions change. Use it when a task that needed that help will come back, or before the subscription or the budget runs out (organic harness, depend less on a provider, distil a solution)."
 ---
 
 # Turn a consultation into a capability of your own

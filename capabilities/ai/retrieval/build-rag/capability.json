@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "build-rag",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "Build a RAG",
   "kind": "skill",
   "license": "MIT",
@@ -47,7 +47,7 @@
     }
   },
   "family": {
-    "purpose": "Sets up a system that answers from your own documents: ingestion, chunking, vectors, permissions, citations and abstention, starting with the simplest. Use it to build a chat over documents, an internal search or to add embeddings to a product (vector database, retrieval).",
+    "purpose": "Sets up a system that answers from one's own documents: ingestion, chunking, vectors, permissions, citations and abstention, starting with the simplest. Use it to build a chat over documents, an internal search or to add embeddings to a product (vector database, retrieval).",
     "inputs": [
       "Documents, permissions and real questions"
     ],

@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "detect-agent-run-intrusions",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "name": "Detect and contain an intrusion run by AI agents",
   "kind": "skill",
   "license": "MIT",
@@ -63,7 +63,7 @@
     }
   },
   "family": {
-    "purpose": "Recognises in your own logs an attack that AI agents carry out (rhythm, exhaustive attempts, invented accounts, calls to model providers, decoys touched), tells it from scanners and from your own agents, and prepares a containment that arrives in time. Use it in a security team, on systems of your own (agentic attack, autonomous attacker, detection engineering, honeytoken).",
+    "purpose": "Recognises in the logs an attack that AI agents carry out (rhythm, exhaustive attempts, invented accounts, calls to model providers, decoys touched), tells it from scanners and from the organisation's own agents, and prepares a containment that arrives in time. Use it in a security team, on systems it owns (agentic attack, autonomous attacker, detection engineering, honeytoken).",
     "inputs": [
       "Logs of sign-ins, directory, web, DNS and egress, cloud and processes of your servers",
       "The list of what already behaves like an agent and is yours",

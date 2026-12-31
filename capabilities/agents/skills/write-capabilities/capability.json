@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "write-capabilities",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "name": "Write Capabilities and skills",
   "kind": "skill",
   "license": "MIT",
@@ -15,7 +15,8 @@
   "related": [
     "prune-instructions",
     "savia-command-skill-eval",
-    "evaluate-agents"
+    "evaluate-agents",
+    "nvidia-skillevaluator"
   ],
   "improves": [
     "savia-skill-write-a-skill"
@@ -52,6 +53,13 @@
     {
       "name": "The author's experiments",
       "contributes": "More structure improved compliance in two models and cost between 30 and 40 % more"
+    },
+    {
+      "name": "NVIDIA/SkillEvaluator",
+      "url": "https://github.com/NVIDIA/SkillEvaluator/tree/d726b75c8f21cd2608c59e973629f3661df4760c",
+      "commit": "d726b75c8f21cd2608c59e973629f3661df4760c",
+      "license": "Apache-2.0",
+      "contributes": "Checks without a key: whether each harness loads a skill, and a score of its text"
     }
   ],
   "locales": {
@@ -115,5 +123,24 @@
   "entrypoints": {
     "operational": "SKILL.md",
     "cognitive": "SKILL.md"
+  },
+  "determinism": {
+    "tools": [
+      {
+        "name": "harness check",
+        "run": "skillevaluator harness-check <skill folder>",
+        "does": "says whether Claude Code, Codex, Copilot CLI, OpenCode, Hermes, OpenClaw and pi load the skill, and where each one cuts its description or leaves files out",
+        "instead_of": "guessing the limits of each harness",
+        "checks": "every harness says that it loads; it exits with 0 either way, so read it"
+      },
+      {
+        "name": "quality check",
+        "run": "skillevaluator quality-check <skill folder>",
+        "does": "scores the text out of 100 on correctness, discoverability, reliability and efficiency, with the finding behind each point lost",
+        "instead_of": "rereading the skill against a checklist",
+        "checks": "70 or more passes; weigh each finding before following it"
+      }
+    ],
+    "model_for": "whether the skill changes what the agent does, which only the tests with and without it say"
   }
 }

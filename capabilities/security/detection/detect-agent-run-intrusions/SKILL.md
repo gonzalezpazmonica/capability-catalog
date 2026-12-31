@@ -1,6 +1,6 @@
 ---
 name: detect-agent-run-intrusions
-description: "Recognises in your own logs an attack that AI agents carry out (rhythm, exhaustive attempts, invented accounts, calls to model providers, decoys touched), tells it from scanners and from your own agents, and prepares a containment that arrives in time. Use it in a security team, on systems of your own (agentic attack, autonomous attacker, detection engineering, honeytoken)."
+description: "Recognises in the logs an attack that AI agents carry out (rhythm, exhaustive attempts, invented accounts, calls to model providers, decoys touched), tells it from scanners and from the organisation's own agents, and prepares a containment that arrives in time. Use it in a security team, on systems it owns (agentic attack, autonomous attacker, detection engineering, honeytoken)."
 ---
 
 # Detect and contain an intrusion run by AI agents

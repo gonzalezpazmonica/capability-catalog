@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "serve-customers-at-a-counter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Service recovery at the counter",
   "kind": "skill",
   "license": "MIT",
@@ -28,7 +28,7 @@
     }
   },
   "family": {
-    "purpose": "Handles a face-to-face or telephone complaint: calm, facts, what you can offer, and what you record. Use it for an angry customer, service complaint, refund decision or front desk recovery.",
+    "purpose": "Handles a face-to-face or telephone complaint: calm, facts, what can be offered, and what gets recorded. Use it for an angry customer, service complaint, refund decision or front desk recovery.",
     "inputs": [
       "The case, with what the person already knows about it",
       "The local rule, protocol or regulation that applies"

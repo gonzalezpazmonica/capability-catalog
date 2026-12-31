@@ -1,8 +1,8 @@
 # Operations
-> db5de168793c | 539 Capabilities | entry points only; `map operations/<subdomain>` lists the rest
+> a6c55aca4e8d | 539 Capabilities | entry points only; `map operations/<subdomain>` lists the rest
 
 ## operations/kubernetes (87) — Kubernetes
-operate-kubernetes — Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or your own, avoiding common…
+operate-kubernetes — Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or self-managed, avoiding…
 ## operations/infrastructure (62) — Infrastructure as code
 review-infrastructure-change — Reads a Terraform, OpenTofu, Bicep, CloudFormation or Ansible plan and says what is destroyed, what is…
 ## operations/delivery (26) — CI/CD and deployment

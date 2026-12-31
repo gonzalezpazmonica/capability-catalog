@@ -1,6 +1,6 @@
 ---
 name: build-rag
-description: "Sets up a system that answers from your own documents: ingestion, chunking, vectors, permissions, citations and abstention, starting with the simplest. Use it to build a chat over documents, an internal search or to add embeddings to a product (vector database, retrieval)."
+description: "Sets up a system that answers from one's own documents: ingestion, chunking, vectors, permissions, citations and abstention, starting with the simplest. Use it to build a chat over documents, an internal search or to add embeddings to a product (vector database, retrieval)."
 ---
 
 # Build a RAG

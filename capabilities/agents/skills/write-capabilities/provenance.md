@@ -9,3 +9,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill/blob/753ad572714a7d31045dd93d02ae888c398075f4/SKILL.md) | Separate executors and judges, held-out cases and undoing if it does not improve | MIT |
 | Exogenous Training | From the correction to the rule, closure and comparison with the same information in prose | Own |
 | The author's experiments | More structure improved compliance in two models and cost between 30 and 40 % more | Own |
+| [NVIDIA/SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator/tree/d726b75c8f21cd2608c59e973629f3661df4760c) | Checks without a key: whether each harness loads a skill, and a score of its text | Apache-2.0 |

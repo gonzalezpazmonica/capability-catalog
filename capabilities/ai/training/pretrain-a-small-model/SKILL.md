@@ -1,6 +1,6 @@
 ---
 name: pretrain-a-small-model
-description: "Plans and runs the pretraining of a small language model from scratch: whether it is needed, its size and budget computed before renting anything, the data and how often it repeats, a tokenizer, a known baseline first, a stable run, evaluation without contamination and its card. Use it to train your own model for a language, a domain or a device that no open model serves, or to check such a plan (pretraining, train from scratch, small language model, scaling laws)."
+description: "Plans and runs the pretraining of a small language model from scratch: whether it is needed, its size and budget computed before renting anything, the data and how often it repeats, a tokenizer, a known baseline first, a stable run, evaluation without contamination and its card. Use it to train a model of one's own for a language, a domain or a device that no open model serves, or to check such a plan (pretraining, train from scratch, small language model, scaling laws)."
 ---
 
 # Pretrain a small model

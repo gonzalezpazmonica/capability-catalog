@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "operate-kubernetes",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "Operate Kubernetes",
   "kind": "skill",
   "license": "MIT",
@@ -31,7 +31,7 @@
     }
   },
   "family": {
-    "purpose": "Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or your own, avoiding common assumptions. Use it to deploy, upgrade, isolate or debug on Kubernetes (NetworkPolicy, probes, PVC, CrashLoopBackOff).",
+    "purpose": "Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or self-managed, avoiding common assumptions. Use it to deploy, upgrade, isolate or debug on Kubernetes (NetworkPolicy, probes, PVC, CrashLoopBackOff).",
     "inputs": [
       "Version, provider and workloads"
     ],
