@@ -1,0 +1,12 @@
+EPA423474 Total Nacional. Tasa de paro de la población. Ambos sexos. Total. (Tasas)
+  2026T3 10.18; against 2026T2 9.87: +0.31 points; against 2025T3 10.45: -0.27 points
+EPA423488 Total Nacional. Tasa de paro de la población. Hombres. Total. (Tasas)
+  2026T3 9.2; against 2026T2 8.84: +0.36 points; against 2025T3 8.97: +0.23 points
+EPA423501 Total Nacional. Tasa de paro de la población. Mujeres. Total. (Tasas)
+  2026T3 11.28; against 2026T2 11.02: +0.26 points; against 2025T3 12.11: -0.83 points
+IPC290750 Nacional. Índice general. Variación anual. (Tasas)
+  2026M12 3.5 (advance estimate, INE will revise it); against 2026M11 4.0: -0.5 points; against 2025M12 2.9: +0.6 points
+IPC290751 Nacional. Índice general. Índice. (unit code 133, ask with tip=A for its name)
+  2026M11 105.023 (type of datum code 1, ask with tip=A for its name); against 2026M10 105.651: -0.628; against 2025M11 100.943: +4.080
+5 series. Check each one at https://www.ine.es/consul/serie.do?s=<code>.
+Source: INE, Instituto Nacional de Estadística. Changes come from the rounded values above; where INE publishes the rate, quote its rate.

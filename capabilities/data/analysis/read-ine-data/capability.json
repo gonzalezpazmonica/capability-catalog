@@ -1,0 +1,111 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "read-ine-data",
+  "version": "1.0.0",
+  "name": "Read data from Spain's statistics institute",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "ine",
+    "official-statistics",
+    "spain",
+    "api",
+    "json"
+  ],
+  "related": [
+    "ine-workflow",
+    "use-spanish-official-statistics",
+    "compare-json",
+    "query-table"
+  ],
+  "tool": {
+    "usage": "FILE... [--table ID] [--all]",
+    "sample": [
+      "paro-epa.json",
+      "ipc-tasa.json",
+      "ipc-indice.json"
+    ]
+  },
+  "sources": [
+    {
+      "name": "INE JSON API, reference",
+      "url": "https://www.ine.es/dyngs/DAB/index.htm?cid=1100",
+      "license": "Official",
+      "contributes": "Functions, parameters and the format of the answers"
+    },
+    {
+      "name": "INE open data",
+      "url": "https://www.ine.es/dyngs/DAB/es/index.htm?cid=1722",
+      "license": "CC BY 4.0",
+      "contributes": "The licence of the data"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Leer datos del INE",
+      "purpose": "Lee lo que devuelve la API del INE y da, para cada serie, el último valor, la variación frente al periodo anterior y frente al mismo periodo del año antes, y dónde comprobarlo, sin modelo. Para datos de EPA, IPC, población o cualquier tabla del INE descargados con curl o del servidor MCP del INE (datos del INE, API Tempus, estadística oficial)."
+    }
+  },
+  "family": {
+    "purpose": "Reads what the API of Spain's statistics institute (INE) returns and prints, for each series, its latest value, the change against the period before and against the same period a year earlier, and where to check it, without a model. Use it for EPA, CPI, population or any INE table downloaded with curl or taken from INE's MCP server (INE data, Tempus API, official statistics of Spain).",
+    "inputs": [
+      "JSON files saved from the INE API (DATOS_TABLA, DATOS_SERIE, DATOS_METADATAOPERACION) or from its MCP server"
+    ],
+    "outputs": [
+      "For each series, its latest value, the change against the period before and a year earlier, whether INE will revise it, and where to check it"
+    ],
+    "exclusions": [
+      "Downloading the data",
+      "Choosing which statistic answers a question: use use-spanish-official-statistics"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample is three answers of the INE API saved on 31 December 2026, in both formats, and gives the expected output twice in every build. Tests check an index in percent, a secret value and the answer of INE's MCP server. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

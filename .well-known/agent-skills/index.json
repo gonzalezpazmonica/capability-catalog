@@ -1241,6 +1241,13 @@
    "digest": "sha256:43feac74d646531f486bb7f1e2b9e8c3a71c1d0a4763456323f8e8c9fd9bfc69"
   },
   {
+   "name": "use-spanish-official-statistics",
+   "type": "skill-md",
+   "description": "Finds the official figure of Spain that answers a question, reads it without mistaking what it measures, and cites it: which source and table, which unit, which period, whether INE will revise it, and what it cannot say. Use it for unemployment, prices and inflation, population, wages, housing, GDP or any figure of INE and the other official producers (INE data, EPA, CPI, padrón, official statistics of Spain).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/data/analysis/use-spanish-official-statistics/SKILL.md",
+   "digest": "sha256:c3516b758f39feaadb4f6959addd583d6d66eec5719597d8eeb8f35b766a72ed"
+  },
+  {
    "name": "validate-eforms-notice",
    "type": "skill-md",
    "description": "Checks a public procurement notice for the Official Journal of the EU before sending it: structure, code lists and business rules of the exact eForms version it declares, with the path of each error. Use it when preparing or receiving a tender or award notice (eForms, TED, XML, Schematron, contract notice).",

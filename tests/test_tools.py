@@ -321,6 +321,31 @@ class Tests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("binary G-code", out)
 
+    def test_a_series_of_ine_says_what_changed_and_where_to_check_it(self):
+        # An index with its unit named: the change a year earlier also in percent
+        point = lambda y, m, v, kind="Definitivo": {"Fecha": f"{y}-{m:02d}-01T00:00:00.000+01:00", "T3_TipoDato": kind, "T3_Periodo": f"M{m:02d}", "Anyo": y, "Valor": v}
+        index = {"COD": "IPC290751", "Nombre": "Nacional. Índice general. Índice. ", "T3_Unidad": "Índice", "T3_Escala": " ",
+                 "Data": [point(2025, 11, 100.943), point(2026, 10, 105.651), point(2026, 11, 105.023, "Provisional")]}
+        self.write(index__json=json.dumps(index))
+        out = self.run_tool("read-ine-data", "index.json")[1]
+        self.assertIn("2026M11 105.023 (provisional, INE will revise it)", out)
+        self.assertIn("against 2026M10 105.651: -0.628, -0.6 %", out)
+        self.assertIn("against 2025M11 100.943: +4.080, +4.0 %", out)
+        # A secret value is named and left out; INE's MCP server wraps the series and gives the table
+        quarter = lambda when, y, q, v, secret=False: {"Fecha": when, "FK_TipoDato": 1, "FK_Periodo": 18 + q, "Anyo": y, "Valor": v, "Secreto": secret}
+        rows = [quarter(1751320800000, 2025, 3, 7.5), quarter(1774994400000, 2026, 2, 7.1), quarter(1782856800000, 2026, 3, None, True)]
+        wrapped = {"results": [{"table_id": "65219", "source": {}, "results": [{"COD": "EPA9", "Nombre": "Murcia. Tasa de paro. ", "T3_Unidad": "Tasas", "Data": rows}]}]}
+        self.write(mcp__json=json.dumps(wrapped))
+        out = self.run_tool("read-ine-data", "mcp.json")[1]
+        self.assertIn("2026T2 7.1 (type of datum code 1, ask with tip=A for its name); against 2025T3 7.5: -0.4 points; no value a year earlier", out)
+        self.assertIn("secret under statistical confidentiality: 2026T3", out)
+        self.assertIn("the table at https://www.ine.es/jaxiT3/Tabla.htm?t=65219", out)
+        # What is not a series of INE is an error, not an empty answer
+        self.write(other__json='{"a": [1, 2]}')
+        code, out = self.run_tool("read-ine-data", "other.json")
+        self.assertEqual(code, 1)
+        self.assertIn("no series with data", out)
+
     def test_broken_links_are_named(self):
         self.write(a__md="# Café & té\n[x](gone.md) [y](#café--té) [z](#nope) `[w](no.md)`\n```\n[v](no.md)\n```\n")
         code, text = self.run_tool("check-markdown-links", ".")
