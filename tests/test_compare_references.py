@@ -1,10 +1,30 @@
 """compare-references: the policy that is given decides, what it does not cover goes to review, and the published cases hold."""
-import json, os, subprocess, sys, tempfile, unicodedata, unittest
+import importlib.util, itertools, json, os, subprocess, sys, tempfile, unicodedata, unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent / "capabilities/data/engineering/compare-references"
 BASE = {"origin": "A", "format": "v1", "ignore": ["case", "spaces", "-"], "keep": ["/"], "leading_zeros": "count",
         "unnamed": "review", "unicode": "NFC", "state": "in force"}
+_spec = importlib.util.spec_from_file_location("compare_references_tool", HERE / "tool.py")
+TOOL = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(TOOL)
+
+# Each thing that can make two texts equal: two texts that differ only in it, and what a rule says to name it
+APART = {"NFC": ("\u00e9", "e\u0301"), "NFKC": ("\ufb01", "fi"), "case": ("Q", "q"), "spaces": ("W W", "WW"),
+         "separators": ("T-T", "TT"), "leading zeros": ("X07", "X7")}
+
+
+def judged(left, right, **change):
+    rule = {k: v for k, v in {**BASE, **change}.items() if v is not None}
+    answer, _, reason, _ = TOOL.judge([rule], "A", "v1", left, right, "2026-12-30")
+    return answer, reason
+
+
+def naming(*names):
+    """A rule that names these and nothing else."""
+    return {"ignore": [x for n, x in (("case", "case"), ("spaces", "spaces"), ("separators", "-")) if n in names], "keep": [],
+            "leading_zeros": "ignore" if "leading zeros" in names else "count", "unnamed": "count",
+            "unicode": "NFKC" if "NFKC" in names else "NFC" if "NFC" in names else None}
 
 
 class Tests(unittest.TestCase):
@@ -148,6 +168,71 @@ class Tests(unittest.TestCase):
         for space in ("\u00a0", "\u2003", "\t"):
             with self.subTest(repr(space)):
                 self.assertEqual(self.one(f"AB{space}17", "AB17"), ("same", "ignored-difference"))
+
+    def test_case_does_not_join_two_forms_of_a_character(self):
+        # Kelvin, angstrom, the fi ligature, the micro sign, the long s: case folding rewrites their form as well
+        pairs = (("K\u212a7", "Kk7"), ("\u212b1", "\u00c51"), ("\ufb011", "fi1"), ("\u00b51", "\u03bc1"), ("\u017f1", "s1"))
+        for left, right in pairs:
+            for change in ({"unicode": None, "unnamed": "count"}, {"unicode": "none", "unnamed": "count"},
+                           {"unicode": None, "keep": [c for c in left + right if not c.isascii() and c in "\u00b5\u03bc\u00c5"]}):
+                with self.subTest(left=left, change=change):
+                    self.assertEqual(self.one(left, right, **change), ("review", "unicode-form"))
+        # Named, the form is no longer a reason to stop
+        self.assertEqual(self.one("\ufb011", "FI1", unicode="NFKC"), ("same", "ignored-difference"))
+
+    def test_no_two_forms_of_any_character_are_the_same_unless_the_rule_says_the_form(self):
+        wrong = []
+        for c in map(chr, range(0x80, sys.maxunicode + 1)):
+            forms = {f: unicodedata.normalize(f, c) for f in ("NFC", "NFD", "NFKC", "NFKD")}
+            for form, other in forms.items():
+                if other == c:
+                    continue
+                left, right = f"1{c}", f"1{other}"
+                said = [None, "none"]
+                if unicodedata.normalize("NFC", c) != unicodedata.normalize("NFC", other):
+                    said.append("NFC")  # only NFKC joins them
+                wrong += [(f"U+{ord(c):04X}", form, uni) for uni in said
+                          if judged(left, right, ignore=["case"], keep=[], unnamed="count", unicode=uni)[0] == "same"]
+        self.assertEqual(wrong, [])
+
+    def test_case_writes_one_character_for_one(self):
+        for left, right in (("\u00df1", "ss1"), ("\u1fb31", "\u03b1\u03b91"), ("\u01f01", "J\u030c1")):
+            with self.subTest(left=left):
+                self.assertEqual(self.one(left, right, unicode=None, unnamed="count"), ("review", "unicode-form"))
+        for left, right in (("\u1e9e1", "\u00df1"), ("\u03a31", "\u03c21"), ("\u24b61", "\u24d01"), ("\uff211", "\uff411"), ("\u00c91", "\u00e91")):
+            with self.subTest(left=left):
+                self.assertEqual(self.one(left, right, unicode=None, unnamed="count"), ("same", "ignored-difference"))
+
+    def test_a_character_covered_through_case_has_the_same_form(self):
+        # Naming the micro sign does not name the Greek letter mu, nor its capital
+        self.assertEqual(self.one("\u039c1", "\u03bc1", keep=["\u00b5"], unicode=None), ("review", "unnamed-character"))
+
+    def test_a_control_character_is_not_a_space(self):
+        for control in "\x1c\x1d\x1e\x1f":
+            with self.subTest(repr(control)):
+                self.assertEqual(self.one(f"AB{control}17", "AB17"), ("review", "unnamed-character"))
+                self.assertEqual(self.one(f"AB{control}17", "AB17", unnamed="count")[0], "review")
+
+    def test_only_what_the_policy_names_makes_two_texts_the_same(self):
+        for named, other in itertools.permutations(APART, 2):
+            with self.subTest(named=named, unnamed=other):
+                left, right = (f"{APART[named][i]}Z{APART[other][i]}" for i in (0, 1))
+                if (named, other) == ("NFKC", "NFC"):  # NFKC does all NFC does
+                    self.assertEqual(judged(left, right, **naming(named))[0], "same")
+                    continue
+                answer, reason = judged(left, right, **naming(named))
+                self.assertNotEqual(answer, "same", reason)
+                self.assertEqual(judged(left, right, **naming(named, other))[0], "same")
+        # And each alone, under a rule that names all the others
+        for other in APART:
+            with self.subTest(only_missing=other):
+                rest = [n for n in APART if n != other and not (other == "NFC" and n == "NFKC")]
+                answer, reason = judged(*APART[other], **naming(*rest))
+                self.assertNotEqual(answer, "same", reason)
+
+    def test_the_card_states_the_rule_of_what_may_make_two_texts_the_same(self):
+        limits = json.loads((HERE / "capability.json").read_text("utf-8"))["limits"]
+        self.assertTrue(any("the policy does not name" in x for x in limits["prohibitions"]))
 
     def test_zeros_are_taken_off_after_what_is_ignored(self):
         self.assertEqual(self.one("1-02", "1-2", leading_zeros="ignore"), ("different", "text-differs"))
