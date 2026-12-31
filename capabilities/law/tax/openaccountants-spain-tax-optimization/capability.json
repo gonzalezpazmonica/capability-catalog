@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-spain-tax-optimization",
+ "version": "1.0.0",
+ "name": "spain-tax-optimization",
+ "kind": "skill",
+ "license": "LicenseRef-OA-Guide-License-2.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
+  "path": "agent-skills/spain-tax-optimization/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill whenever asked about reducing tax in Spain, tax planning, saving tax, optimizing tax, allowances, deductions the client might be missing, or any question about legal strategies to minimize income tax liability for self-employed individuals (autónomos) in Spain. Trigger on phrases like \"reduce tax\", \"tax planning\", \"save tax\", \"optimize\", \"allowances\", \"deductions I'm missing\", \"pagar menos impuestos\", \"optimización fiscal\", \"ahorrar en impuestos\", \"deducciones IRPF\", \"autónomo fiscal\". It covers the common-regime IRPF, estimación directa and módulos, autónomo or SL, RETA, IVA, pensions and the LGT arts 15 and 16 limits, with filing on the AEAT Sede and Import@ss. ALWAYS read this skill before advising on any Spanish tax optimization strategy. This Tier 2 draft supports source checking and reviewer questions; it does not authorise a tax position.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/spain-tax-optimization/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/spain-tax-optimization/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/spain-tax-optimization/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser. Not open source: its texts are free for your own taxes, as a reference for professionals, for study and inside organisations of up to five people. Internal use in a larger one, or inside a product, needs a paid licence from the author. Read the terms before using it."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/spain-tax-optimization/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/spain-tax-optimization/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-autonomous-worker",
+  "openaccountants-es-beckham",
+  "openaccountants-es-capital-gains",
+  "openaccountants-es-corporate-tax",
+  "openaccountants-es-estimated-tax",
+  "openaccountants-es-income-tax",
+  "openaccountants-es-social-contributions",
+  "openaccountants-es-vat-return",
+  "openaccountants-spain-formation",
+  "openaccountants-spain-transfer-pricing"
+ ]
+}

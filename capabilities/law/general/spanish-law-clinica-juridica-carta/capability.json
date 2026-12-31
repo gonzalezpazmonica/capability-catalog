@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "betobetico",
+ "id": "spanish-law-clinica-juridica-carta",
+ "version": "1.0.0",
+ "name": "clinica-juridica-carta",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/betobetico/claude-para-abogados",
+  "commit": "7f963f86e36d1465e54b3f18bc1e26f780c0ec91",
+  "path": "clinica-juridica/skills/carta/SKILL.md"
+ },
+ "family": {
+  "purpose": "Redacta correspondencia rutinaria de la clínica jurídica: citaciones, solicitudes de documentos, actualizaciones de estado del asunto. Toda carta requiere revisión y aprobación del supervisor antes del envío. Usar cuando el usuario dice \"carta al cliente\", \"citación\", \"pide documentos\", \"actualización\", o necesita comunicarse con el cliente por escrito.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "clinica-juridica/skills/carta/SKILL.md"
+ ],
+ "procedure": [
+  "clinica-juridica/skills/carta/SKILL.md"
+ ],
+ "judgment": [
+  "clinica-juridica/skills/carta/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns law. Rules and case law change: check the text in force at the official source before using it. It does not replace a lawyer. A reader reports wrong deadlines, amounts or articles in about three of every four texts of this source. The ones checked so far are corrected and marked: check any other at boe.es before you give it."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "clinica-juridica/skills/carta/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "clinica-juridica/skills/carta/SKILL.md"
+ }
+}

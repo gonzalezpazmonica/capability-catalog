@@ -134,6 +134,9 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
 25. **A factory simulated from one sentence**, on 31 December 2026, brought by the maintainer. [factory-skill](https://github.com/AirsupHQ/factory-skill), by Air Supply, MIT, turns a line such as “2,000 e-bike motors a day” into a page with the plant in 3D, driven by a discrete event simulation: it sizes each station with a rule it prints, runs five production days without a screen and names the bottleneck. Its rule is that the inputs are fixed when they are wrong and never to make the result look better. It uses only Node and carries its own copy of three.js, MIT. It came in as `airsup-factory`. The catalogue had simulation with SimPy, but nothing to design a line.
 
 
+26. **Spanish law: a legal clinic, law students and the BOE from an agent**, on 31 December 2026, asked for by the maintainer. From [claude-para-abogados](https://github.com/betobetico/claude-para-abogados), Apache-2.0, came in the five skills of a university legal clinic (intake, research, memo, letter and deadlines) and the seven for law students, from the IRAC method to the exams of the Spanish civil service. Its interviews, repeated in every area, stayed out. [OpenAccountants](https://github.com/openaccountants/openaccountants) moved to its commit of 29 December, with no change in the skills already here, and added two: residence between Gibraltar and Spain, and lawful ways of paying less tax in Spain. `check-law-in-force` now names [es-eli-mcp](https://github.com/matematicsolutions/es-eli-mcp), Apache-2.0, and [consulta-boletines-oficiales](https://github.com/jllfontan-bot/consulta-boletines-oficiales-mcp), EUPL-1.2 or AGPL-3.0, next to MCP-BOE.
+
+
 ## Examined and not adopted
 
 Repositories worth a look that gave the catalogue nothing to adopt, so that the decision is not taken twice:

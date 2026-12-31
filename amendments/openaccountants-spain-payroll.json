@@ -9,12 +9,12 @@
   }
  ],
  "seal": {
-  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
   "changes": "1603b44299ab0279d8eee9339c7a564c263e67ccbf4472e35d903fe7dfa3761d",
   "files": {
    "agent-skills/spain-payroll/SKILL.md": {
     "was": "7b7553c811f843d5fddcf3a41882d5ac57505e897ca8e5c4b7a4d614be066f0f",
-    "is": "723a3e3ce0b645fc637eee91172fafcc0846dd49354b153bb710cb9d7ea6a5bc",
+    "is": "00c7edd90af0b1adb751764a99f4a247bf9e2e22fd0e5bc6828a0501d7ac95d4",
     "size": 55348
    }
   }

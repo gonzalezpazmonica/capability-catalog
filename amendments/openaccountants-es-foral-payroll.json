@@ -10,12 +10,12 @@
   }
  ],
  "seal": {
-  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
   "changes": "c564f7020a90ce1682dd461f7a9a440c17b99952533199bf292dff16c79cee9d",
   "files": {
    "agent-skills/es-foral-payroll/SKILL.md": {
     "was": "640caabe428c41428b756c34366deadc0a1bfc4ce53b1da93a98607c8e264ef9",
-    "is": "5f88a189bc07aa2e45d980f2f0a44db2eee68adeda39b909da3f07e948b40038",
+    "is": "6826535702aa45287e204db07e59f4a6019b526c1b6404c649d2bad071a9ca3b",
     "size": 55908
    }
   }

@@ -1,6 +1,6 @@
 {
  "repository": "https://github.com/openaccountants/openaccountants",
- "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+ "commit": "9c898570d229f0918001155e9e34127eb65cc655",
  "skills": {
   "openaccountants-es-autonomous-worker": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/es-autonomous-worker/SKILL.md"]},
   "openaccountants-es-beckham": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/es-beckham/SKILL.md"]},
@@ -53,12 +53,14 @@
   "openaccountants-eu-social-security-coordination": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/eu-social-security-coordination/SKILL.md"]},
   "openaccountants-eu-vat-base": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/eu-vat-base/SKILL.md"]},
   "openaccountants-eu-vat-directive": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/eu-vat-directive/SKILL.md"]},
+  "openaccountants-gi-spain-tax-residence": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/gi-spain-tax-residence/SKILL.md"]},
   "openaccountants-spain-bookkeeping": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/spain-bookkeeping/SKILL.md"]},
   "openaccountants-spain-crypto-tax": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/spain-crypto-tax/SKILL.md"]},
   "openaccountants-spain-einvoice": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/spain-einvoice/SKILL.md"]},
   "openaccountants-spain-financial-statements": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/spain-financial-statements/SKILL.md"]},
   "openaccountants-spain-formation": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/spain-formation/SKILL.md"]},
   "openaccountants-spain-payroll": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/spain-payroll/SKILL.md"]},
+  "openaccountants-spain-tax-optimization": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/spain-tax-optimization/SKILL.md"]},
   "openaccountants-spain-transfer-pricing": {"license": "LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "basis": "decision", "declared": "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)", "files": ["LICENSES/LicenseRef-OA-Guide-License-2.0.txt", "agent-skills/spain-transfer-pricing/SKILL.md"]}
  },
  "files": {
@@ -114,12 +116,14 @@
   "agent-skills/eu-social-security-coordination/SKILL.md": {"size": 62317, "sha256": "718fdc5b251251680a3967ee0856f19b471d06b24f41a49412aac50353cb189d"},
   "agent-skills/eu-vat-base/SKILL.md": {"size": 50703, "sha256": "3cceb1853a73a76c8cc94f94ad39dffc526a167a4f16b0a60304bd6ac191692d"},
   "agent-skills/eu-vat-directive/SKILL.md": {"size": 25618, "sha256": "a95304c4e4a3438939a8dc64c5eccab517aed7ca3550186e2539738226efd9fe"},
+  "agent-skills/gi-spain-tax-residence/SKILL.md": {"size": 20707, "sha256": "13f1de677ec886b1d2b05fd2e928b92fcaec7e274728870afbc388718786d0e0"},
   "agent-skills/spain-bookkeeping/SKILL.md": {"size": 94670, "sha256": "f6c1c23936bbe03f1fe88ba1e6f8fd6c1a8993f7bc14885cca0081071a9949b8"},
   "agent-skills/spain-crypto-tax/SKILL.md": {"size": 42601, "sha256": "0c665ccbcd0ce313592b4cfdbde8debbac2e3672e9e5df40783ac114f0b3126b"},
   "agent-skills/spain-einvoice/SKILL.md": {"size": 49007, "sha256": "359ba8e3937552bcb725a7420d7d3ad29f1ac8f55e4c7a8696edb4c89fbe30ae"},
   "agent-skills/spain-financial-statements/SKILL.md": {"size": 61025, "sha256": "954d7610a400a664abcdfd975938ba1a3673dc895a0e9affec9bd32c4b354f75"},
   "agent-skills/spain-formation/SKILL.md": {"size": 41245, "sha256": "f0273fdd17ab3ca05c47dd596bc310b19e866b88874dd115189d0674c12747a4"},
   "agent-skills/spain-payroll/SKILL.md": {"size": 54717, "sha256": "7b7553c811f843d5fddcf3a41882d5ac57505e897ca8e5c4b7a4d614be066f0f"},
+  "agent-skills/spain-tax-optimization/SKILL.md": {"size": 85350, "sha256": "1bc0a5214dfd2132f3726c46c95ce430dc995877d1993519392deee3362ed267"},
   "agent-skills/spain-transfer-pricing/SKILL.md": {"size": 37499, "sha256": "94df08e4e8e3f9b8786a7eef1e19b6aeb5c1a101ba49d376e880083c14a0cf51"},
   "evidence/ledgers/spain-closeout-20261031/foreign-assignment-controls.md": {"size": 2453, "sha256": "770234be321339cfd22f96c4291b462cac04d6fddeeb75d24d0e3843ccfefb79"}
  }

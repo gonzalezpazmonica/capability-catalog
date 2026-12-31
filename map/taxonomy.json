@@ -401,6 +401,8 @@
   }
  },
  "rules": [
+  ["^spanish-law-clinica-juridica-", "law/general"],
+  ["^spanish-law-estudiante-derecho-", "education/learning"],
   ["^airsup-factory$", "engineering/industrial"],
   ["^blood-language$", "software/languages"],
   ["^(heydamir-unslop|nsh-design-guides|write-a-design-md)$", "design/interface"],

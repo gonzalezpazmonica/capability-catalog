@@ -9,12 +9,12 @@
   }
  ],
  "seal": {
-  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
   "changes": "abbdaaae7c7742367da25bf893e49c4efcd5312117cb8a88b1c15c3c6babd94f",
   "files": {
    "agent-skills/es-irpf-deductions-castilla-la-mancha/SKILL.md": {
     "was": "5802487955691c31e8f1148d6d2ed82ad93b6b850e64c82086f3c97361fc8416",
-    "is": "c6e55f7dd63a3a0b59a86e9759578ef65927664322fcff11dab9b9be2efef04d",
+    "is": "6e6f817719f6487d6aa2bd6e50880b025ad7819836dfaef1f33fcd7e5ee66155",
     "size": 35954
    }
   }

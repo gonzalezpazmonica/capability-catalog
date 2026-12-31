@@ -17,12 +17,12 @@
   }
  ],
  "seal": {
-  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
   "changes": "ece5e0988cde2f5126051ce4153232396e4dce1695f6ea50f2707c9e94128828",
   "files": {
    "agent-skills/es-irpf-deductions-andalucia/SKILL.md": {
     "was": "35a7a2ce6de449a7d5e6028a4213201f943933d017513e6805814684d9d6d1d9",
-    "is": "3803e421ba628c027bad3fcf4b5d5627264f9a18a223da869eca4a951b14dfa1",
+    "is": "640ce79d21798c418a5d5b8bf8616ac3d973a9c76ef7a7e00b3e943e0451af8d",
     "size": 22778
    }
   }

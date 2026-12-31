@@ -10,12 +10,12 @@
   }
  ],
  "seal": {
-  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "commit": "9c898570d229f0918001155e9e34127eb65cc655",
   "changes": "a19798ed5fa90e46f1b9bd32c1aa88c43447d63005779d2d298651813dd27db6",
   "files": {
    "agent-skills/spain-formation/SKILL.md": {
     "was": "f0273fdd17ab3ca05c47dd596bc310b19e866b88874dd115189d0674c12747a4",
-    "is": "6f9ed417d2b0920b55191f2281df62f47d53e9be1de1a7355d5a11f5df031f69",
+    "is": "c1a60adbdf2b05870087c6c913825ff625962bbb5596aa0550d8acda4550bcfa",
     "size": 41790
    }
   }

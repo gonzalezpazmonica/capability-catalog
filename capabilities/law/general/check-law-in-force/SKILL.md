@@ -33,6 +33,8 @@ https://boe.es/datosabiertos/api/legislacion-consolidada/id/{BOE-A-YYYY-N}
 
 Ask for `Accept: application/xml`; index and metadata also accept `application/json`.
 
+Three MCP servers, none of them official, do the same from an agent and add more. `es-eli-mcp` brings rulings of the Constitutional Court, DGT tax rulings, TEAC doctrine and AEPD resolutions, each with its official link; on first use it fetches a file of addresses from its repository, unless `ES_ELI_RUNTIME_URL` is empty. `consulta-boletines-oficiales` checks every citation of a pasted brief at once, and reads the gazette of the Basque Country. `MCP-BOE` brings the daily summaries. What they return is still the informative consolidated text.
+
 ## 3. Verify it is in force
 
 1. Is it published or is it a **bill**, an announcement or a political agreement?
