@@ -461,6 +461,11 @@ class Tests(unittest.TestCase):
         signs = "!#$%&*+,.:;=?"
         self.assertEqual(judged(f"1{signs}", "2", ignore=[], keep=[], unnamed="count"), ("review", "unnamed-difference"))
 
+    def test_the_spaces_are_one_transformation_as_a_rule_names_them(self):
+        # Taking only the no-break space would make them equal, and no rule can say that: it names all spaces or none
+        left, right = "12 7", "12 0\u00a07"
+        self.assertEqual(judged(left, right, ignore=[], keep=[], leading_zeros="ignore", unnamed="count")[0], "different")
+
     def test_folded_text_is_written_in_the_form_of_the_rule_again(self):
         # Case folding takes ǰ apart: unless NFC puts it together again, ignoring the caron would leave a plain j
         self.assertEqual(self.one("\u01f01", "j1", ignore=["case", "\u030c"], unnamed="count")[0], "different")
