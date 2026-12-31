@@ -1,5 +1,5 @@
 # Security
-> b690fcd754c0 | 746 Capabilities | entry points only; `map security/<subdomain>` lists the rest
+> 40a9a7f4f15b | 748 Capabilities | entry points only; `map security/<subdomain>` lists the rest
 
 ## security/application (147) — Application and code
 review-security — Looks for exploitable vulnerabilities by following data from whoever can attack them, and discards false…
@@ -26,6 +26,8 @@ defense-dependency-audit — Audit project dependencies, frameworks, languages, 
 hermes-oss-forensics — GitHub supply-chain forensics: recovery, IOCs, reporting.
 ## security/cryptography (29) — Cryptography and secrets
 defense-secrets-audit — Find leaked secrets in source code, Git history, build artifacts, and infrastructure — and audit the…
-## security/governance (69) — Programme, risk and compliance
+## security/governance (71) — Programme, risk and compliance
+comply-with-the-spanish-security-framework — Brings an information system into line with Spain's National Security Framework (Esquema Nacional de…
+select-ens-measures — Works out the category of a system under Spain's National Security Framework (Esquema Nacional de Seguridad,…
 ## security/blockchain (14) — Smart contracts
 ## security/ai (12) — Security of AI

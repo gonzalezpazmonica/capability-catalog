@@ -1,0 +1,105 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "select-ens-measures",
+ "version": "1.0.0",
+ "name": "Select the measures of Spain's National Security Framework",
+ "kind": "tool",
+ "license": "MIT",
+ "tags": [
+  "ens",
+  "esquema-nacional-de-seguridad",
+  "spain",
+  "public-sector",
+  "security-controls",
+  "compliance"
+ ],
+ "related": [
+  "comply-with-the-spanish-security-framework",
+  "notify-a-cyber-incident-in-spain",
+  "cybersecurity-implementing-iso-27001-information-security-management",
+  "check-law-in-force"
+ ],
+ "sources": [
+  {
+   "name": "Real Decreto 311/2022, Esquema Nacional de Seguridad, consolidated text",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191",
+   "license": "Official text, not subject to copyright (art. 13 LPI)",
+   "contributes": "Annex I, how the category follows from the levels of each information and service; annex II, the table of measures and reinforcements and its conventions"
+  }
+ ],
+ "family": {
+  "purpose": "Works out the category of a system under Spain's National Security Framework (Esquema Nacional de Seguridad, ENS) from the level of each information and service in each dimension, and lists the measures of annex II it must apply with their reinforcements, without a model. Use it to draft the Declaración de Aplicabilidad, to check one, or to see what changes if a level changes (ENS, RD 311/2022, categoría BÁSICA, MEDIA o ALTA, medidas de seguridad).",
+  "inputs": [
+   "A text file with one information or service per line and its level in each dimension it affects, or the levels of the whole system"
+  ],
+  "outputs": [
+   "The level of the system in each dimension and which item sets it, the category, the measures required with their reinforcements and what decides each, the ones not required, and the next steps of conformity"
+  ],
+  "exclusions": [
+   "Valuing the information and services: that is the judgement of whoever is responsible for them",
+   "A specific compliance profile of the CCN, which replaces this table where it applies"
+  ]
+ },
+ "tool": {
+  "usage": "FILE... [--system C=LEVEL,I=LEVEL,...] [--names | --csv]",
+  "sample": [
+   "town-hall.txt"
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "Seleccionar las medidas del Esquema Nacional de Seguridad",
+   "purpose": "Calcula la categoría de un sistema según el Esquema Nacional de Seguridad a partir del nivel de cada información y servicio en cada dimensión, y lista las medidas del anexo II que debe aplicar con sus refuerzos, sin modelo. Para redactar o revisar la Declaración de Aplicabilidad, o ver qué cambia si cambia un nivel (ENS, RD 311/2022, categoría BÁSICA, MEDIA o ALTA, medidas de seguridad)."
+  }
+ },
+ "semantics": [
+  "README.md"
+ ],
+ "procedure": [
+  "tool.py"
+ ],
+ "judgment": [
+  "README.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "`python3` 3.9 or later."
+  }
+ ],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "It prints an error or the output does not fit what was asked",
+   "The system falls under a specific compliance profile of the CCN"
+  ],
+  "prohibitions": [
+   "Writing files or using the network"
+  ]
+ },
+ "evidence": {
+  "status": "partial",
+  "scope": "The table is annex II of Real Decreto 311/2022, read from the consolidated text of the BOE on 31 December 2026, when annexes I and II were unchanged since 4 May 2022. The sample is an invented town hall and gives the expected output twice in every build; tests check a system of category ALTA with availability unaffected, the CSV and the errors. It has not been compared with a Declaración de Aplicabilidad signed by a real entity.",
+  "resources": [
+   "expected.txt"
+  ]
+ },
+ "needs": [
+  {
+   "concept": "program",
+   "resolved_by": "tool.py"
+  },
+  {
+   "concept": "expected output of the sample",
+   "resolved_by": "expected.txt"
+  },
+  {
+   "concept": "interpreter",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "README.md"
+ }
+}

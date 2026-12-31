@@ -346,6 +346,36 @@ class Tests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("no series with data", out)
 
+    def test_the_measures_of_the_ens_follow_the_category_and_their_own_dimensions(self):
+        # Category ALTA set by confidentiality alone; availability not affected leaves its measures out
+        self.write(system__txt="# valuations\ninformation records: C=ALTO I=medio\nservice desk I=BAJO T=low A=Medio\n")
+        out = self.run_tool("select-ens-measures", "system.txt")[1]
+        self.assertIn("Category ALTA: C reaches ALTO.", out)
+        self.assertIn("I MEDIO (records)", out)
+        self.assertIn("not affected: D", out)
+        self.assertIn("op.pl 1+R2 2+R1+R2+R3 3 5", out)
+        self.assertIn("op.acc 1+R1(MEDIO) 2+R1(ALTO)", out)
+        self.assertIn("op.pl.4 op.cont.1 op.cont.2 op.cont.3 op.cont.4", out)
+        self.assertIn("a certification audit (art. 38)", out)
+        # A BASICA system: self-assessment, and the measures that start at MEDIA are not asked for
+        out = self.run_tool("select-ens-measures", "--system", "C=BAJO,I=BAJO,T=BAJO,A=BAJO,D=BAJO")[1]
+        self.assertIn("Category BASICA", out)
+        self.assertIn("Annex II asks for 52 of its 73 measures", out)
+        self.assertIn("a self-assessment and a declaration of conformity", out)
+        # The CSV is the draft of the Declaración de Aplicabilidad, one row per measure
+        rows = self.run_tool("select-ens-measures", "--system", "D=ALTO", "--csv")[1].strip().splitlines()
+        self.assertEqual(len(rows), 74)
+        self.assertIn("op.cont.2,Plan de continuidad,D ALTO,applies", rows)
+        self.assertIn("mp.com.2,Protección de la confidencialidad,C not affected,not required", rows)
+        # Errors say what is wrong instead of guessing
+        code, out = self.run_tool("select-ens-measures", "--system", "C=critico")
+        self.assertEqual(code, 1)
+        self.assertIn("unknown level 'critico' for C", out)
+        self.write(empty__txt="service web: C=- D=no\n")
+        code, out = self.run_tool("select-ens-measures", "empty.txt")
+        self.assertEqual(code, 1)
+        self.assertIn("no dimension has a level", out)
+
     def test_broken_links_are_named(self):
         self.write(a__md="# Café & té\n[x](gone.md) [y](#café--té) [z](#nope) `[w](no.md)`\n```\n[v](no.md)\n```\n")
         code, text = self.run_tool("check-markdown-links", ".")

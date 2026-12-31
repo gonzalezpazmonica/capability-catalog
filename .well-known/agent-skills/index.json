@@ -191,6 +191,13 @@
    "digest": "sha256:ec8b4a0de22a1fae49d2066354325fad11c50fa35ac06d5db847a3aa57302e7b"
   },
   {
+   "name": "comply-with-the-spanish-security-framework",
+   "type": "skill-md",
+   "description": "Brings an information system into line with Spain's National Security Framework (Esquema Nacional de Seguridad, ENS, Real Decreto 311/2022) and keeps it there: whether it applies, who decides what, the valuation and the category, the Declaración de Aplicabilidad, the evidence, the declaration or certification of conformity, the audits and the incidents. Use it for a public body or for a company that provides services or solutions to one (ENS, adecuación al ENS, categoría del sistema, certificación de conformidad, proveedor del sector público).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/security/governance/comply-with-the-spanish-security-framework/SKILL.md",
+   "digest": "sha256:10afcb05a848a8fe2012bd700b4d75e160289f573e065ac0aaba007fb8caf708"
+  },
+  {
    "name": "connect-or-retire",
    "type": "skill-md",
    "description": "Finds finished pieces nobody uses and decides, one by one, whether to connect or remove them. Use it in dead-code audits, projects with many half-done features or before building something new (unused, wiring, tech debt, cleanup).",
@@ -721,6 +728,13 @@
    "description": "Calculates water needs and estimates harvests with climate, soil and satellite data, minding units and assumptions. Use it in irrigation, agronomic studies or teaching (evapotranspiration, FAO-56, AquaCrop, WaPOR, agriculture).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/science/earth/model-water-and-crops/SKILL.md",
    "digest": "sha256:b4cb3618708099e413e0be9f23e5c05fd87434c4ee2011194d6e3324938fcee5"
+  },
+  {
+   "name": "notify-a-cyber-incident-in-spain",
+   "type": "skill-md",
+   "description": "Works out who must be told about a cybersecurity incident in Spain, through which channel and by when: the CCN-CERT for the public sector under the ENS, the INCIBE-CERT for its private providers, the reference CSIRT for essential operators and digital service providers, the AEPD for personal data, the financial supervisor under DORA and ENISA's platform under the Cyber Resilience Act, with NIS2 still untransposed. Use it in the first hours of an incident and to prepare the procedure before one (notificar un ciberincidente, CCN-CERT, INCIBE-CERT, brecha de datos, AEPD 72 horas).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/law/compliance/notify-a-cyber-incident-in-spain/SKILL.md",
+   "digest": "sha256:41c3e3c7d60766b2e921d585bb4598ee5603f01eb20f8ae4dc20f72726dddbcd"
   },
   {
    "name": "observability-driven-development",
