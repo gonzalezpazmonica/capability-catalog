@@ -1,0 +1,7 @@
+after.json, sha256 2240121117a0: 3 rules, 1 in force
+1  A/v1  “ab-001 7” “AB0017”  review rule-not-in-force: withdrawn
+2  A/v1  “AB-0017” “AB-17”  review rule-not-in-force: withdrawn
+3  A/v1  “AB/17” “AB17”  review rule-not-in-force: withdrawn
+4  B/v1  “AB-0017” “AB0017”  different counted-difference: “-”
+5  B/v1  “AB0017” “AB0017”  same identical
+same 1, different 1, review 3

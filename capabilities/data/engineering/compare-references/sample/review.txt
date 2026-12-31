@@ -1,0 +1,8 @@
+policy.json, sha256 895a693ea354: 3 rules, 2 in force
+1  A/v1  “AB_17” “AB17”  review unnamed-character: “_”
+2  A/v1  “--” “AB17”  review empty
+3  A/v2  “AB-0017” “AB0017”  review rule-not-in-force: proposed
+4  B/v1  “AB0017 ” “AB0017”  review invisible-difference: a space at one end
+5  C/v1  “AB17” “AB17”  review no-rule
+same 0, different 0, review 5
+against what was expected, 5 of 5 right: 0 wrong joins, 0 wrong splits, 0 reviews missed, 0 reviews not needed

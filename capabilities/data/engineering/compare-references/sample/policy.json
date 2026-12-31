@@ -1,8 +1,8 @@
 {
- "note": "Invented rules for two invented origins, as a knowledge base would hand them over. The criterion of each origin is kept there, not in this tool.",
+ "note": "Invented rules for two invented origins. Whoever owns the references writes and keeps the policy, not this tool.",
  "rules": [
-  {"id": "A-v1", "origin": "A", "format": "v1", "ignore": ["case", "spaces", "-"], "state": "in force", "review_by": "2027-06-30", "source": "specification A/v1, invented"},
-  {"id": "B-v1", "origin": "B", "format": "v1", "ignore": [], "state": "in force", "source": "specification B/v1, invented"},
-  {"id": "A-v2", "origin": "A", "format": "v2", "ignore": ["case", "spaces", "-"], "state": "proposed", "source": "nobody has checked it against A/v2"}
+  {"id": "A-v1", "origin": "A", "format": "v1", "ignore": ["case", "spaces", "-"], "keep": ["/"], "leading_zeros": "count", "unnamed": "review", "unicode": "NFC", "state": "in force", "review_by": "2027-06-30", "source": "specification A/v1, invented"},
+  {"id": "B-v1", "origin": "B", "format": "v1", "ignore": [], "keep": ["-", "/", "spaces"], "leading_zeros": "count", "unnamed": "review", "unicode": "NFC", "state": "in force", "source": "specification B/v1, invented"},
+  {"id": "A-v2", "origin": "A", "format": "v2", "ignore": ["case", "spaces", "-"], "keep": [], "leading_zeros": "count", "unnamed": "review", "unicode": "NFC", "state": "proposed", "source": "nobody has checked it against A/v2"}
  ]
 }

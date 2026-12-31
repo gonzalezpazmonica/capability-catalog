@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "compare-references",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Compare references by the rule of their origin",
   "kind": "tool",
   "license": "MIT",
@@ -44,12 +44,12 @@
   "family": {
     "purpose": "Decides whether two references, codes or identifiers are the same by the rule that their origin keeps for its format, and says which rule decided and why: what does not count (case, spaces, some characters, the zeros in front of a number) and what does. Without a rule in force it sends the pair to review instead of guessing. Use it to reconcile references between two systems, invoices, orders or parts, and to measure a rule against cases whose answer is known (reconciliation, identifier matching, normalisation, record linkage with exact rules).",
     "inputs": [
-      "The policy: the rules of each origin and version of its format, as JSON",
+      "The policy, always given: for each origin and version of its format, what is ignored, what counts, the zeros and unnamed characters, as JSON",
       "The pairs as CSV, or each one with --pair; if you like, with the answer expected"
     ],
     "outputs": [
-      "For each pair, same, different or review, with the rule and the reason",
-      "Against what was expected: wrong joins, wrong splits, reviews missed and reviews not needed; exit code 1 if one is wrong"
+      "For each pair, same, different or review, with a reason from a closed list",
+      "Exit code 0 if every pair was decided; 1 if one goes to review, differs from what was expected, or on an error"
     ],
     "exclusions": [
       "Finding records of the same person without a shared identifier: use match-records",
@@ -70,6 +70,10 @@
     {
       "id": "program-python3",
       "description": "`python3` 3.9 or later."
+    },
+    {
+      "id": "policy",
+      "description": "A policy written and kept by whoever owns the references, given as the first argument on every run. The tool holds no rule."
     }
   ],
   "limits": {
@@ -83,11 +87,9 @@
     ]
   },
   "evidence": {
-    "status": "partial",
-    "scope": "The sample, with the invented cases of the first trial of the maintainer's architecture decision, gives the expected output twice in every build, and tests check a withdrawn rule, a review date that has passed, two rules in force at once, invisible characters and characters that look like others. It has not been tried on real references, nor on the cases reserved to judge it. Measured by its author.",
-    "resources": [
-      "expected.txt"
-    ]
+    "status": "not_evaluated",
+    "scope": "Not tried on real references. The build and the tests only check that the published cases, all invented, give their exact output.",
+    "resources": []
   },
   "needs": [
     {
@@ -101,6 +103,10 @@
     {
       "concept": "interpreter",
       "resolved_by": "requirement:program-python3"
+    },
+    {
+      "concept": "policy of the origin",
+      "resolved_by": "requirement:policy"
     }
   ],
   "entrypoints": {
