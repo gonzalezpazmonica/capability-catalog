@@ -136,6 +136,8 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
 
 26. **Spanish law: a legal clinic, law students and the BOE from an agent**, on 31 December 2026, asked for by the maintainer. From [claude-para-abogados](https://github.com/betobetico/claude-para-abogados), Apache-2.0, came in the five skills of a university legal clinic (intake, research, memo, letter and deadlines) and the seven for law students, from the IRAC method to the exams of the Spanish civil service. Its interviews, repeated in every area, stayed out. [OpenAccountants](https://github.com/openaccountants/openaccountants) moved to its commit of 29 December, with no change in the skills already here, and added two: residence between Gibraltar and Spain, and lawful ways of paying less tax in Spain. `check-law-in-force` now names [es-eli-mcp](https://github.com/matematicsolutions/es-eli-mcp), Apache-2.0, and [consulta-boletines-oficiales](https://github.com/jllfontan-bot/consulta-boletines-oficiales-mcp), EUPL-1.2 or AGPL-3.0, next to MCP-BOE.
 
+    None of those sources counted a deadline: the clinic's skill keeps a list of them and the procedural one explains the rules. So a tool was written here, `count-a-legal-deadline-in-spain`. It counts a deadline to its last day by Ley 39/2015, the LEC, the LRJS, the LJCA or the Civil Code, with the national and regional holidays of 2026 and 2027 that the BOE published, and says until when a filing in court is still on time. Its sample is an appeal notified in Cantabria in July 2027, where August and two holidays of the region change the result. `run-a-public-procedure` now names it in its deterministic route.
+
 
 ## Examined and not adopted
 

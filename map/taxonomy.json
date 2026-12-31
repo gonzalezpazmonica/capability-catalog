@@ -401,6 +401,7 @@
   }
  },
  "rules": [
+  ["^count-a-legal-deadline-in-spain$", "law/general"],
   ["^spanish-law-clinica-juridica-", "law/general"],
   ["^spanish-law-estudiante-derecho-", "education/learning"],
   ["^airsup-factory$", "engineering/industrial"],

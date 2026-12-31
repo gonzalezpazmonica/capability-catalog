@@ -376,6 +376,62 @@ class Tests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("no dimension has a level", out)
 
+    def test_a_legal_deadline_follows_the_law_that_sets_it(self):
+        tool = "count-a-legal-deadline-in-spain"
+        # Administrative: the holidays of the residence and of the seat are both left out (art. 30.6)
+        out = self.run_tool(tool, "--law", "39/2015", "--from", "2027-03-19", "--days", "10", "--region", "galicia")[1]
+        self.assertIn("last day: Tue 6 Apr 2027", out)
+        out = self.run_tool(tool, "--law", "39/2015", "--from", "2027-03-19", "--days", "10",
+                            "--region", "galicia,cataluna")[1]
+        self.assertIn("Mon 29 Mar 2027, Lunes de Pascua", out)
+        self.assertIn("last day: Wed 7 Apr 2027", out)
+        # A month ends on the same day, or the last of the month, and a holiday moves it on (arts. 30.4 and 30.5)
+        out = self.run_tool(tool, "--law", "administrativo", "--from", "2027-01-31", "--months", "1",
+                            "--region", "andalucia")[1]
+        self.assertIn("skipping Mon 1 Mar 2027, Día de Andalucía", out)
+        self.assertIn("last day: Tue 2 Mar 2027", out)
+        # Civil courts: August does not count, and a filing may arrive until 15:00 of the next working day
+        out = self.run_tool(tool, "--law", "lec", "--from", "2027-07-29", "--days", "1")[1]
+        self.assertIn("last day: Fri 30 Jul 2027", out)
+        self.assertIn("until 15:00 on Wed 1 Sep 2027 (LEC 135.5); skipping August", out)
+        out = self.run_tool(tool, "--law", "lec", "--from", "2027-07-15", "--months", "1")[1]
+        self.assertIn("the August inside it is not added", out)
+        self.assertIn("last day: Wed 1 Sep 2027", out)
+        # Labour courts: in a dismissal August counts, the regional holiday does not
+        out = self.run_tool(tool, "--law", "lrjs", "--from", "2027-07-20", "--days", "20", "--urgent",
+                            "--region", "madrid")[1]
+        self.assertIn("Mon 16 Aug 2027, lunes siguiente a la Asunción", out)
+        self.assertIn("last day: Wed 18 Aug 2027", out)
+        # Administrative courts: August does not run, also when the notification falls in it
+        out = self.run_tool(tool, "--law", "ljca", "--from", "2027-06-10", "--months", "2")[1]
+        self.assertIn("August does not run (LJCA 128.2): 1 month more, Fri 10 Sep 2027", out)
+        out = self.run_tool(tool, "--law", "ljca", "--from", "2027-08-15", "--months", "2")[1]
+        self.assertIn("the count begins on Wed 1 Sep 2027", out)
+        self.assertIn("last day: Tue 2 Nov 2027", out)
+        out = self.run_tool(tool, "--law", "ljca", "--from", "2026-12-17", "--days", "10", "--urgent")[1]
+        self.assertIn("last day: Thu 14 Jan 2027", out)
+        self.assertIn("counted in this procedure, the last day would be Mon 4 Jan 2027", out)
+        # Civil Code: calendar days, and a Sunday does not move the end; calendar days of Ley 39/2015 do move
+        out = self.run_tool(tool, "--law", "cc", "--from", "2027-01-15", "--days", "30")[1]
+        self.assertIn("last day: Sun 14 Feb 2027", out)
+        out = self.run_tool(tool, "--law", "39/2015", "--from", "2027-03-12", "--days", "15", "--natural",
+                            "--region", "cataluna")[1]
+        self.assertIn("last day: Tue 30 Mar 2027", out)
+        # Places with a day of their own, and a year it does not know
+        out = self.run_tool(tool, "--law", "39/2015", "--from", "2027-03-26", "--days", "3", "--region", "aran")[1]
+        self.assertIn("last day: Wed 31 Mar 2027", out)
+        out = self.run_tool(tool, "--law", "39/2015", "--from", "2027-02-01", "--days", "1", "--region", "tenerife")[1]
+        self.assertIn("Tue 2 Feb 2027, Virgen de la Candelaria", out)
+        out = self.run_tool(tool, "--law", "lec", "--from", "2027-12-20", "--days", "10", "--urgent")[1]
+        self.assertIn("no holiday list for 2028", out)
+        # Errors say what is wrong instead of guessing
+        code, out = self.run_tool(tool, "--law", "lec", "--from", "2027-07-15", "--days", "2", "--natural")
+        self.assertEqual(code, 1)
+        self.assertIn("natural: only for a deadline of Ley 39/2015", out)
+        code, out = self.run_tool(tool, "--law", "penal", "--from", "2027-07-15", "--days", "2")
+        self.assertEqual(code, 1)
+        self.assertIn("law: give 39/2015", out)
+
     def test_a_loan_gives_its_apr_and_checks_what_the_lender_publishes(self):
         # The textbook case: 1,000 at 10 % over twelve months is an APR of 10.47 %
         out = self.run_tool("work-out-a-loan", "--amount", "1000", "--rate", "10", "--months", "12")[1]

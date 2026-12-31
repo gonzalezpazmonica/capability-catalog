@@ -1,0 +1,7 @@
+LEC (civil courts): 20 working days from Thu 15 Jul 2027, Cantabria
+  counting starts on Fri 16 Jul 2027, the day after (LEC 133.1)
+  left out: Wed 28 Jul 2027, Día de las Instituciones de Cantabria; 1 Aug to 31 Aug 2027, August (LEC 130.2); 9 Saturdays and Sundays (LEC 130.2)
+  last day: Tue 14 Sep 2027
+  a filing in court is still on time until 15:00 on Thu 16 Sep 2027 (LEC 135.5); skipping Wed 15 Sep 2027, La Bien Aparecida
+  holidays: national and of Cantabria for 2027 (BOE-A-2026-21254, BOE-A-2026-23826)
+  local holidays: two a year in each town; they count only if given with --off

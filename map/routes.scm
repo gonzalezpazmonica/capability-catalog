@@ -414,6 +414,7 @@ write-an-expert-report: expert witness report, the court has appointed me as an 
 # law/general
 spanish-law-clinica-juridica-intake: a new client at the legal clinic, the university law clinic takes a case; un cliente nuevo en la clínica jurídica, la clínica jurídica de la facultad recibe un caso
 check-law-in-force: which law, is it still in force, is it legal, official gazette, applicable regulation, legal deadline, how long do I have to appeal, am I allowed to do this; qué ley, sigue vigente, es legal, boe, artículo, normativa aplicable, plazo legal, cuánto tiempo tengo para recurrir, puedo hacer esto legalmente
+count-a-legal-deadline-in-spain: I was notified and have ten working days to reply, when does the time to appeal run out, count the working days of a court deadline, is the time to appeal suspended in summer; me notificaron y tengo diez días hábiles para contestar, cuándo vence el plazo para recurrir, contar los días hábiles de un plazo judicial, se suspende en verano el plazo de recurso
 write-to-a-client-about-their-case: tell my client that we lost, explain to a client what they can do, the client does not understand my letters, write the engagement letter, tell a client the risks of going to court; decirle a mi cliente que hemos perdido, explicar a un cliente qué puede hacer, el cliente no entiende mis cartas, redactar la hoja de encargo, contar a un cliente los riesgos de ir a juicio
 
 # law/contracts
