@@ -13,9 +13,10 @@ class Tests(unittest.TestCase):
         self.addCleanup(t.cleanup)
         self.tmp = Path(t.name)
 
-    def tool(self, *args, cwd=None):
+    def tool(self, *args, cwd=None, env=()):
         done = subprocess.run([sys.executable, str(HERE / "tool.py"), *args], cwd=cwd or self.tmp, capture_output=True,
-                              encoding="utf-8", env={"PATH": os.environ["PATH"], "LC_ALL": "C.UTF-8"})
+                              encoding="utf-8",
+                              env={"PATH": os.environ["PATH"], "LC_ALL": "C.UTF-8", **dict(env)})
         self.assertNotIn("Traceback", done.stderr)
         return done.returncode, done.stdout + done.stderr
 
@@ -108,6 +109,21 @@ class Tests(unittest.TestCase):
             with self.subTest(name):
                 self.assertEqual(self.one(f"AB{name}17", wide, ignore=["case", name], unicode=None, unnamed="count"), ("review", "unicode-form"))
         self.assertEqual(self.one("AB\u201117", "AB17", unicode="none", unnamed="count"), ("different", "counted-difference"))
+
+    def test_text_that_is_not_utf8_gets_an_answer(self):
+        (self.tmp / "policy.json").write_text(json.dumps({"rules": [BASE]}), "utf-8")
+        pair = ("--pair", "A", "v1", "AB\udcff17", "AB17")  # the byte 0xFF, as the system hands it over
+        strict = {"PYTHONIOENCODING": "utf-8:strict"}  # as in most locales; C.UTF-8 would let the byte through
+        code, out = self.tool("policy.json", *pair, env=strict)
+        self.assertEqual(code, 1)
+        self.assertTrue(out.startswith("review unnamed-character: U+DCFF  "), out)
+        code, out = self.tool("policy.json", *pair, "--json", env=strict)
+        self.assertEqual((code, json.loads(out)["pairs"][0]["reason"]), (1, "unnamed-character"))
+        # The name of the policy file is printed too
+        (self.tmp / "p\udcff.json").write_text(json.dumps({"rules": [BASE]}), "utf-8")
+        code, out = self.tool("p\udcff.json", *pair, *pair, env=strict)
+        self.assertEqual(code, 1)
+        self.assertTrue(out.startswith("p\\udcff.json, sha256 "), out)
 
     def test_what_cannot_be_seen_is_not_decided_by_the_text_alone(self):
         keep = ["spaces", "/", "-"]
