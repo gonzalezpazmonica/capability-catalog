@@ -401,6 +401,7 @@
   }
  },
  "rules": [
+  ["^synthesise-speech-locally$", "ai/applications"],
   ["^deal-with-the-administration-in-spain$", "life/organisation"],
   ["^claim-unemployment-or-sick-pay-in-spain$", "law/labour"],
   ["^settle-an-inheritance-in-spain$", "law/notarial"],
