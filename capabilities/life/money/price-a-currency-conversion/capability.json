@@ -1,0 +1,110 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "price-a-currency-conversion",
+ "version": "1.0.0",
+ "name": "Price a currency conversion",
+ "kind": "tool",
+ "license": "MIT",
+ "tags": [
+  "currency-conversion",
+  "ecb-reference-rate",
+  "mark-up",
+  "dynamic-currency-conversion",
+  "card-statement"
+ ],
+ "related": [
+  "pay-in-another-currency",
+  "finance-currencies-and-fx",
+  "work-out-a-loan"
+ ],
+ "sources": [
+  {
+   "name": "ECB, euro foreign exchange reference rates",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "license": "© European Central Bank, reuse with the source",
+   "contributes": "The rates of the sample and the formats of the CSV and XML files"
+  },
+  {
+   "name": "Regulation (EU) 2021/1230, art. 4",
+   "url": "https://eur-lex.europa.eu/eli/reg/2021/1230/oj/eng",
+   "license": "© European Union, reuse authorised",
+   "contributes": "The mark-up over the latest available ECB rate"
+  }
+ ],
+ "family": {
+  "purpose": "Prices a currency conversion against the euro reference rate of the ECB, without a model: what a card payment, a cash withdrawal or a transfer in another currency cost over that rate, in euros and as a percentage mark-up, which of an offer to charge in euros and your bank's own conversion costs less, and what a whole card statement paid. Use it at the till, after a transfer, or with a statement (comisión de cambio, conversión dinámica de divisa, tipo de cambio del BCE).",
+  "inputs": [
+   "A file of ECB reference rates (its CSV, its XML, or code and rate lines), and the conversion or a statement of them"
+  ],
+  "outputs": [
+   "The ECB rate used and its date, the value at that rate, the mark-up in euros and percent, the cheaper option, and the total of a statement"
+  ],
+  "exclusions": [
+   "Downloading the rates",
+   "Forecasting exchange rates"
+  ]
+ },
+ "tool": {
+  "usage": "RATES (--foreign AMOUNT CODE (--euros X | --offer X --bank-fee %) [--on DATE] [--receive] | --statement FILE)",
+  "sample": [
+   "ecb-2026-12-30.txt",
+   "--statement",
+   "card-statement.csv"
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "Medir el coste de un cambio de divisa",
+   "purpose": "Mide un cambio de moneda contra el tipo de referencia del euro del BCE, sin modelo: lo que costó sobre ese tipo un pago con tarjeta, una retirada o una transferencia en otra divisa, en euros y como recargo porcentual; cuál cuesta menos entre que te cobren en euros y que convierta tu banco; y lo que pagó un extracto entero. En la caja, tras una transferencia o con un extracto (comisión de cambio, conversión dinámica de divisa, tipo de cambio del BCE)."
+  }
+ },
+ "semantics": [
+  "README.md"
+ ],
+ "procedure": [
+  "tool.py"
+ ],
+ "judgment": [
+  "README.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "`python3` 3.9 or later."
+  }
+ ],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "It prints an error or the output does not fit what was asked"
+  ],
+  "prohibitions": [
+   "Writing files or using the network"
+  ]
+ },
+ "evidence": {
+  "status": "partial",
+  "scope": "The sample holds the ECB reference rates of 30 December 2026 as its page showed them, and an invented card statement in four currencies; it runs twice in every build. Tests check an offer to charge in euros, money received, the ECB's CSV and XML formats and a weekend that takes the previous rate. It has not been compared with real bank statements.",
+  "resources": [
+   "expected.txt"
+  ]
+ },
+ "needs": [
+  {
+   "concept": "program",
+   "resolved_by": "tool.py"
+  },
+  {
+   "concept": "expected output of the sample",
+   "resolved_by": "expected.txt"
+  },
+  {
+   "concept": "interpreter",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "README.md"
+ }
+}
