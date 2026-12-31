@@ -40,13 +40,19 @@ A JSON object with a list of `rules`, one for each origin and version of its for
 
 **Only what the policy names makes two texts the same.** `case` joins one character with one character of the same form, such as `É` with `é`, `Σ` with `ς` or a wide `Ａ` with a wide `ａ`. Full Unicode case folding does more: it writes the Kelvin sign as `k`, the micro sign as the Greek `μ`, the ligature `ﬁ` as `fi` and `ß` as `ss`. With `case` ignored, two texts that only that makes equal go to review with `unicode-form`, unless `unicode` names the form (`NFKC` for the ligature; no form joins `ß` and `ss`, so they go to review under any rule that ignores `case`). Nor does `case` turn the iota written under a letter (U+0345) into the letter `ι`.
 
-**What the policy does not say is not decided.** Leaving `case` out of `ignore` does not say that capital letters count: `keep` says it. When only case, spaces, separators or signs that the rule neither ignores nor keeps hold two texts apart, they go to review with `unnamed-difference` (or `unnamed-character`, with `unnamed: review`). When something that counts also separates them, they are different, and the reason names only that. Zeros are always said: `leading_zeros` is required. Under a rule that ignores and keeps nothing:
+**What the policy does not say is not decided.** Leaving `case` out of `ignore` does not say that capital letters count: `keep` says it. When only case, spaces, separators or signs that the rule neither ignores nor keeps hold two texts apart, they go to review with `unnamed-difference` (or `unnamed-character`, with `unnamed: review`). When something that counts also separates them, they are different, and the reason names only that. Zeros are always said: `leading_zeros` is required.
+
+A sign is still a sign when `unicode` rewrites it: NFKC writes the acute accent `´` as a space and a mark, and a rule that names neither sends it to review; `keep` with `spaces` and U+0301 says it counts. A letter, a digit or a mark is not a separator: with `unnamed: count` it counts though the rule does not name it, also the accent of a decomposed `é` with `unicode: none`. A sign that NFKC writes as letters or digits, such as `™` as `TM`, differs as text.
+
+Under a rule that ignores and keeps nothing:
 
 | Only difference | Texts | `unnamed: count` | `unnamed: review` |
 |---|---|---|---|
 | capital letters | `ab1` `AB1` | review `unnamed-difference` | review `unnamed-difference` |
 | a space inside | `A B1` `AB1` | review `unnamed-difference` | review `unnamed-character` |
 | a separator | `A-B1` `AB1` | review `unnamed-difference` | review `unnamed-character` |
+| a sign that `unicode: NFKC` rewrites | `AB´1` `AB1` | review `unnamed-difference` | review `unnamed-character` |
+| a letter | `ABñ` `AB` | different `text-differs` | review `unnamed-character` |
 | a zero in front | `X07` `X7` | different `counted-difference` | different `counted-difference` |
 | a space at one end | `AB1 ` `AB1` | review `invisible-difference` | review `unnamed-character` |
 | ß for ss | `ß1` `ss1` | review `unnamed-difference` | review `unnamed-character` |

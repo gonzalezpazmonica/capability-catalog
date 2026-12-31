@@ -90,8 +90,14 @@ def unnamed(text, rule):
 
 def unsaid(left, right, rule):
     """What the rule neither ignores nor keeps and could be all that keeps two references apart: case, and each space,
-    separator or sign in them. Letters, their marks and digits are not separators; `leading_zeros` is always said."""
-    more = {c for c in unnamed(left, rule) + unnamed(right, rule) if not c.isalnum() and unicodedata.category(c)[0] != "M"}
+    separator or sign in them. Letters, their marks and digits are not separators; `leading_zeros` is always said.
+    Which is a sign is read in the text as given: NFKC writes “´” as a space and a mark, and that mark is the sign."""
+    def mark(c):
+        return unicodedata.category(c)[0] == "M"
+
+    more = {c for c in unnamed(left, rule) + unnamed(right, rule) if not c.isalnum() and not mark(c)}
+    signs = {c for c in left + right if not c.isalnum() and not mark(c)}
+    more |= {x for c in signs for x in unnamed(c, rule) if not x.isalnum()}
     return more if "case" in rule["ignore"] or "case" in rule.get("keep", []) else more | {"case"}
 
 
