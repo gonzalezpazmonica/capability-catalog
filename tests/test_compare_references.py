@@ -373,6 +373,28 @@ class Tests(unittest.TestCase):
                         wrong.append((ascii(text), ascii(with_it), uni, ignore, zeros))
         self.assertEqual((len(wrong), wrong[:5]), (0, []))
 
+    def test_a_mark_on_an_unnamed_sign_goes_with_the_sign(self):
+        for uni in ("NFC", "NFKC", None):
+            for sign, mark in itertools.product(("-", "\u00a8", "\u1ffe", "\u2add"), ("\u0300", "\u0338", "\u0342")):
+                with self.subTest(unicode=uni, sign=ascii(sign + mark)):
+                    for left, right in (("e1", f"e{sign}{mark}1"), ("e1", f"{sign}{mark}e1")):
+                        self.assertNotEqual(judged(left, right, ignore=[], keep=[], unnamed="count", unicode=uni)[0], "different")
+
+    def test_a_sign_answers_the_same_composed_or_taken_apart(self):
+        # Canonically equivalent texts, for every sign of Unicode that NFD takes apart
+        wrong, tried = [], 0
+        for c in map(chr, range(sys.maxunicode + 1)):
+            apart = unicodedata.normalize("NFD", c)
+            if apart == c or unicodedata.category(c)[0] not in "PSZ":
+                continue
+            tried += 1
+            for uni in ("NFC", "NFKC"):
+                said = [judged("AB1", f"AB{x}1", ignore=[], keep=[], unnamed="count", unicode=uni) for x in (c, apart)]
+                if said[0] != said[1]:
+                    wrong.append((f"U+{ord(c):04X}", uni, said))
+        self.assertGreater(tried, 10)
+        self.assertEqual((len(wrong), wrong[:3]), (0, []))
+
     def test_the_reason_names_a_sign_as_it_was_given(self):
         rule = {**BASE, "ignore": [], "keep": ["/"], "unnamed": "count", "unicode": "NFKC"}
         answer, _, reason, about = TOOL.judge([rule], "A", "v1", "AB\u00b4/17", "AB17", "2026-12-30")
@@ -386,6 +408,7 @@ class Tests(unittest.TestCase):
                 self.assertEqual(judged(left, right, ignore=[], keep=[], unnamed="review", unicode=uni), NOT_COVERED)
         guide = (HERE / "README.md").read_text("utf-8")
         self.assertIn("A letter, a digit or a mark is not a separator: with `unnamed: count` it counts though the rule does not name it", guide)
+        self.assertIn("A mark that follows a sign stands on that sign and goes with it", guide)
 
     def test_the_card_states_the_rule_of_what_may_make_two_texts_the_same(self):
         limits = json.loads((HERE / "capability.json").read_text("utf-8"))["limits"]
