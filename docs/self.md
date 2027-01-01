@@ -12,10 +12,12 @@ flowchart LR
   growth["growth<br/><small>importers and training</small>"]
   exchange["exchange<br/><small>what it publishes and what it reads from others</small>"]
   trades["trades<br/><small>professions and their jobs</small>"]
+  voice["voice<br/><small>proposals to the maintainer</small>"]
   hands --> senses
   hands --> map
   hands --> trades
   hands --> will
+  hands --> voice
   will --> hands
   will --> map
   will --> senses
@@ -38,6 +40,8 @@ flowchart LR
   trades --> senses
   trades --> map
   trades --> hands
+  voice --> hands
+  voice --> will
 ```
 
 An arrow means “uses”. It was read from the imports of the code: if one is missing here, the build fails.
@@ -84,3 +88,8 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | trades | Whoever asks for a job in everyday words, in Spanish or English, is led to what was chosen for it | `test_professions.test_every_job_says_how_people_ask_for_it` |
 | trades | A trade is recognised by its name in English or Spanish, and by how its work is described | `test_professions.test_detects_a_trade_from_its_words` |
 | trades | Fit weighs more than popularity | `test_professions.test_fit_weighs_more_than_demand` |
+| voice | A proposal is only a draft: it writes nothing and sends nothing, and the person sends it from their own account | `test_propose.test_it_writes_and_sends_nothing` |
+| voice | What looks like personal data or a secret stops the draft, which never repeats it | `test_propose.test_personal_data_stops_the_draft` |
+| voice | The person's own words go only with their yes to that quote | `test_propose.test_their_words_need_their_yes` |
+| voice | What the catalogue already serves is not proposed as a gap | `test_propose.test_a_served_job_is_not_a_gap` |
+| voice | A correction carries its official source and the day it was read | `test_propose.test_a_correction_needs_its_source` |

@@ -2,7 +2,7 @@
  "profile": "octp/0.2-draft",
  "publisher": "gonzalezpazmonica",
  "id": "learn-a-missing-capability",
- "version": "1.1.1",
+ "version": "1.1.2",
  "name": "Learn a capability that is missing",
  "kind": "skill",
  "license": "MIT",

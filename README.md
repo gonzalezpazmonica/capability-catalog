@@ -2,7 +2,7 @@
 
 **Portable, versioned skills for any AI agent, with their limits and evidence declared.** 12,064 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
-**[Without a terminal: the site, in Spanish and English](https://gonzalezpazmonica.github.io/open-capability-catalog/)** · [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
+**[Without a terminal: the site, in Spanish and English](https://gonzalezpazmonica.github.io/open-capability-catalog/)** · [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md) · [Proposals from your agent](docs/contribute.md)
 
 A **Capability** is a versioned representation of a practice that another system can take in, put to the test and withdraw without changing the parameters of its model.
 
@@ -106,6 +106,8 @@ It also says what to stop following, what does not fit, what is missing and what
 When nothing fits, `search` and `evolve` say so and offer [`learn-a-missing-capability`](capabilities/agents/skills/learn-a-missing-capability/): the agent leans on neighbouring Capabilities, researches, writes its own simulation and predicts, tries it in a safe copy and compares, and asks you what only you know while it goes on. You watch and can turn it at any moment; what cannot be undone, spends, publishes or can injure waits for your yes.
 
 It leaves a **draft** with the proof of each claim, and [`check-what-was-learned`](capabilities/agents/skills/check-what-was-learned/) says which are proven, in which version or system, and which are guesses. When any of that changes, it names the observations to repeat. No draft approves itself: it enters the catalogue only through a pull request that a person merges. It has been tried on one real program, in one run; whether it makes agents learn better has not been measured.
+
+When what is missing would serve others too, your agent can propose it here. `propose` drafts a job nobody serves, a mistake with its official source, an improvement, or a change from your fork. It writes nothing and sends nothing: you read the exact text, send it from your own account, and a person merges it. [How it works](docs/contribute.md).
 
 ## Burning tokens is the last resort
 

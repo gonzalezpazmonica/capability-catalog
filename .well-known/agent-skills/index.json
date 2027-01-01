@@ -622,7 +622,7 @@
    "type": "skill-md",
    "description": "Learns to do something no skill covers, or to operate a program, device or service never seen before: from related skills, research, its own simulation, trials in a safe copy and questions to the person who supervises. It leaves a draft skill with proof of each claim. Use it for a new or unknown software, or when nothing in the catalogue fits.",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/agents/skills/learn-a-missing-capability/SKILL.md",
-   "digest": "sha256:0adaa92010b438935f86924d9a555a5a7d22044d9fb8b60b4221807ffbe63849"
+   "digest": "sha256:61baa9e6763480cb8c1270927dd914e590473668e10e75d014521ec9c5ab2439"
   },
   {
    "name": "learn-from-work",

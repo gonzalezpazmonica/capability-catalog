@@ -23,7 +23,12 @@ body:
     id: right
     attributes:
       label: What would be right, and how it is known · Qué sería correcto y cómo se sabe
-      description: A source, a rule with its country, your trade · Una fuente, una norma con su país, tu oficio
+      description: A rule with its country, your trade · Una norma con su país, tu oficio
+  - type: input
+    id: source
+    attributes:
+      label: Where it is official · Dónde es oficial
+      description: The page, and the day you read it · La página, y el día que la leíste
   - type: dropdown
     id: harm
     attributes:
@@ -33,3 +38,15 @@ body:
         - "Money, rights or data · Dinero, derechos o datos"
         - "Health or safety · Salud o seguridad"
     validations: {required: true}
+  - type: input
+    id: drafted
+    attributes:
+      label: Drafted by · Redactado por
+      description: You, or your agent and read by you · Tú, o tu agente y leído por ti
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence · Licencia
+      options:
+        - label: I agree that what I send is published under the licence of the part it touches, MIT or CC BY 4.0 for the thesis · Acepto que lo que envío se publique con la licencia de la parte que toca, MIT o CC BY 4.0 en la tesis
+          required: true
