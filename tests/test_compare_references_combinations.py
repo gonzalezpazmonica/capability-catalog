@@ -134,6 +134,34 @@ class Walk(unittest.TestCase):
         self.assertEqual({p[3] for p in policies()}, {"count", "review"})
 
 
+class PastTheLimit(unittest.TestCase):
+    apart = True
+
+    def test_no_path_past_the_limit_answers_same_or_different_by_trying_less(self):
+        """With the limit at nothing, every pair of the walk that has something unsaid is past it: whatever way it goes
+        through the tool, it is same only where the oracle says same, and different only with nothing unsaid."""
+        most, TOOL.MOST = TOOL.MOST, 0
+        self.addCleanup(setattr, TOOL, "MOST", most)
+        reached = 0
+        for policy in policies()[:18:3] + policies()[18:]:
+            rule = rule_of(*policy)
+            ignore = set(rule["ignore"]) | ({"leading zeros"} if rule["leading_zeros"] == "ignore" else set())
+            wrong = []
+            for left, right in pairs("alphabet")[::5]:
+                wanted = oracle(left, right, *policy)[0]
+                answer, _, reason, _ = TOOL.judge([rule], "A", "v1", left, right, "2026-12-30")
+                reached += reason == "more-than-0-unnamed"
+                uni = rule.get("unicode")
+                if ((answer == "same") != (wanted == "same") or reason == "unnamed-difference" or answer == "different"
+                        and (wanted != "different" or TOOL.transformations(TOOL.unsaid(left, right, rule), ignore, uni))):
+                    wrong.append((left, right, wanted, answer, reason))
+            seen.cache_clear()
+            _kept.cache_clear()
+            with self.subTest(policy):
+                self.assertEqual((len(wrong), wrong[:5]), (0, []))
+        self.assertGreater(reached, 1000)
+
+
 def _method(walk, chosen):
     return lambda self: self.walk(walk, chosen)
 

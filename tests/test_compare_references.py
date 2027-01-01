@@ -459,7 +459,72 @@ class Tests(unittest.TestCase):
 
     def test_more_unnamed_things_than_it_tries_are_never_different(self):
         signs = "!#$%&*+,.:;=?"
-        self.assertEqual(judged(f"1{signs}", "2", ignore=[], keep=[], unnamed="count"), ("review", "unnamed-difference"))
+        self.assertEqual(judged(f"1{signs}", "2", ignore=[], keep=[], unnamed="count"), ("review", "more-than-12-unnamed"))
+
+    def edge(self, left, right):
+        """The answer under a rule that names nothing, how many transformations it leaves unsaid and how many sets were tried."""
+        rule = {**BASE, "ignore": [], "keep": [], "unnamed": "count"}
+        del rule["unicode"]
+        unsaid = len(TOOL.transformations(TOOL.unsaid(left, right, rule), set(), None))
+        tried, real = [], TOOL.alike
+        TOOL.alike = lambda *a: tried.append(1) or real(*a)
+        try:
+            answer, _, reason, about = TOOL.judge([rule], "A", "v1", left, right, "2026-12-30")
+        finally:
+            TOOL.alike = real
+        return (answer, reason), about, unsaid, len(tried)
+
+    def test_with_12_unnamed_things_every_set_is_tried(self):
+        signs = list('!#$%&*+,.:')  # and case and the form of the characters: 12
+        text = "1" + "".join(signs)
+        # No set makes them equal: all 4095 are tried before they are different
+        said, _, unsaid, tried = self.edge(text, "2" + text[1:])
+        self.assertEqual((said[0], unsaid, tried), ("different", 12, 4095))
+        # Only the largest set of signs makes them equal, and it is found
+        said, about, unsaid, _ = self.edge(text, "1")
+        self.assertEqual((said, about, unsaid), (("review", "unnamed-difference"), signs, 12))
+
+    def test_with_13_unnamed_things_the_answer_is_review_and_nothing_is_tried(self):
+        text = "1" + "!#$%&*+,.:;"
+        # Without the limit: one sign or all of them would make the first two pairs equal, and nothing the third
+        for other in (text[:-1], "1", "2" + text[1:]):
+            with self.subTest(other):
+                for left, right in ((text, other), (other, text)):
+                    said, about, unsaid, tried = self.edge(left, right)
+                    self.assertEqual((said, unsaid, tried), (("review", "more-than-12-unnamed"), 13, 0))
+                    self.assertEqual(len(about), 13)
+                most = TOOL.MOST
+                TOOL.MOST = 13
+                try:
+                    said = self.edge(text, other)[0]
+                finally:
+                    TOOL.MOST = most
+                self.assertEqual(said[0], "different" if other[0] == "2" else "review")
+        # Nothing is left to try when what the rule names already makes them equal: the limit is not reached
+        self.assertEqual(self.edge(text, text)[::3], (("same", "identical"), 0))
+        self.assertEqual(judged(text, text.replace("1", "1 "), ignore=["spaces"], keep=[], unnamed="count"), ("same", "ignored-difference"))
+
+    def test_the_card_and_the_guide_state_the_limit_and_who_accepted_it(self):
+        limits = " ".join(json.loads((HERE / "capability.json").read_text("utf-8"))["limits"]["prohibitions"])
+        guide = (HERE / "README.md").read_text("utf-8")
+        for text in (limits, guide):
+            for said in (f"more than {TOOL.MOST}", f"`more-than-{TOOL.MOST}-unnamed`", "doubles", "accepted by the maintainer on 1 January 2027"):
+                self.assertIn(said, text)
+
+    def test_a_sign_and_the_marks_on_it_are_taken_out_of_the_text_as_given(self):
+        # U+0344 writes itself as two marks, one of them kept: only taking it with the hyphen makes them equal
+        said = judged("\u00e9", "-\u0344\u00e9", ignore=[], keep=["case", "spaces", "\u0301"], unnamed="count")
+        self.assertEqual(said, UNSAID)
+
+    def test_a_sign_alone_is_taken_out_of_the_text_as_given(self):
+        # NFKC writes the acute accent as a space and a mark: only taking it out before leaves the mark after it for the e
+        said = judged("\u00e9", "e\u00b4\u0301", ignore=[], keep=["case", "\u0301"], unnamed="count", unicode="NFKC")
+        self.assertEqual(said, UNSAID)
+
+    def test_another_form_is_looked_for_once_a_sign_is_out_of_the_text_as_given(self):
+        # The ligature is another form of fi, behind a sign that NFKC would rewrite before it could be taken out
+        said = judged("\ufb01", "\u00b4\u0338fi", ignore=["case"], keep=[], unnamed="count", unicode=None)
+        self.assertEqual(said, UNSAID)
 
     def test_the_spaces_are_one_transformation_as_a_rule_names_them(self):
         # Taking only the no-break space would make them equal, and no rule can say that: it names all spaces or none
