@@ -900,6 +900,13 @@ def evolution():
     return evolve
 
 
+def proposals():
+    """The module that drafts what a person's agent proposes to this catalogue. It needs this one, so it is brought in on use."""
+    sys.modules.setdefault("capabilities", sys.modules[__name__])
+    import propose
+    return propose
+
+
 def instructions(name, arguments="", brief=False, part="", ask=""):
     cap = index()[resolve_id(name)]
     if cap["status"] != "active":
@@ -1067,6 +1074,8 @@ Those marked “external, unconfirmed” are by another author. When loaded, the
 
 Those marked “corrected here” were wrong somewhere, and this catalogue corrects it: each place is marked `[amended N]` and the reasons, with their official source, open the text. Follow the corrected text, and give that source when the person has to rely on the figure or the deadline.
 
+**When the catalogue falls short**, with nothing close for a job that others will have too, a Capability that an official source contradicts, or one that failed here, say so to the person. If it would serve others, draft it with `{cli} propose` (`propose_to_catalogue` in MCP). It writes nothing and sends nothing: show them the exact text and where it goes, and ask. Only with their yes do they send it, from their own account; their own words go only with their yes to that quote. With nobody there to answer, leave it for later. How it works: https://github.com/gonzalezpazmonica/open-capability-catalog/blob/main/docs/contribute.md
+
 | Action | MCP tool | Terminal |
 |---|---|---|
 | Evolve | `evolve` | `{cli} evolve "…" --job "…"` |
@@ -1076,6 +1085,7 @@ Those marked “corrected here” were wrong somewhere, and this catalogue corre
 | Load | `load_capability` | `{cli} load --brief /sprint-status --arguments "alpha"` |
 | Read a resource | `read_resource` | `{cli} read docs/RESOLVER.md` |
 | Methods of a trade | `profession_capabilities` | `{cli} profession "midwife"` |
+| Propose a gap or a correction | `propose_to_catalogue` | `{cli} propose gap --job "…"` |
 | Status | `savia_status` | `{cli} status` |
 
 Use the MCP if available and the terminal otherwise. They do the same.
@@ -1279,6 +1289,22 @@ def main():
     a.add_argument("--detect", action="store_true", help="only say which trades those words point at")
     a.add_argument("--limit", type=int, default=12)
     a = s.add_parser("harness", help="bring the linked harness, Savia2, for a CLI that has none"); a.add_argument("--dir", help="where; ~/savia2 if not given")
+    a = s.add_parser("propose", help="draft what the person may send to this catalogue: a gap, a mistake, an improvement or a change; it sends nothing")
+    a.add_argument("kind", choices=("gap", "mistake", "improvement", "change"))
+    a.add_argument("--job", default="", help="gap: the job nobody served, named as a specialist would")
+    a.add_argument("--field", default="", help="gap: one or two domains of the map")
+    a.add_argument("--said", default="", help="gap: the person's own words for it; they go only with --approved-quote")
+    a.add_argument("--approved-quote", action="store_true", help="the person read that exact quote and agreed to publish it")
+    a.add_argument("--tried", default="", help="gap: what was searched and what fell short")
+    a.add_argument("--id", default="", help="mistake, improvement: the Capability")
+    a.add_argument("--says", default="", help="mistake: what it says, and what is wrong")
+    a.add_argument("--right", default="", help="mistake: what would be right")
+    a.add_argument("--source", default="", help="mistake, improvement: the official page where it can be checked")
+    a.add_argument("--checked", default="", help="mistake: the day that page was read, as YYYY-MM-DD")
+    a.add_argument("--what", default="", help="improvement, change: what would be better, or what it changes")
+    a.add_argument("--why", default="", help="improvement, change: what shows it: a case, a failure here or a source")
+    a.add_argument("--fork", default="", help="change: owner:branch of the person's fork, where the change is pushed")
+    a.add_argument("--title", default="", help="change: the title of the pull request")
     s.add_parser("mcp", help="MCP server over standard input and output")
     s.add_parser("mini", help="mini harness for any model; `mini --help` shows its options", add_help=False)
     if sys.argv[1:2] == ["mini"]:
@@ -1307,6 +1333,9 @@ def main():
             print(e.check(o.project) if o.check else e.undo(o.project) if o.undo else e.gaps() if o.gaps else e.forget(o.forget, o.project) if o.forget
                   else e.outcome(o.outcome, o.witness, o.project, o.of) if o.outcome
                   else e.evolve(" ".join(o.intention), o.job, o.done_when, o.budget, o.add, o.pick, o.without, o.plan, o.project, o.said))
+        elif o.cmd == "propose":
+            print(proposals().draft(o.kind, job=o.job, field=o.field, said=o.said, approved_quote=o.approved_quote, tried=o.tried, id=o.id, says=o.says,
+                                    right=o.right, source=o.source, checked=o.checked, what=o.what, why=o.why, fork=o.fork, title=o.title))
         elif o.cmd == "connect":
             print("Set up:\n" + "\n".join(f"  {h}" for h in connect(o.harness, o.project, o.guards)))
         elif o.cmd == "profession":

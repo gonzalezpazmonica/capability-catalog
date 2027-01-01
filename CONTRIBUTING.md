@@ -1,5 +1,7 @@
 # Proposing a Capability
 
+**Your agent found a gap or a mistake?** It can draft the proposal and give you the link to send it: [how it works](docs/contribute.md). Nothing leaves without your yes.
+
 **You found something wrong in the text of another author?** If you know the right figure and where it is official, [write an amendment](docs/amendments.md#write-one): it corrects that place here and leaves their repository alone. A list with the line, the mistake and the source also serves.
 
 **You found a mistake, and nothing else?** [Say so in an issue](https://github.com/gonzalezpazmonica/open-capability-catalog/issues/new/choose), in English or Spanish: what it says, what is wrong and whether it could harm someone. It is a public page, so no personal data or secrets.

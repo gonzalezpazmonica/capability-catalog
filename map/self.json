@@ -21,7 +21,7 @@
   "hands": {
    "short": "load, connect, MCP, harnesses",
    "does": "Delivers methods and resources to the host, and connects to it",
-   "modules": ["capabilities", "server", "skills", "frontmatter", "harness", "parts", "amendments", "signals"], "commands": ["load", "read", "status", "connect", "link", "update", "profession", "mcp", "mini", "harness", "trust", "guard"], "uses": ["senses", "map", "trades", "will"],
+   "modules": ["capabilities", "server", "skills", "frontmatter", "harness", "parts", "amendments", "signals"], "commands": ["load", "read", "status", "connect", "link", "update", "profession", "mcp", "mini", "harness", "trust", "guard"], "uses": ["senses", "map", "trades", "will", "voice"],
    "writes": "The Savia workspace and the confirmed sources, in the data folder. In a project, only its connection, when `connect` asks for it. The linked harness, in its own folder, when `harness` asks for it",
    "promises": [{"says": "No external text is loaded without a confirmed source and a matching digest", "test": "test_external.test_altered_remote"},
                 {"says": "A long method is given by parts, and what limits it is there or marked", "test": "test_parts.test_what_limits_is_never_hidden"},
@@ -88,6 +88,17 @@
                 {"says": "Whoever asks for a job in everyday words, in Spanish or English, is led to what was chosen for it", "test": "test_professions.test_every_job_says_how_people_ask_for_it"},
                 {"says": "A trade is recognised by its name in English or Spanish, and by how its work is described", "test": "test_professions.test_detects_a_trade_from_its_words"},
                 {"says": "Fit weighs more than popularity", "test": "test_professions.test_fit_weighs_more_than_demand"}]
+  },
+  "voice": {
+   "short": "proposals to the maintainer",
+   "does": "Drafts what a person's agent proposes to this catalogue, a job nobody serves, a mistake, an improvement or a change, for that person to read and send",
+   "modules": ["propose"], "commands": ["propose"], "uses": ["hands", "will"],
+   "writes": "nothing",
+   "promises": [{"says": "A proposal is only a draft: it writes nothing and sends nothing, and the person sends it from their own account", "test": "test_propose.test_it_writes_and_sends_nothing"},
+                {"says": "What looks like personal data or a secret stops the draft, which never repeats it", "test": "test_propose.test_personal_data_stops_the_draft"},
+                {"says": "The person's own words go only with their yes to that quote", "test": "test_propose.test_their_words_need_their_yes"},
+                {"says": "What the catalogue already serves is not proposed as a gap", "test": "test_propose.test_a_served_job_is_not_a_gap"},
+                {"says": "A correction carries its official source and the day it was read", "test": "test_propose.test_a_correction_needs_its_source"}]
   }
  }
 }

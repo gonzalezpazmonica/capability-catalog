@@ -4,7 +4,7 @@ A catalogue of Capabilities (portable skills with their limits and evidence) and
 
 ## Use it
 
-Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/capabilities.py search --brief "<task in a specialist's English>" --said "<their own words>"`, then `load --brief <id>`; if search misses, `map`. For several steps, `evolve "<goal>" --job "<field>: <job>"`, and choose among what it shows with `evolve --add --pick 1a`. When you know what the person does for a living, `profession "<trade or their own words>"`.
+Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/capabilities.py search --brief "<task in a specialist's English>" --said "<their own words>"`, then `load --brief <id>`; if search misses, `map`. For several steps, `evolve "<goal>" --job "<field>: <job>"`, and choose among what it shows with `evolve --add --pick 1a`. When you know what the person does for a living, `profession "<trade or their own words>"`. If the catalogue falls short, `propose` drafts what the person may send: see [`docs/contribute.md`](docs/contribute.md).
 
 ## Where things are
 

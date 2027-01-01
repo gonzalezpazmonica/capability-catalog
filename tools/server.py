@@ -60,12 +60,29 @@ TOOLS = [
      "inputSchema": {"type": "object", "required": ["work"], "properties": {
          "work": {**TEXT, "description": "Trade, or how the person describes their work (“soy matrona”, “I fix air conditioners”)"},
          "limit": {"type": "integer", "minimum": 1, "maximum": 30, "default": 12}}}, "annotations": READ_ONLY},
+    {"name": "propose_to_catalogue", "description": "When the catalogue falls short, drafts what the person may send to it: a job nobody serves (gap), a mistake with its official source, an improvement, or a change pushed to their fork. It writes nothing and sends nothing. Show the person the exact text and where it goes, and ask; only if they say yes do they open the link it returns and send it from their own account. Their own words go only if they approved that quote. With nobody there to answer, do not call it.",
+     "inputSchema": {"type": "object", "required": ["kind"], "properties": {
+         "kind": {**TEXT, "enum": ["gap", "mistake", "improvement", "change"]},
+         "job": {**TEXT, "description": "gap: the job nobody served, in English, named as a specialist would"},
+         "field": {**TEXT, "description": "gap: one or two domains of the map"},
+         "said": {**TEXT, "description": "gap: the person's own words for it; they go only with approved_quote"},
+         "approved_quote": {"type": "boolean", "description": "The person read that exact quote and agreed to publish it"},
+         "tried": {**TEXT, "description": "gap: what was searched and what fell short"},
+         "id": {**TEXT, "description": "mistake, improvement: the Capability"},
+         "says": {**TEXT, "description": "mistake: what it says, and what is wrong"}, "right": {**TEXT, "description": "mistake: what would be right"},
+         "source": {**TEXT, "description": "mistake, improvement: the official page where it can be checked, https"},
+         "checked": {**TEXT, "description": "mistake: the day that page was read, YYYY-MM-DD"},
+         "what": {**TEXT, "description": "improvement, change: what would be better, or what it changes"},
+         "why": {**TEXT, "description": "improvement, change: what shows it: a case, a failure here or a source"},
+         "fork": {**TEXT, "description": "change: owner:branch of the person's fork, where the change is pushed"},
+         "title": {**TEXT, "description": "change: the title of the pull request"}}}, "annotations": READ_ONLY},
     {"name": "savia_status", "description": "Catalogue version, number of Capabilities and workspace path.",
      "inputSchema": {"type": "object", "properties": {}}, "annotations": PREPARES},
 ]
 INSTRUCTIONS = ("Catalogue of skills by domain of knowledge. Search in English, naming the task as a specialist would, and pass the person's own words in `said`. To work as Savia, first load savia-context-core. If an external source is unconfirmed, show the person the command in the error; do not run it yourself. For a task of several steps, start with evolve. For a single thing, search with search_capabilities, load the chosen one with load_capability and follow its "
                 "instructions with your own tools. If the person types /command, load it by that name. The server runs "
-                "nothing: scripts are started from your terminal, with your permissions. " + c.PERSON)
+                "nothing: scripts are started from your terminal, with your permissions. If the catalogue falls short, propose_to_catalogue "
+                "drafts what the person may send; nothing leaves without their yes. " + c.PERSON)
 NOTICE = {"name": "use", "description": "Carry out a task with the catalogue",
          "arguments": [{"name": "task", "description": "What you want to achieve, or a command such as /sprint-status", "required": True}]}
 
@@ -97,6 +114,9 @@ def call(name, a):
             return e.myself(project=project)
         return e.evolve(a.get("intention", ""), a.get("jobs", ()), a.get("done_when", ""), a.get("budget"), add=a.get("add", False), pick=a.get("pick", ()),
                         avoid=a.get("without", ()), dry=action == "plan", project=project, said=a.get("said"))
+    if name == "propose_to_catalogue":
+        keys = ("job", "field", "said", "tried", "id", "says", "right", "source", "checked", "what", "why", "fork", "title")
+        return c.proposals().draft(a.get("kind", ""), approved_quote=bool(a.get("approved_quote")), **{k: str(a.get(k, "")) for k in keys})
     if name == "savia_status":
         return c.summary()
     return c.load(a["id"], a.get("arguments", ""), project=a.get("project"), part=a.get("part", ""), ask="`load_capability` with `part`, as “3,5”")

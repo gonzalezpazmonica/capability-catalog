@@ -61,12 +61,13 @@ class Tests(unittest.TestCase):
                      {"jsonrpc": "2.0", "id": 5, "method": "nothing"})
         self.assertEqual(r[0]["result"]["protocolVersion"], "2025-06-18")
         self.assertEqual(r[1]["error"]["code"], -32700)
-        self.assertEqual(len(r[2]["result"]["tools"]), 7)
+        self.assertEqual(len(r[2]["result"]["tools"]), 8)
         hints = {t["name"]: t["annotations"] for t in r[2]["result"]["tools"]}
         # They write under ~/.capability-catalog; loading also downloads. A client may approve read-only tools unasked.
         self.assertEqual([n for n in ("load_capability", "read_resource", "savia_status") if hints[n]["readOnlyHint"]], [])
         self.assertTrue(hints["load_capability"]["openWorldHint"])
         self.assertEqual([n for n, h in hints.items() if h["destructiveHint"]], [])  # none loses anything of the person
+        self.assertTrue(hints["propose_to_catalogue"]["readOnlyHint"])  # a draft writes nothing and sends nothing
         self.assertIn("alpha", r[3]["result"]["content"][0]["text"])
         self.assertTrue(r[4]["result"]["isError"])
         self.assertEqual(r[5]["error"]["code"], -32601)

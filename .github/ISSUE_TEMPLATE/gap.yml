@@ -1,0 +1,42 @@
+name: A job nobody serves · Un trabajo que nadie cubre
+description: The catalogue found nothing for a job that others will have too. In English or Spanish · El catálogo no encontró nada para un trabajo que otras personas también tendrán
+title: "Gap: "
+labels: [gap]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public: no personal data, clients, files of your project, passwords or keys. If your agent drafted it, read it whole before sending it.
+        Esta página es pública: sin datos personales, clientes, ficheros de tu proyecto, contraseñas ni claves. Si la redactó tu agente, léela entera antes de enviarla.
+  - type: textarea
+    id: job
+    attributes:
+      label: The job · El trabajo
+      description: Named as a specialist in that trade would, so that it is understood by itself · Como lo nombraría alguien de ese oficio, que se entienda solo
+    validations: {required: true}
+  - type: input
+    id: field
+    attributes:
+      label: Field · Campo
+      description: One or two domains of the map, as in “law, business” · Uno o dos dominios del mapa
+  - type: textarea
+    id: said
+    attributes:
+      label: How it was asked · Cómo se pidió
+      description: The words of whoever asked, only if they agree to publish them · Las palabras de quien lo pidió, solo si acepta publicarlas
+  - type: textarea
+    id: tried
+    attributes:
+      label: What was searched and what fell short · Qué se buscó y qué se quedó corto
+  - type: input
+    id: drafted
+    attributes:
+      label: Drafted by · Redactado por
+      description: You, or your agent and read by you · Tú, o tu agente y leído por ti
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence · Licencia
+      options:
+        - label: I agree that what I send is published under the licence of the part it touches, MIT or CC BY 4.0 for the thesis · Acepto que lo que envío se publique con la licencia de la parte que toca, MIT o CC BY 4.0 en la tesis
+          required: true

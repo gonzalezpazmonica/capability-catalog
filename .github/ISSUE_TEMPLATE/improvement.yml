@@ -1,0 +1,43 @@
+name: An improvement of a Capability · Una mejora de una Capability
+description: A Capability fell short, missed a case or a limit, or could be checked better. In English or Spanish · Una Capability se quedó corta, le falta un caso o un límite, o se podría comprobar mejor
+title: "Improvement of "
+labels: [improvement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public: no personal data, clients, files of your project, passwords or keys. If your agent drafted it, read it whole before sending it.
+        Esta página es pública: sin datos personales, clientes, ficheros de tu proyecto, contraseñas ni claves. Si la redactó tu agente, léela entera antes de enviarla.
+  - type: input
+    id: capability
+    attributes:
+      label: Capability
+      description: Its identifier, or how you got to it · Su identificador, o cómo llegaste a ella
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What would be better · Qué sería mejor
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes:
+      label: What shows it · Qué lo demuestra
+      description: A case, a failure you saw, a source · Un caso, un fallo que viste, una fuente
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes:
+      label: Where it can be checked · Dónde se puede comprobar
+  - type: input
+    id: drafted
+    attributes:
+      label: Drafted by · Redactado por
+      description: You, or your agent and read by you · Tú, o tu agente y leído por ti
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence · Licencia
+      options:
+        - label: I agree that what I send is published under the licence of the part it touches, MIT or CC BY 4.0 for the thesis · Acepto que lo que envío se publique con la licencia de la parte que toca, MIT o CC BY 4.0 en la tesis
+          required: true

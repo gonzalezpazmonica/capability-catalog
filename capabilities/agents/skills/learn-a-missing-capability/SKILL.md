@@ -71,7 +71,7 @@ Keep it as a draft in the person's own project. Then compare **with and without 
 
 ## 8. Hand it over
 
-What it can do now, what surprised you, what is still a guess, and what you need them to decide: keep it, correct it, throw it away, or propose it to the catalogue. **You never approve your own**, nor give it permissions. Before publishing, take out private names, data and internal addresses, and look at the licences.
+What it can do now, what surprised you, what is still a guess, and what you need them to decide: keep it, correct it, throw it away, or propose it to the catalogue, as a pull request from their fork that `propose change` prepares. **You never approve your own**, nor give it permissions. Before publishing, take out private names, data and internal addresses, and look at the licences.
 
 **When the version, the machine or the configuration changes**, run the check again with the new `--where`. It says which observations to repeat; the rest stands. Repeat also one that seemed not to depend on anything: a condition nobody wrote down only shows up when it is tried in another place. If the skill fails once, it goes back to draft.
 
