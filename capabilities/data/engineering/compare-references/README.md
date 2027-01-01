@@ -48,7 +48,9 @@ A JSON object with a list of `rules`, one for each origin and version of its for
 - **review** if the two texts become equal with any set of unnamed transformations taken too, whether with what the rule ignores, after it, or out of the text as given. The reason is `unnamed-difference` and names the smallest such set, the first in order if there are several (`unicode-form` when the form alone does it; with `unnamed: review`, `unnamed-character` comes first);
 - **different** only if no set makes them equal. The reason then names only what the rule says counts.
 
-A part can be enough when all of it is not. With the zeros ignored and nothing else said, `12/7` and `12/0 7` go to review: without the space they read `12/07`, which is `12/7`; without the slash too, `127` and `1207`, where the zero leads no number. A reference with more than 12 unnamed transformations is not tried set by set (they would be thousands): if it gets this far it goes to review, never to different.
+A part can be enough when all of it is not. With the zeros ignored and nothing else said, `12/7` and `12/0 7` go to review: without the space they read `12/07`, which is `12/7`; without the slash too, `127` and `1207`, where the zero leads no number.
+
+**The limit: 12 per pair.** With more than 12 unnamed transformations in one pair (case, spaces, each separator or sign in either text, the form of the characters), the sets are not tried: the pair goes to review with `more-than-12-unnamed`, never to different, and is not called same for something the policy does not say. A pair that what `ignore` and `unicode` name already makes equal is still same, as there is nothing to try, and the other reasons for review keep theirs. The limit exists because each one more doubles the sets to try, and so the time: 12 are 4096 sets. It is a known limit, accepted by the maintainer on 1 January 2027. To get an answer for such a pair, say in `ignore`, `keep` or `unicode` what each thing is.
 
 A sign is still a sign when `unicode` rewrites it: NFKC writes the acute accent `´` as a space and a mark, and a rule that names neither sends it to review; `keep` with `spaces` and U+0301 says it counts. A letter, a digit or a mark is not a separator: with `unnamed: count` it counts though the rule does not name it, also the accent of a decomposed `é` with `unicode: none`. A mark that follows a sign stands on that sign and goes with it: `e῭` against `e` goes to review, and so does a sign given composed or taken apart. A sign that NFKC writes as letters or digits, such as `™` as `TM`, differs as text.
 
@@ -88,7 +90,8 @@ The policy is written and kept by whoever owns the references, for instance in t
 | review | `unicode-form` | They differ only in the form of a character and the rule has no `unicode`, or `case` is ignored and only full case folding, which changes how many characters write it or their form, makes them equal |
 | review | `unnamed-character` | A character the rule does not cover, with `unnamed: review` |
 | review | `invisible-difference` | They differ only in what cannot be seen |
-| review | `unnamed-difference` | Some set of the transformations that the rule neither ignores nor keeps makes them equal, or there are more than 12 to try |
+| review | `unnamed-difference` | Some set of the transformations that the rule neither ignores nor keeps makes them equal |
+| review | `more-than-12-unnamed` | There are more than 12 such transformations in the pair: their sets are not tried |
 
 **Exit code** 0 if every pair was decided; 1 if one goes to review, differs from what was expected, or on an error.
 

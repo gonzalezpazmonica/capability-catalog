@@ -7,7 +7,8 @@ neither counts nor does not: every set of such things is tried, and if taking an
 equal, a person decides. There is no
 rule built in: without a policy nothing is decided. The answer is same, different or review, with a reason from a closed
 list: identical, ignored-difference, counted-difference, text-differs, no-rule, rule-not-in-force, rules-conflict,
-rule-expired, empty, unicode-form, unnamed-character, invisible-difference, unnamed-difference. Exit code 0 if every pair was decided;
+rule-expired, empty, unicode-form, unnamed-character, invisible-difference, unnamed-difference, more-than-12-unnamed (a
+pair with more than 12 things the rule does not name is not tried set by set). Exit code 0 if every pair was decided;
 1 if one goes to review, differs from the answer expected, or on an error."""
 import argparse
 import csv
@@ -282,11 +283,13 @@ def judge(rules, origin, form, left, right, today):
         return "review", mark, "invisible-difference", sorted({c for c in left + right if c != " " and (c.isspace() or unicodedata.category(c) in ("Cf", "Cc"))}) or ["a space at one end"]
     # Nor is it different while some set of what the rule does not say would make the two equal
     more = unsaid(left, right, rule)
-    took = enough(left, right, ignore, transformations(more, ignore, uni), uni)
+    open_ = transformations(more, ignore, uni)
+    took = enough(left, right, ignore, open_, uni)
     if took:
         # Named as the rule writes them, which is what its owner can name
         about = [y for x in took for y in (unnamed(x, rule) if len(x) == 1 else [x])]
-        return "review", mark, "unnamed-difference", sorted(set(about), key=lambda x: (x != "case", x == FORM, x))
+        why = f"more-than-{MOST}-unnamed" if len(open_) > MOST else "unnamed-difference"
+        return "review", mark, why, sorted(set(about), key=lambda x: (x != "case", x == FORM, x))
     # A difference that counts is left: the reason names only what the rule says
     ignore |= more
     left, right = without(left, more), without(right, more)

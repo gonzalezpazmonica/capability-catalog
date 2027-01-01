@@ -84,7 +84,8 @@
     "prohibitions": [
       "Writing files or using the network",
       "Answering same or different because of something the policy does not say: two texts that only another form of a character, case, spaces or separators keep apart go to review unless the rule names it, in `ignore`, in `keep` or in `unicode`",
-      "Answering different while some set of the transformations the policy names in neither `ignore` nor `keep` (case, spaces, each separator or sign, the form of the characters) makes the two texts equal: every set is tried and such a pair goes to review; with more than 12 of them it goes to review untried. Same comes only from what `ignore` and `unicode` name",
+      "Answering different while some set of the transformations the policy names in neither `ignore` nor `keep` (case, spaces, each separator or sign, the form of the characters) makes the two texts equal: every set is tried and such a pair goes to review. Same comes only from what `ignore` and `unicode` name",
+      "Trying the sets of a pair with more than 12 transformations the policy does not name (case, spaces, each separator or sign in either text, the form of the characters): such a pair goes to review with `more-than-12-unnamed`, never to different, and is not called same for something the policy does not say. Only a pair that what `ignore` and `unicode` name already makes equal is same, as there is nothing to try. The limit exists because each one more doubles the sets to try, and so the time. It is a known limit, accepted by the maintainer on 1 January 2027",
       "Keeping the policy or the criterion of an origin: it is given each time"
     ]
   },
