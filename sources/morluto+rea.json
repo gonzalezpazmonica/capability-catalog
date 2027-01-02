@@ -1,0 +1,21 @@
+{
+ "repository": "https://github.com/morluto/rea",
+ "commit": "ec47190da03da0f7022cb23c2f8bcf3c95c120a9",
+ "skills": {
+  "rea-reverse-engineer-anything": {"license": "LICENSE", "basis": "file", "files": [".agents/skills/reverse-engineer-anything/SKILL.md", ".agents/skills/reverse-engineer-anything/references/android-applications.md", ".agents/skills/reverse-engineer-anything/references/connection-and-recovery.md", ".agents/skills/reverse-engineer-anything/references/desktop-build.md", ".agents/skills/reverse-engineer-anything/references/environments.md", ".agents/skills/reverse-engineer-anything/references/evidence-workflows.md", ".agents/skills/reverse-engineer-anything/references/javascript-applications.md", ".agents/skills/reverse-engineer-anything/references/native-and-artifacts.md", ".agents/skills/reverse-engineer-anything/references/runtime-observation.md", ".agents/skills/reverse-engineer-anything/references/vb6-native-ocx.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]}
+ },
+ "files": {
+  ".agents/skills/reverse-engineer-anything/SKILL.md": {"size": 36361, "sha256": "c86263dc28abd4a230d0d93c1b0a4165ac8d7f76e395202285c1b8bb6d80cd08"},
+  ".agents/skills/reverse-engineer-anything/references/android-applications.md": {"size": 5352, "sha256": "bef03fdc4df00f9d9277165a64f3c619ee3fd18db5427a8ee95721f7379bfc1d"},
+  ".agents/skills/reverse-engineer-anything/references/connection-and-recovery.md": {"size": 19904, "sha256": "58a9caede57b38c565094d7dd0e3b95def006890653a652fd8552cf1e4bdfc77"},
+  ".agents/skills/reverse-engineer-anything/references/desktop-build.md": {"size": 52457, "sha256": "17963bd57d9048c9637c606e0f4a68f2501e54c7db8cd769abbf7457885babe8"},
+  ".agents/skills/reverse-engineer-anything/references/environments.md": {"size": 22597, "sha256": "857cbc608272c4962315a4ee07a5d63e5cb2bd0c4bf51b54412c778eb141e3c8"},
+  ".agents/skills/reverse-engineer-anything/references/evidence-workflows.md": {"size": 14151, "sha256": "102c2085f6f733d87bb0fcaf00ae396cfb6bc98e0548f39fd3e5525a349b6bc3"},
+  ".agents/skills/reverse-engineer-anything/references/javascript-applications.md": {"size": 16410, "sha256": "ef6bb1b0a2a9b6e63e1c7349c4e18f8b7a987f19ba54a61be4b50b4e184f7b6b"},
+  ".agents/skills/reverse-engineer-anything/references/native-and-artifacts.md": {"size": 93388, "sha256": "f6800582d124cb1206cfce18272bde75ce4e781fd950dfc1f60aa8cdb30c6909"},
+  ".agents/skills/reverse-engineer-anything/references/runtime-observation.md": {"size": 14138, "sha256": "4692b593e1f8b2472f14bde4ee3c0cd35869e67f55d3813b59e12abc1caf8b19"},
+  ".agents/skills/reverse-engineer-anything/references/vb6-native-ocx.md": {"size": 5206, "sha256": "d8d91338d4324d1a38b304c39f101473c894318c57b9a5699a0fe5436e34137b"},
+  "LICENSE": {"size": 1064, "sha256": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b"},
+  "THIRD_PARTY_NOTICES.md": {"size": 28498, "sha256": "68b8689cc04eb64213299705df16999d557fd5071d7bda407a3308edc920a5ec"}
+ }
+}

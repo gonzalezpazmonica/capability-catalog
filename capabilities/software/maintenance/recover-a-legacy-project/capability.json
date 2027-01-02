@@ -1,0 +1,144 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "recover-a-legacy-project",
+ "version": "1.0.0",
+ "name": "Recover a legacy project",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "legacy-system",
+  "lost-source-code",
+  "decompilation",
+  "characterisation-tests",
+  "software-archaeology",
+  "migration"
+ ],
+ "related": [
+  "rea-reverse-engineer-anything",
+  "bridge-anything",
+  "migrate-and-retire",
+  "map-code",
+  "query-table",
+  "rescue-data-from-a-failing-drive",
+  "meng-reverse-engineer-devices-and-apps"
+ ],
+ "sources": [
+  {
+   "name": "Real Decreto Legislativo 1/1996 (TRLPI), arts. 97 and 100",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930",
+   "license": "Spanish law",
+   "contributes": "Who holds the rights over a program an employee writes, and what its lawful user may observe, test and decompile"
+  },
+  {
+   "name": "Directive 2009/24/EC, arts. 5, 6 and 8",
+   "url": "https://eur-lex.europa.eu/eli/dir/2009/24/oj",
+   "license": "EU law",
+   "contributes": "The same rights in EU law, and the nullity of contract clauses against them"
+  },
+  {
+   "name": "morluto/rea",
+   "url": "https://github.com/morluto/rea",
+   "license": "MIT",
+   "contributes": "What REA can open and the evidence it returns"
+  },
+  {
+   "name": "Strangler Fig Application, Martin Fowler",
+   "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
+   "license": "Facts and criteria only, retold here",
+   "contributes": "Replacing a system one function at a time behind the same interface"
+  }
+ ],
+ "family": {
+  "purpose": "Recovers software that still does a job someone depends on after its source, its build or the people who knew it are gone. It establishes the right to open it, keeps the originals untouched, gets the data out first, reads how the program works from its binaries and database with REA, pins its behaviour with tests against a running copy, and decides part by part what to keep, wrap, rebuild or replace. Use it for an old VB6, Delphi, .NET, Java or Access program whose code was lost or no longer builds, a vendor that closed, or a system nobody understands any more (legacy system, lost source code, software archaeology, decompile, characterisation tests).",
+  "inputs": [
+   "What is left of the system (binaries, installers, databases, backups, configuration, partial source, documents), who holds its rights, and the people who use it"
+  ],
+  "outputs": [
+   "RECOVERY.md with the rights and authorisation, the inventory with digests, the data exported and checked, a ledger of findings and unknowns, characterisation tests, and a decision for each part"
+  ],
+  "exclusions": [
+   "Rebuilding someone else's program from its decompiled code",
+   "Getting past licence checks, dongles, DRM or encrypted credentials",
+   "Analysing a repository whose source is complete, which map-code covers"
+  ]
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "rea",
+    "run": "npx rea-agents setup",
+    "does": "connects REA's tools to the agent: they open binaries, assemblies, packages and database snapshots and return evidence with the limits of what they examined; `load rea-reverse-engineer-anything` for their use (REA, MIT)",
+    "instead_of": "reading a binary by eye or guessing from names",
+    "checks": "each finding carries an evidence identifier, and `rea doctor` reports what is missing"
+   },
+   {
+    "name": "sha256sum",
+    "run": "sha256sum ORIGINALS/* > originals.sha256",
+    "does": "records a digest of every original before any work starts",
+    "instead_of": "trusting that nobody changed them",
+    "checks": "`sha256sum -c originals.sha256` fails on any file that changed"
+   },
+   {
+    "name": "query-table",
+    "run": "query-table \"SELECT count(*) FROM clientes\" clientes.csv",
+    "does": "counts and profiles what was exported, to check it against the source — a tool of this catalogue, `load query-table` for its usage",
+    "instead_of": "checking an export by reading it",
+    "checks": "it refuses a query that would change the files"
+   }
+  ],
+  "model_for": "whose the program is and what the law lets the person do with it, what each finding means, and which way forward fits each part"
+ },
+ "locales": {
+  "es": {
+   "name": "Recuperar un proyecto legacy",
+   "purpose": "Recupera un programa que todavía hace un trabajo del que alguien depende cuando su código fuente, su compilación o las personas que lo conocían ya no están. Establece el derecho a abrirlo, deja intactos los originales, saca primero los datos, lee cómo funciona a partir de sus binarios y su base de datos con REA, fija su comportamiento con pruebas sobre una copia en marcha y decide parte por parte qué mantener, envolver, reconstruir o sustituir. Para un programa antiguo en VB6, Delphi, .NET, Java o Access cuyo código se perdió o ya no compila, un proveedor que cerró o un sistema que ya nadie entiende (sistema legacy, código fuente perdido, arqueología del software, decompilar, pruebas de caracterización)."
+  }
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "Nobody can say who holds the rights, or the person has no authorisation to open the program",
+   "The only way in is past a licence check, a dongle, DRM or an encrypted credential",
+   "The work would touch the production system or the only copy of it"
+  ],
+  "prohibitions": [
+   "Copying someone else's decompiled code into a new program",
+   "Circumventing an access control",
+   "Changing an original"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "The legal frame was read in the BOE and EUR-Lex on 2 January 2027; what REA opens, in its skill at commit ec47190d. The method has not been followed on a real recovery.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}

@@ -15409,5 +15409,13 @@
   "skills": {
    "bridge-anything": "skills/bridge-anything/SKILL.md"
   }
+ },
+ "morluto/rea": {
+  "commit": "ec47190da03da0f7022cb23c2f8bcf3c95c120a9",
+  "license": "MIT",
+  "prefix": "rea",
+  "skills": {
+   "reverse-engineer-anything": ".agents/skills/reverse-engineer-anything/SKILL.md"
+  }
  }
 }
