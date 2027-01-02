@@ -1,0 +1,127 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "use-freenet",
+ "version": "1.0.0",
+ "name": "Use Freenet, the network without servers",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "freenet",
+  "peer-to-peer",
+  "decentralised-web",
+  "censorship-resistance",
+  "sovereignty",
+  "webassembly"
+ ],
+ "related": [
+  "isolate-third-party-tool",
+  "review-security",
+  "defense-secrets-audit"
+ ],
+ "sources": [
+  {
+   "name": "freenet.org",
+   "url": "https://freenet.org/",
+   "license": "Facts and criteria only, retold here",
+   "contributes": "What it is and is not, installing and running a node, telemetry, publishing a website with fdev, the parts of an app, and how a contract's key moves with its code"
+  },
+  {
+   "name": "freenet/freenet-core",
+   "url": "https://github.com/freenet/freenet-core",
+   "license": "AGPL-3.0",
+   "contributes": "The merge model of contract state, the licences of the node and of its standard library, and how peers host contracts"
+  },
+  {
+   "name": "Regulation (EU) 2016/679, art. 17",
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "license": "EU law",
+   "contributes": "The right to erasure, which a replicated public state cannot honour"
+  }
+ ],
+ "family": {
+  "purpose": "Decides whether Freenet, the peer-to-peer network where sites and apps live without servers, fits what the person wants to keep online, and then runs it: a node of their own with its limits, a website published with its key kept safe, or an app of contracts, delegates and a web interface designed so that its state merges and survives the next build. It says plainly what it does not give: anonymity, the removal of what was published, a phone app. Use it for content or communities that should outlast a provider or a takedown, or to build an app nobody can switch off (Freenet, fdev, River, decentralised web, censorship resistance, peer to peer).",
+  "inputs": [
+   "What the person wants to keep online and for whom, the machine where the node would run, and whether any of it is personal or regulated"
+  ],
+  "outputs": [
+   "Whether Freenet fits and what it will not give, a node with its limits, a published site with its key kept, or the design of an app that merges its state and keeps it across builds"
+  ],
+  "exclusions": [
+   "Publishing anonymously",
+   "Keeping other people's personal or regulated data",
+   "Hyphanet, the earlier network of the same name"
+  ]
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "fdev",
+    "run": "fdev website publish ./site/ --key NAME",
+    "does": "signs the folder with the site's key and publishes it through the local node, which spreads it across the network (Freenet, AGPL-3.0)",
+    "instead_of": "copying a site to a server",
+    "checks": "the contract refuses an update whose version is not higher than the current one, and `fdev website list` shows the contract key"
+   },
+   {
+    "name": "freenet",
+    "run": "freenet local --ws-api-port 7510 --config-dir DIR --data-dir DIR --log-dir DIR",
+    "does": "starts a node of one's own, apart from the installed service, to try an app before publishing it to the live network (Freenet, AGPL-3.0)",
+    "instead_of": "trying a contract on the live network",
+    "checks": "`freenet --version` and `fdev --version` answer, and `fdev -p 7510` publishes only to that node"
+   }
+  ],
+  "model_for": "whether it fits the purpose, what must stay out of a contract, and the design of the state so that it merges"
+ },
+ "locales": {
+  "es": {
+   "name": "Usar Freenet, la red sin servidores",
+   "purpose": "Decide si Freenet, la red entre pares donde los sitios y las aplicaciones viven sin servidores, encaja con lo que la persona quiere mantener en línea, y después la pone en marcha: un nodo propio con sus límites, una web publicada con su clave a salvo, o una aplicación de contratos, delegados e interfaz web diseñada para que su estado se fusione y sobreviva a la siguiente compilación. Dice claro lo que no da: anonimato, retirar lo publicado, una aplicación para el móvil. Para contenidos o comunidades que deben sobrevivir a un proveedor o a una retirada, o para construir una aplicación que nadie pueda apagar (Freenet, fdev, River, web descentralizada, resistencia a la censura, entre pares)."
+  }
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The content includes other people's personal data, health or money, or anything regulated",
+   "The person needs anonymity",
+   "It would be the only channel of a service people depend on"
+  ],
+  "prohibitions": [
+   "Promising anonymity or the removal of what was published",
+   "Publishing to the live network without the person's yes",
+   "Putting a site's key in a public repository"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "The facts come from the pages of freenet.org and from freenet-core at commit 88d8e565, read on 1 and 2 January 2027, while the network was under active development. It has not been followed to publish a real site or app.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}

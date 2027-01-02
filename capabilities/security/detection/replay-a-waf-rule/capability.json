@@ -1,0 +1,100 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "replay-a-waf-rule",
+ "version": "1.0.0",
+ "name": "Replay a WAF rule",
+ "kind": "tool",
+ "license": "MIT",
+ "tags": [
+  "waf",
+  "firewall-rule",
+  "false-positives",
+  "collateral",
+  "wilson-interval",
+  "logs"
+ ],
+ "tool": {
+  "usage": "HISTORY --when CONDITION [--when ...] [--skip CONDITION ...] [--window FILE] [--max PERCENT] [--holdout DAYS] [--count FIELD] [--time FIELD] [--client FIELD] [--network FIELD] [--status FIELD]",
+  "sample": [
+   "history.jsonl",
+   "--when",
+   "asn=64500",
+   "--when",
+   "ua~python-requests",
+   "--window",
+   "window.jsonl",
+   "--count",
+   "count"
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "Reproducir una regla de WAF",
+   "purpose": "Reproduce una regla de WAF sobre las peticiones pasadas del propio sitio y dice cuánto de ese tráfico habría alcanzado: la proporción y su cota superior en todo el histórico y en el último día apartado, los clientes y la red a la que más alcanza, y cuánto cubre de la ventana del ataque. Para antes de aplicar cualquier regla, la escriba quien la escriba: una analista, un proveedor, un modelo u Open Autonomous WAF (regla de WAF, falsos positivos, daño colateral, registros)."
+  }
+ },
+ "family": {
+  "purpose": "Replays a WAF rule against the site's own past requests and says how much of that traffic it would have reached: the share and its upper bound on the whole history and on the last day kept apart, the clients and the network it reaches most, and how much of an attack window it covers. Use it before applying any rule, whoever wrote it: an analyst, a vendor, a model or Open Autonomous WAF (WAF rule, false positives, collateral damage, replay, logs).",
+  "inputs": [
+   "The site's past requests as JSON lines or CSV, the rule as conditions on their fields, and the attack window if there is one"
+  ],
+  "outputs": [
+   "The share of the history the rule reaches with its upper bound, the days held out, the clients and network it reaches most, the part of the window it covers, and whether it stays under the limit"
+  ],
+  "exclusions": [
+   "Detecting the attack",
+   "Writing the rule in the language of the WAF",
+   "Applying the rule"
+  ]
+ },
+ "semantics": [
+  "README.md"
+ ],
+ "procedure": [
+  "tool.py"
+ ],
+ "judgment": [
+  "README.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "`python3` 3.9 or later."
+  }
+ ],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "It prints an error or the output does not fit what was asked",
+   "The history still holds the attack, what the WAF already stopped or the known actors"
+  ],
+  "prohibitions": [
+   "Writing files or using the network"
+  ]
+ },
+ "evidence": {
+  "status": "partial",
+  "scope": "The sample is a week of a small shop grouped by client and path, with a probing burst from one hosting network; its totals were counted again apart from the tool, and it runs twice in every build. Tests check the bound with no match and too little history, a rule that is clean over the week and not on its last day, negation, prefixes, alternatives and case, nested fields, requests skipped, CSV, epoch times and offsets, the clients, the network and a shared exit. It has not been compared with the preview or count mode of a real WAF.",
+  "resources": [
+   "expected.txt"
+  ]
+ },
+ "needs": [
+  {
+   "concept": "program",
+   "resolved_by": "tool.py"
+  },
+  {
+   "concept": "expected output of the sample",
+   "resolved_by": "expected.txt"
+  },
+  {
+   "concept": "interpreter",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "README.md"
+ }
+}

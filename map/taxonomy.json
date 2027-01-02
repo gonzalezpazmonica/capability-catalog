@@ -401,6 +401,9 @@
   }
  },
  "rules": [
+  ["^use-freenet$", "software/design"],
+  ["^datahub-cli$", "data/engineering"],
+  ["^(propose-a-waf-rule-from-logs|replay-a-waf-rule)$", "security/detection"],
   ["^synthesise-speech-locally$", "ai/applications"],
   ["^deal-with-the-administration-in-spain$", "life/organisation"],
   ["^claim-unemployment-or-sick-pay-in-spain$", "law/labour"],

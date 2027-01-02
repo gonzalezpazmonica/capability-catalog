@@ -1,0 +1,13 @@
+{
+ "repository": "https://github.com/datahub-project/datahub",
+ "commit": "97a442de64b233ec7efd3844201fb1b248101148",
+ "skills": {
+  "datahub-cli": {"license": "LICENSE", "basis": "file", "files": [".claude/skills/datahub-cli/SKILL.md", "AGENTS.md", "LICENSE", "NOTICE"]}
+ },
+ "files": {
+  ".claude/skills/datahub-cli/SKILL.md": {"size": 2271, "sha256": "dd80aa8b20822d9933de02f9483820e7beeff27072c5804a8565b6b355eea68e"},
+  "AGENTS.md": {"size": 32882, "sha256": "acb343529cfa2318690e1d27ed694d11b21ed1fd16d30ed0f0e644e4968b2fd1"},
+  "LICENSE": {"size": 11365, "sha256": "f71347a6c0f4b9817938dcd7b0a0c2b871c1fb16e20ab49bb9e597aab4cdb319"},
+  "NOTICE": {"size": 16739, "sha256": "fd996f6189b0de4110293c985873e84877fae149f410e8cda16fc6c49a184afb"}
+ }
+}

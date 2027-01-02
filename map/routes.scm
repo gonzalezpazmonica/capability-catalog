@@ -3,6 +3,7 @@
 # English first; after `;`, Spanish. The rest of `map/*.scm` is generated from here and from the declarations.
 
 # software/design
+use-freenet: publish a site on freenet, install a freenet node, a freenet website that cannot be censored, build an app on freenet with contracts and delegates, is freenet anonymous; publicar una web en freenet, instalar un nodo de freenet, una web en freenet que no se pueda censurar, construir una aplicación en freenet con contratos y delegados, es anónimo freenet
 design-modules-and-apis: design an api, interface between services, split into modules, coupling, new endpoint, how should these two programs talk to each other, where do I draw the line between modules; diseñar api, interfaz entre servicios, separar en módulos, acoplamiento, contrato entre equipos, endpoint nuevo, cómo deberían hablar estos dos programas, dónde separo las partes
 
 # software/languages
@@ -193,6 +194,7 @@ read-ine-data: read a json downloaded from the INE api, what changed in an INE s
 match-records: who is repeated in this list, find duplicate customers in a csv, join two lists without a common id, same person with a typo in the name; quién está repetido en esta lista, buscar clientes duplicados en un csv, cruzar dos listas sin un identificador común, la misma persona con una errata en el nombre
 compare-references: are these two references the same, reconcile codes between two systems, the zeros of the code matter, each supplier writes its references differently, AB-0017 and AB17; son la misma referencia, conciliar códigos entre dos sistemas, los ceros del código cuentan, cada proveedor escribe sus referencias a su manera
 merge-duplicate-records: merge duplicate customers, one record per patient, which address do I keep, join the customer files of two companies; unificar clientes duplicados, una sola ficha por paciente, con qué dirección me quedo, juntar los clientes de dos empresas
+datahub-cli: query our datahub catalog from the terminal, who owns this table in datahub, lineage of a dataset in datahub, change metadata with the datahub cli; consultar nuestro catálogo de datahub desde la terminal, quién es el dueño de esta tabla en datahub, linaje de un dataset en datahub, cambiar metadatos con la cli de datahub
 
 # operations/kubernetes
 operate-kubernetes: pod does not start, crashloopbackoff, upgrade cluster, eks, aks, gke, networkpolicy, the container restarts all the time; pod no arranca, crashloopbackoff, actualizar clúster, eks, aks, gke, networkpolicy, el contenedor se reinicia continuamente
@@ -245,6 +247,8 @@ restore-an-account-safely: someone calls saying they forgot their password, an e
 # security/detection
 defense-incident-triage: we have been hacked, security incident, compromised account, suspicious activity, somebody has got into my account, our files are encrypted and they ask for money, an employee clicked on a bad link; nos han hackeado, incidente de seguridad, cuenta comprometida, actividad sospechosa, alguien ha entrado en mi cuenta, nos han cifrado los archivos y piden dinero, un empleado pinchó en un enlace malo
 detect-agent-run-intrusions: is an ai attacker inside our network, an intrusion run by ai agents, somebody is trying every password and endpoint at machine speed, tell a scanner from an ai attacker, plant decoys for attackers, honey accounts; nos está atacando una ia, una intrusión hecha por agentes de ia, alguien prueba todas las contraseñas y rutas a velocidad de máquina, distinguir un escáner de un atacante con ia, poner señuelos para atacantes, cuentas trampa
+propose-a-waf-rule-from-logs: write a waf rule from our access logs, bots probing our site for .env and wp-login, stop this attack in cloudflare without blocking customers, aws waf rule against this scraping, credential stuffing against our website, rate limit or waf rule for this traffic; escribir una regla de waf a partir de los registros de acceso, bots sondeando nuestro sitio en busca de .env y wp-login, parar este ataque en cloudflare sin bloquear a los clientes, regla de aws waf contra este raspado, relleno de credenciales contra el login de nuestro sitio, límite de peticiones o regla de waf para este tráfico
+replay-a-waf-rule: how many legitimate visitors would this waf rule block, replay a firewall rule against last week's traffic, false positives of a waf rule before applying it; a cuántos visitantes legítimos bloquearía esta regla del waf, reproducir una regla del cortafuegos sobre el tráfico de la semana pasada, falsos positivos de una regla de waf antes de aplicarla
 cloudroom-malware-scan: my computer has a virus, windows open by themselves, somebody got into my computer, I installed something strange; mi ordenador tiene un virus, se abren ventanas solas, alguien se ha metido en mi ordenador, he instalado algo raro
 
 # security/supply-chain

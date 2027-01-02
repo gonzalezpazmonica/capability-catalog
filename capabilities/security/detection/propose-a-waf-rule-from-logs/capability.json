@@ -1,0 +1,127 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "propose-a-waf-rule-from-logs",
+ "version": "1.0.0",
+ "name": "Propose a WAF rule from logs",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "waf",
+  "web-application-firewall",
+  "false-positives",
+  "rate-limit",
+  "bot-traffic",
+  "detection-engineering"
+ ],
+ "related": [
+  "replay-a-waf-rule",
+  "detect-agent-run-intrusions",
+  "defense-siem-detection",
+  "aws-waf",
+  "cybersecurity-detecting-sql-injection-via-waf-logs",
+  "respond-and-learn-from-incidents",
+  "query-table",
+  "group-log-lines"
+ ],
+ "sources": [
+  {
+   "name": "psiquis/open-autonomous-waf",
+   "url": "https://github.com/psiquis/open-autonomous-waf",
+   "license": "Apache-2.0",
+   "contributes": "How it decides: the window and the week, the signals, the combinations, the replay with its bound and the day kept apart, what holds a rule back, the advice levels, the ten WAFs and their limits, and its commands"
+  }
+ ],
+ "family": {
+  "purpose": "Turns a change in a website's traffic into a rule for the WAF it already has, and into evidence a person can decide on: what grew against the same hour of past days, the hostile behaviour it also needs, the conditions that WAF can express, how much of the site's own past traffic the rule would have reached (replayed, with an upper bound, and on a day kept apart), the action nobody notices first, and an expiry. Use it when probing, credential stuffing or scraping hits a site behind Cloudflare, AWS WAF, Akamai, Cloud Armor or another WAF, or to check a rule someone proposes (WAF rule, web application firewall, false positives, rate limit, Open Autonomous WAF).",
+  "inputs": [
+   "The site's request logs with a week of history, the WAF in front of it, the site's sensitive paths and known actors, and the window where the traffic changed"
+  ],
+  "outputs": [
+   "A rule for that WAF with its action and expiry, its reach on the site's past traffic and on a day kept apart, the part of the attack it covers, alternatives and warnings, for a person to decide"
+  ],
+  "exclusions": [
+   "Setting up a WAF from scratch",
+   "Applying or blocking without a person's decision",
+   "Rules on IP addresses"
+  ]
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "oaw",
+    "run": "oaw -c oaw.toml run --loop",
+    "does": "compares each window with the same hour of the week, builds the rules the WAF can express, replays them against the history and the day kept apart, and queues each proposal with its evidence for a person (Open Autonomous WAF, Apache-2.0)",
+    "instead_of": "comparing windows with the week and replaying combinations by reading logs",
+    "checks": "the same data gives the same proposals, and `oaw evaluate` measures it on simulated traffic"
+   },
+   {
+    "name": "replay-a-waf-rule",
+    "run": "replay-a-waf-rule HISTORY --when FIELD=VALUE [--when …] --window WINDOW",
+    "does": "replays any rule against the site's past requests: its share with a Wilson bound, the day kept apart, the clients, its network and the coverage of the window — a tool of this catalogue, `load replay-a-waf-rule` for its usage",
+    "instead_of": "guessing how many customers a rule would stop",
+    "checks": "it exits with 1 when the bound on the history or on the day kept apart is above --max"
+   },
+   {
+    "name": "query-table",
+    "run": "query-table \"SELECT ja4, sum(count) n FROM history WHERE substr(time, 12, 2) = '09' GROUP BY 1 ORDER BY 2 DESC\" history.jsonl",
+    "does": "counts each value of the window and of the same hour on past days — a tool of this catalogue, `load query-table` for its usage",
+    "instead_of": "reading the log to see what grew",
+    "checks": "it refuses a query that would change the files"
+   }
+  ],
+  "model_for": "the sensitive paths and the known actors, whether the behaviour is hostile, and the warnings for the person"
+ },
+ "locales": {
+  "es": {
+   "name": "Proponer una regla de WAF a partir de los registros",
+   "purpose": "Convierte un cambio en el tráfico de un sitio web en una regla para el WAF que ya tiene y en pruebas sobre las que una persona pueda decidir: qué creció frente a la misma hora de días anteriores, el comportamiento hostil que además hace falta, las condiciones que ese WAF puede expresar, cuánto del tráfico pasado del propio sitio habría alcanzado la regla (reproducida, con una cota superior y en un día apartado), la acción que nadie nota primero y una caducidad. Para cuando un sondeo, un relleno de credenciales o un raspado golpea un sitio tras Cloudflare, AWS WAF, Akamai, Cloud Armor u otro WAF, o para revisar una regla que alguien propone (regla de WAF, cortafuegos de aplicaciones web, falsos positivos, límite de peticiones, Open Autonomous WAF)."
+  }
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The site is not the person's own or they have no authority over its WAF",
+   "The history holds less than a week, or only a sampled log, and the rule would block",
+   "The rule would reach a shared exit and no limit per address has been tried"
+  ],
+  "prohibitions": [
+   "Applying, challenging or blocking without a person's decision",
+   "A rule on IP addresses",
+   "A rule without an expiry"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "The criteria come from the documentation and code of Open Autonomous WAF 0.13, read at commit e968a8f7 on 2 January 2027, whose own measurements are on simulated traffic and one real site. The replay tool runs its sample in every build. The method has not been followed against a real attack.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}

@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "detect-agent-run-intrusions",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "name": "Detect and contain an intrusion run by AI agents",
   "kind": "skill",
   "license": "MIT",
@@ -18,7 +18,8 @@
     "review-security",
     "gate-outside-the-model",
     "trace-agents",
-    "defense-incident-triage"
+    "defense-incident-triage",
+    "propose-a-waf-rule-from-logs"
   ],
   "sources": [
     {
