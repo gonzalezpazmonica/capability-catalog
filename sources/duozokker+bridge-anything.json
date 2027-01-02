@@ -1,0 +1,15 @@
+{
+ "repository": "https://github.com/duozokker/bridge-anything",
+ "commit": "170c2c3903ad5d845d110ad1b58a6582841da130",
+ "skills": {
+  "bridge-anything": {"license": "LICENSE", "basis": "file", "files": ["LICENSE", "skills/bridge-anything/SKILL.md", "skills/bridge-anything/references/bridge-blueprint.md", "skills/bridge-anything/references/find-the-data.md", "skills/bridge-anything/references/legal-and-data-protection.md", "skills/bridge-anything/references/publish-to-opencoupler.md"]}
+ },
+ "files": {
+  "LICENSE": {"size": 1071, "sha256": "1a6425a05c3663b571ac0bb0f8649e49b65f4dfa21968fbe8c6f225b7081e8cc"},
+  "skills/bridge-anything/SKILL.md": {"size": 7261, "sha256": "d75fb761185501ea8054918cb388f17357ad255d4b156ac0ddb01338f4772241"},
+  "skills/bridge-anything/references/bridge-blueprint.md": {"size": 4427, "sha256": "1a4f3ee5f62a77507a295408850bbb30522c24fd54312f9628bb37414ec9862d"},
+  "skills/bridge-anything/references/find-the-data.md": {"size": 4224, "sha256": "54e22c961012786e285e1411ef24c5680310bbac33a330e84b8d21673abc5aa9"},
+  "skills/bridge-anything/references/legal-and-data-protection.md": {"size": 2623, "sha256": "097dcb6f51051831147a36a8432c9b56f5e22c4493ac69a25a11346d1a292c6d"},
+  "skills/bridge-anything/references/publish-to-opencoupler.md": {"size": 4101, "sha256": "dc221e840643c9026a2835d056d472902faca39af7a1e6b3c127f58ea4dc8b01"}
+ }
+}

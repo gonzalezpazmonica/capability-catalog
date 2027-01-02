@@ -42,6 +42,8 @@ code-outline: list the functions of this file, classes and methods with line num
 # software/databases
 copilot-postgresql-optimization: slow postgres query, postgres index, explain analyze; consulta lenta postgres, índice postgres, explain analyze
 
+# software/tools
+bridge-anything: connect our software to a practice management system that has no api, an mcp server for our old on-premise erp, read patients and appointments from the practice's desktop software, a bridge to legacy software with no api through its database; conectar nuestro software a un programa de gestión de la consulta sin api, un servidor mcp para nuestro erp antiguo instalado en la oficina, leer pacientes y citas del programa de escritorio de la consulta, un puente a un programa antiguo sin api a través de su base de datos
 # software/mobile
 nsh-build-apps: native shell, nsh app, one app for ios, android and the desktop in rust or tsx; native shell, app con nsh, una sola app para ios, android y escritorio en rust o tsx
 

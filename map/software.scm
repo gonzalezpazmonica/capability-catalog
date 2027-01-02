@@ -1,5 +1,5 @@
 # Software engineering
-> ace9c79cbba6 | 859 Capabilities | entry points only; `map software/<subdomain>` lists the rest
+> 7ae260a34118 | 860 Capabilities | entry points only; `map software/<subdomain>` lists the rest
 
 ## software/design (17) — Architecture, modules and APIs
 use-freenet — Decides whether Freenet, the peer-to-peer network where sites and apps live without servers, fits what the…
@@ -41,4 +41,5 @@ code-outline — Prints the classes, functions and methods of source files with 
 copilot-postgresql-optimization — PostgreSQL-specific development assistant focusing on unique PostgreSQL features, advanced data types, and…
 ## software/documentation (19) — Technical documentation
 check-markdown-links — Finds broken relative links, missing images and anchors that lead nowhere in Markdown files, without…
-## software/tools (66) — Developer tools and servers
+## software/tools (67) — Developer tools and servers
+bridge-anything — Connect an app or agent to software that has no usable API by building a bridge (REST, MCP, CLI) next to it,…
