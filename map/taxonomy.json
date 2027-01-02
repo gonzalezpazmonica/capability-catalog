@@ -401,6 +401,8 @@
   }
  },
  "rules": [
+  ["^recover-a-legacy-project$", "software/maintenance"],
+  ["^rea-reverse-engineer-anything$", "software/comprehension"],
   ["^bridge-anything$", "software/tools"],
   ["^use-freenet$", "software/design"],
   ["^datahub-cli$", "data/engineering"],

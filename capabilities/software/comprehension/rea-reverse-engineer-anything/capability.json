@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "morluto",
+ "id": "rea-reverse-engineer-anything",
+ "version": "1.0.0",
+ "name": "reverse-engineer-anything",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/morluto/rea",
+  "commit": "ec47190da03da0f7022cb23c2f8bcf3c95c120a9",
+  "path": ".agents/skills/reverse-engineer-anything/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reverse engineer native, JVM, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Skip REA for ordinary source-repository architecture analysis."
+  ]
+ },
+ "semantics": [
+  ".agents/skills/reverse-engineer-anything/SKILL.md"
+ ],
+ "procedure": [
+  ".agents/skills/reverse-engineer-anything/SKILL.md"
+ ],
+ "judgment": [
+  ".agents/skills/reverse-engineer-anything/SKILL.md",
+  ".agents/skills/reverse-engineer-anything/references/android-applications.md",
+  ".agents/skills/reverse-engineer-anything/references/connection-and-recovery.md",
+  ".agents/skills/reverse-engineer-anything/references/desktop-build.md",
+  ".agents/skills/reverse-engineer-anything/references/environments.md",
+  ".agents/skills/reverse-engineer-anything/references/evidence-workflows.md",
+  ".agents/skills/reverse-engineer-anything/references/javascript-applications.md",
+  ".agents/skills/reverse-engineer-anything/references/native-and-artifacts.md",
+  ".agents/skills/reverse-engineer-anything/references/runtime-observation.md",
+  ".agents/skills/reverse-engineer-anything/references/vb6-native-ocx.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".agents/skills/reverse-engineer-anything/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".agents/skills/reverse-engineer-anything/SKILL.md"
+ }
+}

@@ -940,6 +940,13 @@
    "digest": "sha256:25b4006d3ae3db02575cd932cab3d7c001dcfc9f1e13679917868da8d28d32e9"
   },
   {
+   "name": "recover-a-legacy-project",
+   "type": "skill-md",
+   "description": "Recovers software that still does a job someone depends on after its source, its build or the people who knew it are gone. It establishes the right to open it, keeps the originals untouched, gets the data out first, reads how the program works from its binaries and database with REA, pins its behaviour with tests against a running copy, and decides part by part what to keep, wrap, rebuild or replace. Use it for an old VB6, Delphi, .NET, Java or Access program whose code was lost or no longer builds, a vendor that closed, or a system nobody understands any more (legacy system, lost source code, software archaeology, decompile, characterisation tests).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/software/maintenance/recover-a-legacy-project/SKILL.md",
+   "digest": "sha256:d72f87cb02a1e2d52f856561852a148abd89093dc1727510cf29be147c89d6f3"
+  },
+  {
    "name": "recover-service",
    "type": "skill-md",
    "description": "Designs backups, restore and continuity with measurable objectives, and proves they work by really restoring. Use it with databases, Kubernetes, cloud, storage or after data loss (disaster recovery, RPO, RTO, business continuity).",
