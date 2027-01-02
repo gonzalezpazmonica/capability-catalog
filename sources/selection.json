@@ -15401,5 +15401,13 @@
   "skills": {
    "cli": ".claude/skills/datahub-cli/SKILL.md"
   }
+ },
+ "duozokker/bridge-anything": {
+  "commit": "170c2c3903ad5d845d110ad1b58a6582841da130",
+  "license": "MIT",
+  "prefix": "bridge",
+  "skills": {
+   "bridge-anything": "skills/bridge-anything/SKILL.md"
+  }
  }
 }

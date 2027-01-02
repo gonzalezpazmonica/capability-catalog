@@ -401,6 +401,7 @@
   }
  },
  "rules": [
+  ["^bridge-anything$", "software/tools"],
   ["^use-freenet$", "software/design"],
   ["^datahub-cli$", "data/engineering"],
   ["^(propose-a-waf-rule-from-logs|replay-a-waf-rule)$", "security/detection"],

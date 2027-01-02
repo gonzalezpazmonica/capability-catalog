@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "duozokker",
+ "id": "bridge-anything",
+ "version": "1.0.0",
+ "name": "bridge-anything",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/duozokker/bridge-anything",
+  "commit": "170c2c3903ad5d845d110ad1b58a6582841da130",
+  "path": "skills/bridge-anything/SKILL.md"
+ },
+ "family": {
+  "purpose": "Connect an app or agent to software that has no usable API by building a bridge (REST, MCP, CLI) next to it, using REA (Reverse Engineer Anything) to find where the data lives and how the software reads and writes it. Use when an app, automation or agent needs data from an on-premise or legacy system (practice management, dealer, tax, ERP or other desktop software), or someone wants an MCP server for such a system.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/bridge-anything/SKILL.md"
+ ],
+ "procedure": [
+  "skills/bridge-anything/SKILL.md"
+ ],
+ "judgment": [
+  "skills/bridge-anything/SKILL.md",
+  "skills/bridge-anything/references/bridge-blueprint.md",
+  "skills/bridge-anything/references/find-the-data.md",
+  "skills/bridge-anything/references/legal-and-data-protection.md",
+  "skills/bridge-anything/references/publish-to-opencoupler.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/bridge-anything/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/bridge-anything/SKILL.md"
+ }
+}

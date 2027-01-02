@@ -1,0 +1,30 @@
+{
+ "id": "bridge-anything",
+ "changes": [
+  {
+   "find": "- German medical software: the xDT family maintained by the QMS e.V. (GDT for devices, BDT for practice data transfer, LDT for laboratory data).",
+   "put": "- German medical software: the xDT family, with GDT for devices and BDT for practice data transfer, maintained by the QMS e.V., and LDT for laboratory data, whose current versions the KBV publishes [*].",
+   "why": "The current versions of LDT are written and published by the KBV (Kassenärztliche Bundesvereinigung), not by the QMS: its record description, version 3.2.20, is dated 13 May 2026, in force from 1 October 2026, and names the KBV as its author.",
+   "es": "Las versiones actuales de LDT las escribe y publica la KBV (Kassenärztliche Bundesvereinigung), no el QMS: su descripción de registros, versión 3.2.20, está fechada el 13 de mayo de 2026, rige desde el 1 de octubre de 2026 y tiene a la KBV como autora.",
+   "source": "https://update.kbv.de/ita-update/Labor/Labordatenkommunikation/EXT_ITA_VGEX_LDT%203_2_20_Gesamtdokument.pdf",
+   "checked": "2027-01-02",
+   "file": "skills/bridge-anything/references/find-the-data.md"
+  }
+ ],
+ "seal": {
+  "commit": "170c2c3903ad5d845d110ad1b58a6582841da130",
+  "changes": "0cee330b8ce01e15615563971568ed0132f79efbb7df9ed8a612bdb5f2f0f3d6",
+  "files": {
+   "skills/bridge-anything/SKILL.md": {
+    "was": "d75fb761185501ea8054918cb388f17357ad255d4b156ac0ddb01338f4772241",
+    "is": "6bb6cbb725e3ed03febb8c873dc0a4d7544865019061b01062677d6c56c37114",
+    "size": 7991
+   },
+   "skills/bridge-anything/references/find-the-data.md": {
+    "was": "54e22c961012786e285e1411ef24c5680310bbac33a330e84b8d21673abc5aa9",
+    "is": "4b63088ed16fe19e71459d7f6c6d2f8f778cb03f5dc91bfe4c544b67ec2dd0cf",
+    "size": 4982
+   }
+  }
+ }
+}
