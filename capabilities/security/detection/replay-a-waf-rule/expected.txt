@@ -1,0 +1,9 @@
+Rule: asn is 64500 and ua contains "python-requests"
+History: 30,450 requests on 7 days (2026-12-25 to 2026-12-31, UTC), 78 clients
+Matched: 3 requests, 0.00985%; at most 0.029% (Wilson, 95%)
+Held out, 2026-12-31: 0 of 4,333; at most 0.0886%
+Worst day: 2026-12-27, 3 of 4,464, 0.0672%
+Clients reached: 1 of 78, 1.28%; a client matches with all its requests or none
+Most reached network: asn 64500, 3 of its 1,011 requests, 0.297%
+Window: 937 of 1,213 requests, 77.2%; 925 of 931 answered 4xx, 99.4%; 20 of 30 clients
+Passes: at most 0.1% of the whole history and of the days held out.

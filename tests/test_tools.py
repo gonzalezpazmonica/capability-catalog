@@ -783,6 +783,55 @@ class Tests(unittest.TestCase):
         self.assertIn("seen 20.2 times: it hardly helps", self.run_tool("size-a-pretraining-run", "--params", "1e9", "--unique", "1e9")[1])
         self.assertIn("give --layers and --width, or --params", self.run_tool("size-a-pretraining-run")[1])
 
+    def test_a_waf_rule_is_judged_on_the_day_it_did_not_see(self):
+        tool = "replay-a-waf-rule"
+        # Too little history: matching nothing is not enough to show less than 0.1 %
+        self.write(short__jsonl="".join(json.dumps({"time": f"2026-11-0{1 + i % 2}T10:00:00Z", "ip": f"10.0.0.{i}"}) + "\n"
+                                        for i in range(40)))
+        code, out = self.run_tool(tool, "short.jsonl", "--when", "path^/wp-")
+        self.assertEqual(code, 1)
+        self.assertIn("With 40 requests no rule can show less than 0.1%: it needs 3,838 or more.", out)
+        # Clean over the week, not on its last day: one client on a shared exit, seen only that day
+        week = [{"time": f"2026-11-0{d}T10:00:00Z", "ip": f"10.0.{i % 50}.1", "asn": 64496, "ua": "Mozilla/5.0",
+                 "http": {"path": "/"}} for d in range(1, 8) for i in range(3000)]
+        week += [{"time": "2026-11-07T11:00:00+01:00", "ip": "10.9.9.9", "asn": "AS13335", "ua": "curl/8.5",
+                  "http": {"path": "/API/x"}}] * 12
+        self.write(week__jsonl="".join(json.dumps(r) + "\n" for r in week) + "not json\n")
+        rule = ["week.jsonl", "--when", "ua~CURL|wget", "--when", "http.path!^/api", "--when", "asn=AS13335|64500"]
+        code, out = self.run_tool(tool, *rule)
+        self.assertEqual(code, 1)
+        self.assertIn('ua contains "CURL" or "wget" and http.path does not start with "/api" and asn is AS13335 or 64500',
+                      out)
+        self.assertIn("Left out: 1 line that could not be read", out)
+        self.assertIn("Held out, 2026-11-07: 12 of 3,012; at most 0.696%", out)
+        self.assertIn("Does not pass: at most 0.1% of the whole history, but up to 0.696% of the days held out.", out)
+        self.assertIn("Clients reached: 1 of 51", out)
+        self.assertIn("Most reached network: asn AS13335, 12 of its 12 requests, 100%", out)
+        self.assertIn("Shared exit: asn 13335", out)
+        code, out = self.run_tool(tool, *rule, "--holdout", "0")
+        self.assertEqual(code, 0)
+        self.assertIn("Passes: at most 0.1% of the whole history; no day could be held out.", out)
+        # Known actors are left out before counting, and said
+        out = self.run_tool(tool, *rule, "--skip", "ip=10.9.9.9")[1]
+        self.assertIn("Left out: 1 line that could not be read and 12 requests by --skip", out)
+        self.assertIn("Matched: 0 requests", out)
+        # The prefix keeps case, as most WAF expressions do: /api/x is left out of the rule
+        self.assertIn("Matched: 0 requests", self.run_tool(tool, "week.jsonl", "--when", "http.path^/api")[1])
+        # CSV, grouped lines, epoch times and offsets, in UTC; the window counts clients and 4xx
+        self.write(past__csv="time,ip,n,status\n1767225600,a,5000,200\n2026-01-01T00:30:00+01:00,b,3000,200\n",
+                   now__csv="time,ip,n,status\n2026-01-02T10:00:00Z,c,90,404\n2026-01-02T10:00:00Z,a,10,200\n")
+        out = self.run_tool(tool, "past.csv", "--when", "ip=c", "--count", "n", "--window", "now.csv")[1]
+        self.assertIn("History: 8,000 requests on 2 days (2025-12-31 to 2026-01-01, UTC), 2 clients", out)
+        self.assertIn("Window: 90 of 100 requests, 90%; 90 of 90 answered 4xx, 100%; 1 of 2 clients", out)
+        self.assertIn("Passes: at most 0.1% of the whole history and of the days held out.", out)
+        # A condition it cannot read, and a file that is not there, are errors, not a pass
+        code, out = self.run_tool(tool, "week.jsonl", "--when", "ua")
+        self.assertEqual(code, 2)
+        self.assertIn("write FIELD=VALUE, FIELD^PREFIX or FIELD~TEXT", out)
+        code, out = self.run_tool(tool, "missing.jsonl", "--when", "ua~curl")
+        self.assertNotEqual(code, 0)
+        self.assertIn("error: missing.jsonl", out)
+
     def test_underlined_headings_are_headings(self):
         self.write(a__md="First part\n===========\n\nSecond\n------\n\n[one](#first-part) [two](#second) [no](#third)\n\n- item\n---\n")
         out = self.run_tool("check-markdown-links", "a.md")[1]

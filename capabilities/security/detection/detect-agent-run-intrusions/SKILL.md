@@ -55,6 +55,7 @@ Between one step and the next there are seconds, not hours. What takes a committ
 - Cut its access and also its way to the model, if it is seen. It will try again from somewhere else.
 - **Save before cleaning**: its notes and memory say what it was looking for and what came next.
 - If your model keys were used, revoke them and tell the provider.
+- If it comes in through a website, a limit per address now, and a rule for its WAF only after replaying it on the site's own week: `propose-a-waf-rule-from-logs`.
 - From there, `respond-and-learn-from-incidents`.
 
 ## 6. Do not start from nothing

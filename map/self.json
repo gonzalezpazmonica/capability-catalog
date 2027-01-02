@@ -65,7 +65,8 @@
                 {"says": "The licence that counts is the closest to the skill, and one that is not open is never taken for open", "test": "test_licences.test_a_file_that_is_not_open_is_never_taken_for_open"},
                 {"says": "What an author changes is brought as a proposal, with what deserves a look first, and approved by whoever merges it", "test": "test_refresh.test_it_is_brought_as_a_proposal"},
                 {"says": "The scan of GitHub gives each repository a reason, finds the author behind a copy and approves nothing", "test": "test_scan.test_a_copy_belongs_to_its_author"},
-                {"says": "A publisher that signs its skills is taken at its signature, or not taken", "test": "test_signatures.test_a_changed_file_is_not_signed"}]
+                {"says": "A publisher that signs its skills is taken at its signature, or not taken", "test": "test_signatures.test_a_changed_file_is_not_signed"},
+                {"says": "A file a skill names without a link comes in only when a person writes it in the selection", "test": "test_external.test_a_file_named_in_the_prose_comes_in_when_a_person_writes_it"}]
   },
   "exchange": {
    "short": "what it publishes and what it reads from others",

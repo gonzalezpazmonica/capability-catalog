@@ -171,6 +171,20 @@ class Filter(unittest.TestCase):
         self.assertEqual(paths, {"s/a/SKILL.md", "s/a/ref/x.md", "s/common/y.md", "s/common/w.md"})
         self.assertEqual(missing, {"not-there.md"})
 
+    def test_a_file_named_in_the_prose_comes_in_when_a_person_writes_it(self):
+        mit = (imp.ROOT / "LICENSE").read_text("utf-8").split("\nEND OF TERMS")[0]
+        text = "---\nname: a\ndescription: Does one thing, described with enough words to pass.\n---\nThe rules are in root `AGENTS.md`."
+        r = self.repo({"LICENSE": mit, "AGENTS.md": "Pass the profile on every command.", "skills/a/SKILL.md": text})
+        s = {"commit": "HEAD", "license": "MIT", "prefix": "kit", "skills": {"a": "skills/a/SKILL.md"}}
+        m, _, no = imp.build("who/kit", s, r.git[2], set())
+        self.assertEqual(no, [])
+        self.assertNotIn("AGENTS.md", m["skills"]["kit-a"]["files"])
+        m, _, no = imp.build("who/kit", {**s, "include": {"a": ["AGENTS.md"]}}, r.git[2], set())
+        self.assertEqual(no, [])
+        self.assertIn("AGENTS.md", m["skills"]["kit-a"]["files"])
+        _, _, no = imp.build("who/kit", {**s, "include": {"a": ["docs/AGENTS.md"]}}, r.git[2], set())
+        self.assertEqual(no, ["who/kit a: includes files that do not exist at that commit: docs/AGENTS.md"])
+
     def test_the_closest_licence_counts(self):
         r = self.repo({"LICENSE": "root", "kit/skills/a/SKILL.md": "a", "server/LICENSE.md": "other terms", "server/skills/b/SKILL.md": "b", "server/skills/c/SKILL.md": "c", "server/skills/c/COPYING": "its own"})
         for skill, licence in {"kit/skills/a": "LICENSE", "server/skills/b": "server/LICENSE.md", "server/skills/c": "server/skills/c/COPYING"}.items():

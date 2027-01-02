@@ -1,0 +1,13 @@
+# Provenance: Use Freenet
+
+The text is new and written here. The sources contribute facts and criteria; their wording has not been copied. They were read on 1 and 2 January 2027.
+
+| Source | What it contributes | Licence |
+|---|---|---|
+| [freenet.org, FAQ](https://freenet.org/about/faq/) | It is not an anonymity system; the opt-in telemetry and what it sends; the gateway list and the update check; the admission that it has bugs; Hyphanet, the earlier network, spun off in March 2023; limits in `config.toml` | Facts and criteria, retold here |
+| [freenet.org, Quickstart](https://freenet.org/quickstart/) | The installers for each system, the Linux script and its service, `FREENET_NO_SERVICE`, Docker, no mobile app, UDP hole punching, River, the browser version on a peer of the project, updates and `freenet service restart`, removal | Facts and criteria, retold here |
+| [freenet.org, Publish a static website](https://freenet.org/build/manual/publish-a-website) | `fdev website init`, `publish`, `update` and `list`, the base URL for generators, where the key lives, its backup and the absence of recovery, and the address visitors open | Facts and criteria, retold here |
+| [freenet.org, Building an app](https://freenet.org/build/manual/), [Components](https://freenet.org/build/manual/components/overview), [Contracts](https://freenet.org/build/manual/components/contracts), [Delegates](https://freenet.org/build/manual/components/delegates) and [Tutorial](https://freenet.org/build/manual/tutorial) | Contract, delegate and interface; updates validated by the contract and the owner's key as a parameter; secrets used without handing them over, encrypted on the device, no sync between devices, an unanswered prompt as a no; the tools, the development node on 7510 and `-p 7509` as the live network; remote access through SSH or Tailscale | Facts and criteria, retold here |
+| [freenet.org, Upgrading contracts and delegates](https://freenet.org/build/manual/upgrading-contracts) | The key as a hash of code and parameters, why a rebuild moves it, the state left under the old key, reproducible builds, the register of past hashes, the export of delegate secrets, `freenet-migrate` | Facts and criteria, retold here |
+| [freenet/freenet-core](https://github.com/freenet/freenet-core), commit `88d8e565`: `README.md`, `LICENSE.md`, `docs/architecture/ring/README.md` | The model of idempotent commutative monoids; the AGPL of the node and the LGPL of `freenet-stdlib`; contracts hosted in a cache of limited size that drops the least used | AGPL-3.0 |
+| [Regulation (EU) 2016/679, art. 17](https://eur-lex.europa.eu/eli/reg/2016/679/oj) | The right to erasure | EU law |

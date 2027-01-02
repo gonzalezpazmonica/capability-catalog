@@ -244,6 +244,12 @@ def build(repo_name, s, folder, reviewed):
             if path not in repo.tree:
                 raise Rejection("its path does not exist at that commit")
             paths, missing = gather(repo, path)
+            # `include`: files the skill cites by name in its prose, with no link to follow. A person read the
+            # citation and wrote the file in the selection; it passes the same filter as the rest.
+            extra = set(s.get("include", {}).get(name, ()))
+            if extra - set(repo.tree):
+                raise Rejection("includes files that do not exist at that commit: " + ", ".join(sorted(extra - set(repo.tree))))
+            paths |= extra
             # `leave_out`: optional parts of the skill, too heavy to download file by file, or symbolic links. It is
             # said in the requirements. `exclude` does the same for every skill of the source, by path fragment.
             out = tuple(s.get("leave_out", {}).get(name, ()))

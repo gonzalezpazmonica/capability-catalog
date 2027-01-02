@@ -78,6 +78,7 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | growth | What an author changes is brought as a proposal, with what deserves a look first, and approved by whoever merges it | `test_refresh.test_it_is_brought_as_a_proposal` |
 | growth | The scan of GitHub gives each repository a reason, finds the author behind a copy and approves nothing | `test_scan.test_a_copy_belongs_to_its_author` |
 | growth | A publisher that signs its skills is taken at its signature, or not taken | `test_signatures.test_a_changed_file_is_not_signed` |
+| growth | A file a skill names without a link comes in only when a person writes it in the selection | `test_external.test_a_file_named_in_the_prose_comes_in_when_a_person_writes_it` |
 | exchange | What is published would be accepted by a client, and nothing external is republished | `test_discovery.test_the_published_index_is_what_a_client_accepts` |
 | exchange | A plugin carries only what was written here, without this repository's bookkeeping | `test_plugins.test_the_catalogue_s_own_declaration_does_not_travel` |
 | exchange | The site offers only what is approved | `test_pages.test_only_what_is_approved_can_be_taken` |

@@ -1,7 +1,8 @@
 # Software engineering
-> d2185f5ed09f | 858 Capabilities | entry points only; `map software/<subdomain>` lists the rest
+> ace9c79cbba6 | 859 Capabilities | entry points only; `map software/<subdomain>` lists the rest
 
-## software/design (16) — Architecture, modules and APIs
+## software/design (17) — Architecture, modules and APIs
+use-freenet — Decides whether Freenet, the peer-to-peer network where sites and apps live without servers, fits what the…
 design-modules-and-apis — Designs or improves the boundaries between parts of software so that they do a lot with little to learn and…
 ## software/languages (191) — Languages and frameworks
 blood-language — Write, test and ship Blood code, or work on the Blood compiler. Use when a task touches `.blood` files, a…

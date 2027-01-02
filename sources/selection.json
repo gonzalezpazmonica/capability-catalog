@@ -15388,5 +15388,18 @@
   "skills": {
    "factory": "SKILL.md"
   }
+ },
+ "datahub-project/datahub": {
+  "commit": "97a442de64b233ec7efd3844201fb1b248101148",
+  "license": "Apache-2.0",
+  "prefix": "datahub",
+  "include": {
+   "cli": [
+    "AGENTS.md"
+   ]
+  },
+  "skills": {
+   "cli": ".claude/skills/datahub-cli/SKILL.md"
+  }
  }
 }
