@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "started_at": "2027-01-04T10:00:00+01:00",
+ "directory": "/home/ana/Vídeos/notas",
+ "format": "mkv",
+ "tracks": [
+  1,
+  2,
+  3
+ ],
+ "marks": [
+  {
+   "name": "Presupuesto",
+   "at_ms": 1000,
+   "timecode": "00:00:01"
+  }
+ ],
+ "pauses": [
+  {
+   "what": "pause",
+   "at_ms": 120000,
+   "timecode": "00:02:00"
+  },
+  {
+   "what": "resume",
+   "at_ms": 120000,
+   "timecode": "00:02:00"
+  }
+ ],
+ "recording": "2027-01-04 10-00-00.mkv",
+ "stopped_at": "2027-01-04T10:06:12+01:00"
+}

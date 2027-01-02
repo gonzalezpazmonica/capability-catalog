@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "transcribe-speech-locally",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "Transcribe speech locally",
   "kind": "skill",
   "license": "MIT",
@@ -83,6 +83,12 @@
       "url": "https://arxiv.org/abs/2402.08021",
       "license": "Cited, nothing copied",
       "contributes": "How often Whisper invented phrases, where and with what harm"
+    },
+    {
+      "name": "dkaraush/tinyasr",
+      "url": "https://github.com/dkaraush/tinyasr/tree/1aeee83863b9fd795a8b994965d379735dfdab67",
+      "license": "Apache-2.0",
+      "contributes": "Languages and packs, memory, library with a C API, and its own error rates"
     }
   ],
   "locales": {

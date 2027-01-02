@@ -1,0 +1,98 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "build-a-recording-timeline",
+ "version": "1.0.0",
+ "name": "Build a recording timeline",
+ "kind": "tool",
+ "license": "MIT",
+ "tags": [
+  "transcript",
+  "ocr",
+  "screen-recording",
+  "video-notes",
+  "subtitles",
+  "timeline"
+ ],
+ "tool": {
+  "usage": "FOLDER [--from HH:MM:SS] [--to HH:MM:SS] [--names 2=me,3=others] [--confidence 60] [--lines 6] [--json] | FOLDER --notes NOTES.md",
+  "sample": [
+   "demo"
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "Cronología de una grabación",
+   "purpose": "Ordena en una cronología lo que se dijo y lo que se vio en una grabación, con la hora y el origen de cada línea, a partir de lo que escribieron los motores locales: transcripciones por pista de audio, el silencio de cada pista, el texto leído en cada fotograma, descripciones de fotogramas y las marcas de la grabación. Solo enseña el texto nuevo en pantalla y señala lo que puede estar inventado, sobre silencio o repetido línea tras línea. Para convertir una grabación de pantalla en algo que leer, citar y resumir, y para comprobar que unas notas sacadas de ella citan momentos y palabras reales, sin modelo (notas de vídeo, transcripción, OCR, grabación de pantalla)."
+  }
+ },
+ "family": {
+  "purpose": "Lays out what was said and what the screen showed in a recording, in one timeline with the time and the source of each line, from what local engines wrote: transcripts per audio track, the silence in each track, the text read in each frame, descriptions of frames and the marks of the recording. It shows only the text that is new on the screen and points at speech that may be invented, over silence or repeated line after line. Use it to turn a screen recording into something to read, quote and take notes from, and to check that notes taken from it cite real moments and real words, without a model (video notes, transcript, OCR, screen recording).",
+  "inputs": [
+   "A folder with transcripts per audio track (SRT, WebVTT or JSON lines), ffmpeg's silence and frame logs, OCR output per frame (Tesseract TSV or text), descriptions and marks"
+  ],
+  "outputs": [
+   "One timeline with the time and source of each line, only the new text on screen, and the speech that may be invented",
+   "With --notes, the times and quotations of notes that do not hold against the recording; exit 1 if any"
+  ],
+  "exclusions": [
+   "Transcribing audio or reading frames: local engines do it",
+   "Saying who a voice belongs to",
+   "Judging what the recording means"
+  ]
+ },
+ "related": [
+  "make-notes-from-a-recording",
+  "record-the-screen-with-obs",
+  "transcribe-speech-locally",
+  "score-transcripts"
+ ],
+ "semantics": [
+  "README.md"
+ ],
+ "procedure": [
+  "tool.py"
+ ],
+ "judgment": [
+  "README.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "`python3` 3.9 or later."
+  }
+ ],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "It prints an error or says the folder has nothing to lay out"
+  ],
+  "prohibitions": [
+   "Writing files or using the network"
+  ]
+ },
+ "evidence": {
+  "status": "partial",
+  "scope": "The sample mixes SRT and WebVTT tracks, a silence that never ends, a loop, Tesseract TSV with a word below the confidence, a frame in plain text, a description and a marks file with a pause, and runs twice in every build. Tests check notes with a time outside the recording, a time where nothing happens and a quotation nobody said, JSON lines, the window, names of tracks, a showinfo log, an empty folder and a damaged line. It has not been measured on long recordings against a person's notes.",
+  "resources": [
+   "expected.txt"
+  ]
+ },
+ "needs": [
+  {
+   "concept": "program",
+   "resolved_by": "tool.py"
+  },
+  {
+   "concept": "expected output of the sample",
+   "resolved_by": "expected.txt"
+  },
+  {
+   "concept": "interpreter",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "README.md"
+ }
+}

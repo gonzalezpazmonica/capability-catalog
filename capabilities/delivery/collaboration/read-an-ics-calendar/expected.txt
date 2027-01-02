@@ -1,0 +1,6 @@
+Calendar: 5 events, 5 occurrences from 2027-01-04 to 2027-01-10 (Europe/Madrid), 1 cancelled
+2027-01-04 Mon  11:30-12:00  Weekly sync, delivery team  [ev-8eadb8c305017f15 rev 4b28688e4276]
+2027-01-05 Tue  16:00-17:00  Budget review with Finance  [ev-2c0c5adf8cb2990c rev 845919ea1300]
+2027-01-06 Wed  15:00-15:45  Vendor call  tentative  [ev-18741037cc6549a3 rev ce4d590dd019]
+2027-01-07 Thu  09:00-09:30  Weekly sync, delivery team  cancelled  [ev-2b37b29aa25d54af rev 521e8ca76541]
+2027-01-08 Fri  all day      Team offsite  [ev-b182c9108883dffa rev ed48f4df047a]

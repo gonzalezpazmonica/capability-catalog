@@ -660,6 +660,13 @@
    "digest": "sha256:2295ca14fdf5d87a0461462c09cec5210063d1a0e1abe9fffc6a98bd38b459b8"
   },
   {
+   "name": "make-notes-from-a-recording",
+   "type": "skill-md",
+   "description": "Turns a screen recording into the person's own notes with nothing leaving the machine: local engines transcribe each audio track and read the frames where the screen changes, a local model writes the notes with the time and source of every point, and a check refuses invented times and quotations. Use it for video notes, a summary or the decisions of a recorded session (transcription, OCR, local models, screen recording).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/content/video/make-notes-from-a-recording/SKILL.md",
+   "digest": "sha256:52adefe9c7417e3ab6e9d0bdc205eda3138ab6170b3b19a60f528b7f8f8f4342"
+  },
+  {
    "name": "make-presentations",
    "type": "skill-md",
    "description": "Builds a presentation with a clear argument, editable slides and visual review, in PPTX, ODP or HTML. Use it to create or improve slides, PowerPoint, talks, proposals or defences (deck, pitch, keynote).",
@@ -938,6 +945,13 @@
    "description": "Publishes collections with IIIF and annotations, preserves originals and respects rights and communities. Use it in archives, libraries, museums or digitisation (digital heritage, preservation, metadata, manuscripts).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/knowledge/heritage/publish-digital-heritage/SKILL.md",
    "digest": "sha256:25b4006d3ae3db02575cd932cab3d7c001dcfc9f1e13679917868da8d28d32e9"
+  },
+  {
+   "name": "record-the-screen-with-obs",
+   "type": "skill-md",
+   "description": "Records the screen and the sound of this computer with OBS Studio when the person says so: sets OBS up once, checks it, starts, marks, pauses and stops through its local WebSocket, and leaves the file and its marks ready for notes. Nothing it does leaves the machine. Use it when an agent has to record a screen session for the person (screen recording, OBS Studio, obs-websocket, video notes).",
+   "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/content/video/record-the-screen-with-obs/SKILL.md",
+   "digest": "sha256:b099032db446991e23f82e3dbcdb79ec4b274121d9a07e77a594fce75e5187e2"
   },
   {
    "name": "recover-a-legacy-project",
@@ -1294,7 +1308,7 @@
    "type": "skill-md",
    "description": "Chooses, measures and sets up an engine that turns speech into text on the person's own computer or device, so the audio does not leave it: what the job needs, a short list with its licences, a test on their own recordings, settings against invented text, and a check before relying on the transcript. Use it for dictation, interviews, meetings, voice notes, subtitles or voice commands without a cloud service (speech-to-text, offline ASR, Whisper, Vosk).",
    "url": "https://raw.githubusercontent.com/gonzalezpazmonica/open-capability-catalog/main/capabilities/ai/applications/transcribe-speech-locally/SKILL.md",
-   "digest": "sha256:b3b872a2675b145bf1ebc131a30f4afdb1db0f144c33d852e91705bb5d4b88e9"
+   "digest": "sha256:94eb68bbfe48bc8139be4dcca9d6864268fdc70c2dc527405f9b0f5ebdb8d914"
   },
   {
    "name": "triage-and-prevent-regressions",

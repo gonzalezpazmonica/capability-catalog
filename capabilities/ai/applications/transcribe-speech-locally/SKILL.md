@@ -26,7 +26,7 @@ As published in December 2026. Read the card of the exact model before relying o
 | Parakeet TDT 0.6B v3 | 25 European languages, punctuation and timings, NVIDIA GPU | CC-BY-4.0: credit it | Europe only |
 | Moonshine | Live and on small devices, with libraries for Python, JavaScript, Swift, Android and C++ | MIT; some older non-English models are non-commercial | The licence of the exact model |
 | Vosk | Small offline models for some twenty languages, on a Raspberry Pi or Android | Apache-2.0; each model has its own, some non-commercial | Small models err more: 16 % against 7.5 % for Spanish on Common Voice, by its own page |
-| TinyASR | 38 language packs of 30 to 38 MiB, about 100 MiB of memory, live, with punctuation and timings | Apache-2.0 | New; its card has no section on limitations |
+| TinyASR | 75 languages in 39 packs of 30 to 38 MiB, about 120 MiB of memory, live or over a finished file, with punctuation, word timings and its own voice detection | Apache-2.0, models included | New, and a library with a C API, not a command; its own table gives 5.7 % WER for Spanish on FLEURS |
 
 To build Moonshine into a program, `moonshine-voice` is its authors' own guide.
 

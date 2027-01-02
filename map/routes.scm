@@ -333,6 +333,9 @@ cli-anything-musescore: sheet music, music notation; partitura, notación musica
 owoevan-dev-music-production: compose music, melody, soundtrack; componer música, melodía, banda sonora
 
 # content/video
+record-the-screen-with-obs: record my screen and sound with OBS, begin and end an OBS recording, mark this moment of the recording; graba mi pantalla y el sonido con OBS, empieza y para la grabación de OBS, marca este momento de la grabación
+make-notes-from-a-recording: take notes from a screen recording with local models, video notes without uploading anything, summarise a recorded session offline; saca notas de una grabación con modelos locales, notas de vídeo sin subir nada, resume una sesión grabada sin internet
+build-a-recording-timeline: timeline of what was said and shown in a recording, merge the transcript and the text of the frames minute by minute, check the quotes of my notes against the recording; cronología de lo que se dijo y se vio en una grabación, junta la transcripción y el texto de los fotogramas minuto a minuto, comprueba las citas de mis notas contra la grabación
 llm-apps-capture-video: record a demo of a visual change for a pull request, show reviewers what changed on the screen, screen recording of a new feature; grabar una demo para la pr, enseñar en vídeo lo que cambia en la pantalla, grabar la pantalla de una función nueva
 llm-apps-capture-screenshot: before and after screenshots, compare two versions of a screen in a pull request, highlight what changed in a capture; capturas de antes y después, comparar dos versiones de una pantalla en la pr, señalar en una captura lo que ha cambiado
 kajisho5-ffmpeg-skill: cut a video, join videos, convert video, compress video, burn subtitles, extract audio, join clips and add captions, remove the beginning of the video; cortar vídeo, unir vídeos, convertir vídeo, comprimir vídeo, subtítulos en el vídeo, extraer audio, junta clips y pon rótulos, quita el principio del vídeo
@@ -655,6 +658,7 @@ stand-in-for-external-services: test the payment gateway without charging anyone
 resolve-time-window: which dates is last quarter exactly, from which date to which date is last week; qué fechas son exactamente el trimestre pasado, de qué fecha a qué fecha va la semana pasada
 
 # delivery/collaboration
+read-an-ics-calendar: what is on this calendar file this week, expand the recurring events of an ics export, list the meetings of an iCalendar file; qué hay en este calendario esta semana, expande las reuniones periódicas de un ics, lista las reuniones de un fichero iCalendar
 savia-command-savia-send: send a message to a colleague, direct message to someone on the team; mandar un mensaje a un compañero, mensaje directo a alguien del equipo
 # public/defence
 sustain-a-field-exercise: supplies for 600 soldiers, convoy with rest halts, march table, brief the commander on supplies, logistics of the field exercise; víveres para el batallón, convoy con altos, cuadro de marcha, exponer al mando la logística del ejercicio

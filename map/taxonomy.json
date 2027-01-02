@@ -401,6 +401,8 @@
   }
  },
  "rules": [
+  ["^(read-an-ics-calendar|work-ledger|run-a-work-assistant)$", "delivery/collaboration"],
+  ["^(record-the-screen-with-obs|build-a-recording-timeline|make-notes-from-a-recording)$", "content/video"],
   ["^recover-a-legacy-project$", "software/maintenance"],
   ["^rea-reverse-engineer-anything$", "software/comprehension"],
   ["^bridge-anything$", "software/tools"],

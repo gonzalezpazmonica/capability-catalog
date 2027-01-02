@@ -1,0 +1,11 @@
+{
+ "recording": "2027-01-04 10-00-00.mkv",
+ "sha256": "3f2a9c1e5b7d40a8c6e2f1b9d3a7c5e4f6b8d0a2c4e6f8a0b2d4f6a8c0e2f4a6",
+ "duration": 252.4,
+ "tracks": {
+  "2": "microphone",
+  "3": "desktop audio"
+ },
+ "speech": "whisper.cpp with ggml-large-v3-turbo-q5_0.bin",
+ "screen": "tesseract, spa+eng"
+}
