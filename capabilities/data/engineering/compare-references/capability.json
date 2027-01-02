@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "compare-references",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Compare references by the rule of their origin",
   "kind": "tool",
   "license": "MIT",
@@ -33,7 +33,7 @@
     {
       "name": "Unicode Standard Annex #15, Unicode Normalization Forms",
       "url": "https://unicode.org/reports/tr15/",
-      "contributes": "Each reference is written in the same form, NFC, before comparing",
+      "contributes": "The forms NFC and NFKC: a reference is written in one of them before comparing only if its rule says so",
       "license": "Cited, nothing copied"
     },
     {
@@ -44,12 +44,12 @@
   "family": {
     "purpose": "Decides whether two references, codes or identifiers are the same by the rule that their origin keeps for its format, and says which rule decided and why: what does not count (case, spaces, some characters, the zeros in front of a number) and what does. Without a rule in force it sends the pair to review instead of guessing. Use it to reconcile references between two systems, invoices, orders or parts, and to measure a rule against cases whose answer is known (reconciliation, identifier matching, normalisation, record linkage with exact rules).",
     "inputs": [
-      "The policy: the rules of each origin and version of its format, as JSON",
+      "The policy, always given: for each origin and version of its format, what is ignored, what counts, the zeros and unnamed characters, as JSON",
       "The pairs as CSV, or each one with --pair; if you like, with the answer expected"
     ],
     "outputs": [
-      "For each pair, same, different or review, with the rule and the reason",
-      "Against what was expected: wrong joins, wrong splits, reviews missed and reviews not needed; exit code 1 if one is wrong"
+      "For each pair, same, different or review, with a reason from a closed list",
+      "Exit code 0 if every pair was decided; 1 if one goes to review, differs from what was expected, or on an error"
     ],
     "exclusions": [
       "Finding records of the same person without a shared identifier: use match-records",
@@ -70,6 +70,10 @@
     {
       "id": "program-python3",
       "description": "`python3` 3.9 or later."
+    },
+    {
+      "id": "policy",
+      "description": "A policy written and kept by whoever owns the references, given as the first argument on every run. The tool holds no rule."
     }
   ],
   "limits": {
@@ -79,15 +83,16 @@
     ],
     "prohibitions": [
       "Writing files or using the network",
+      "Answering same or different because of something the policy does not say: two texts that only another form of a character, case, spaces or separators keep apart go to review unless the rule names it, in `ignore`, in `keep` or in `unicode`",
+      "Answering different while some set of the transformations the policy names in neither `ignore` nor `keep` (case, spaces, each separator or sign, the form of the characters) makes the two texts equal: every set is tried and such a pair goes to review. Same comes only from what `ignore` and `unicode` name",
+      "Trying the sets of a pair with more than 12 transformations the policy does not name (case, spaces, each separator or sign in either text, the form of the characters): such a pair goes to review with `more-than-12-unnamed`, never to different, and is not called same for something the policy does not say. Only a pair that what `ignore` and `unicode` name already makes equal is same, as there is nothing to try. The limit exists because each one more doubles the sets to try, and so the time. It is a known limit, accepted by the maintainer on 1 January 2027",
       "Keeping the policy or the criterion of an origin: it is given each time"
     ]
   },
   "evidence": {
-    "status": "partial",
-    "scope": "The sample, with the invented cases of the first trial of the maintainer's architecture decision, gives the expected output twice in every build, and tests check a withdrawn rule, a review date that has passed, two rules in force at once, invisible characters and characters that look like others. It has not been tried on real references, nor on the cases reserved to judge it. Measured by its author.",
-    "resources": [
-      "expected.txt"
-    ]
+    "status": "not_evaluated",
+    "scope": "Not tried on real references. The build and the tests only check that the published cases, all invented, give their exact output.",
+    "resources": []
   },
   "needs": [
     {
@@ -101,6 +106,10 @@
     {
       "concept": "interpreter",
       "resolved_by": "requirement:program-python3"
+    },
+    {
+      "concept": "policy of the origin",
+      "resolved_by": "requirement:policy"
     }
   ],
   "entrypoints": {

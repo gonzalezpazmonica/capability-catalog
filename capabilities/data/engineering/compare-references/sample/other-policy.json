@@ -1,0 +1,7 @@
+{
+ "note": "Another invented organisation, with its own rules for the same names: here zeros do not count and \u201c-\u201d does.",
+ "rules": [
+  {"id": "X-1", "origin": "A", "format": "v1", "ignore": ["spaces", "/"], "keep": ["-"], "leading_zeros": "ignore", "unnamed": "review", "unicode": "NFC", "state": "in force"},
+  {"id": "X-2", "origin": "B", "format": "v1", "ignore": ["-"], "keep": ["/", "spaces"], "leading_zeros": "ignore", "unnamed": "review", "unicode": "NFC", "state": "in force"}
+ ]
+}

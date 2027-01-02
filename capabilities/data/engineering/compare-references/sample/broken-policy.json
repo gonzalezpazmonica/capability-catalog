@@ -1,0 +1,6 @@
+{
+ "note": "Invented and wrong on purpose: \u201cignore_dashes\u201d is not a key.",
+ "rules": [
+  {"id": "A-v1", "origin": "A", "format": "v1", "ignore": ["case", "spaces", "-"], "keep": ["/"], "leading_zeros": "count", "unnamed": "review", "unicode": "NFC", "state": "in force", "review_by": "2027-06-30", "source": "specification A/v1, invented", "ignore_dashes": true}
+ ]
+}
