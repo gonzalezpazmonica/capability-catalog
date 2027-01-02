@@ -832,6 +832,97 @@ class Tests(unittest.TestCase):
         self.assertNotEqual(code, 0)
         self.assertIn("error: missing.jsonl", out)
 
+    def test_a_recording_is_laid_out_from_what_local_engines_wrote(self):
+        box = self.tmp / "rec"
+        (box / "screen").mkdir(parents=True)
+        (box / "speech-1.jsonl").write_text('{"start": 1.5, "end": 3, "text": "Hola a todos, empezamos"}\n{"start": 90, "end": 92, "text": "Adiós"}\n', "utf-8")
+        (box / "frames.log").write_text("[Parsed_showinfo_1 @ 0x1] n:   0 pts:      0 pts_time:0       duration:1\n"
+                                        "[Parsed_showinfo_1 @ 0x1] n:   1 pts:  75000 pts_time:75      duration:1\n", "utf-8")
+        (box / "screen" / "000001.txt").write_text("Orden del día\n·\n", "utf-8")
+        (box / "screen" / "000002.txt").write_text("Orden del día\nPunto 2\n", "utf-8")
+        code, out = self.run_tool("build-a-recording-timeline", str(box), "--json", "--names", "1=yo")
+        self.assertEqual(code, 0, out)
+        self.assertEqual([(e["t"], e["kind"], e["source"], e["text"]) for e in json.loads(out)["entries"]],
+                         [(0.0, "screen", "frame 000001", "Orden del día"), (1.5, "speech", "yo", "Hola a todos, empezamos"),
+                          (75.0, "screen", "frame 000002", "Punto 2"), (90.0, "speech", "yo", "Adiós")])
+        code, out = self.run_tool("build-a-recording-timeline", str(box), "--from", "1:00", "--to", "80")
+        self.assertEqual(out.splitlines()[2:], ["[00:01:15] screen (frame 000002): Punto 2"])
+        # Notes: a time where nothing happens, one after the end, a quotation nobody said; the words of one that was said, in another form.
+        (self.tmp / "notes.md").write_text("- [00:00:02] «Hola a todos, empezamos»\n- [00:01:15] slide «Punto 2 del orden»\n"
+                                           "- [00:00:40] «nadie dijo esto nunca»\n- [00:02:30] end\n", "utf-8")
+        code, out = self.run_tool("build-a-recording-timeline", str(box), "--notes", str(self.tmp / "notes.md"))
+        self.assertEqual(code, 1)
+        self.assertEqual(out.splitlines(), ["notes.md: 4 times and 3 quotations checked against rec; 4 do not hold",
+                                            "does not hold: [00:00:40] nothing is said, shown or marked within 30 s",
+                                            "does not hold: [00:02:30] is after the end of the recording (00:01:32)",
+                                            'does not hold: quotation not in a transcript nor on the screen: "Punto 2 del orden"',
+                                            'does not hold: quotation not in a transcript nor on the screen: "nadie dijo esto nunca"'])
+        (self.tmp / "notes.md").write_text("- [00:00:02] «hola, a todos empezamos»\n", "utf-8")
+        self.assertEqual(self.run_tool("build-a-recording-timeline", str(box), "--notes", str(self.tmp / "notes.md"))[0], 0)
+        (box / "speech-1.jsonl").write_text('{"start": 1}\n', "utf-8")
+        self.assertEqual(self.run_tool("build-a-recording-timeline", str(box)), (2, "error: speech-1.jsonl:1: a line needs start, end and text\n"))
+        (self.tmp / "empty").mkdir()
+        self.assertEqual(self.run_tool("build-a-recording-timeline", str(self.tmp / "empty"))[0], 1)
+        self.assertEqual(self.run_tool("build-a-recording-timeline", str(self.tmp / "nowhere"))[0], 2)
+
+    def test_a_calendar_is_read_occurrence_by_occurrence(self):
+        tool = "read-an-ics-calendar"
+        head = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\n"
+        zone = ("BEGIN:VTIMEZONE\r\nTZID:Custom Zone\r\nBEGIN:STANDARD\r\nDTSTART:16010101T030000\r\nTZOFFSETFROM:+0200\r\n"
+                "TZOFFSETTO:+0100\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\r\nEND:STANDARD\r\nBEGIN:DAYLIGHT\r\n"
+                "DTSTART:16010101T020000\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3\r\n"
+                "END:DAYLIGHT\r\nEND:VTIMEZONE\r\n")
+        weekly = ("BEGIN:VEVENT\r\nUID:w\r\nDTSTART;TZID=Europe/Madrid:20270104T090000\r\nDTEND;TZID=Europe/Madrid:20270104T093000\r\n"
+                  "RRULE:FREQ=WEEKLY;COUNT=3\r\nSUMMARY:Sync\r\nEND:VEVENT\r\n")
+        moved = ("BEGIN:VEVENT\r\nUID:w\r\nRECURRENCE-ID;TZID=Europe/Madrid:20270111T090000\r\n"
+                 "DTSTART;TZID=Europe/Madrid:20270112T100000\r\nDTEND;TZID=Europe/Madrid:20270112T103000\r\nSUMMARY:Sync\r\nEND:VEVENT\r\n")
+        tail = "END:VCALENDAR\r\n"
+
+        def run(body, *extra):
+            self.write(cal__ics=head + body + tail)
+            code, out = self.run_tool(tool, "cal.ics", "--from", "2027-01-01", "--to", "2027-01-31", "--tz", "Europe/Madrid", "--json", *extra)
+            self.assertEqual(code, 0, out)
+            return json.loads(out)
+
+        before = {o["recurrence_id"]: o for o in run(weekly)["occurrences"]}
+        self.assertEqual(len(before), 3)  # COUNT counts the first start
+        after = {o["recurrence_id"]: o for o in run(weekly + moved)["occurrences"]}
+        self.assertEqual(len(after), 3)
+        # A moved occurrence keeps its key and changes its revision
+        rid = "20270111T080000Z"
+        self.assertEqual(after[rid]["id"], before[rid]["id"])
+        self.assertNotEqual(after[rid]["revision"], before[rid]["revision"])
+        self.assertEqual(after[rid]["start"], "2027-01-12T10:00:00+01:00")
+        # A cancelled one stays, marked, so what was prepared for it can be withdrawn
+        cancel = moved.replace("SUMMARY:Sync", "STATUS:CANCELLED\r\nSUMMARY:Sync")
+        self.assertEqual(run(weekly + cancel)["occurrences"][1]["status"], "cancelled")
+        # A zone known only by its VTIMEZONE follows its daylight saving time
+        summer = "BEGIN:VEVENT\r\nUID:s\r\nDTSTART;TZID=Custom Zone:20270715T100000\r\nDURATION:PT1H\r\nSUMMARY:Summer\r\nEND:VEVENT\r\n"
+        self.write(cal__ics=head + zone + summer + tail)
+        out = json.loads(self.run_tool(tool, "cal.ics", "--from", "2027-07-15", "--to", "2027-07-15", "--json")[1])
+        self.assertEqual(out["occurrences"][0]["start"], "2027-07-15T08:00:00+00:00")
+        # The last workday of each month, a leap day and a daily rule since 1970
+        rules = ("BEGIN:VEVENT\r\nUID:l\r\nDTSTART:20270129T080000Z\r\nDURATION:PT30M\r\n"
+                 "RRULE:FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1\r\nSUMMARY:Last workday\r\nEND:VEVENT\r\n"
+                 "BEGIN:VEVENT\r\nUID:p\r\nDTSTART;VALUE=DATE:20240229\r\nRRULE:FREQ=YEARLY\r\nSUMMARY:Leap day\r\nEND:VEVENT\r\n"
+                 "BEGIN:VEVENT\r\nUID:d\r\nDTSTART:19700101T090000Z\r\nDURATION:PT1H\r\nRRULE:FREQ=DAILY\r\nSUMMARY:Daily\r\nEND:VEVENT\r\n")
+        self.write(cal__ics=head + rules + tail)
+        out = json.loads(self.run_tool(tool, "cal.ics", "--from", "2028-02-28", "--to", "2028-02-29", "--json")[1])
+        seen = sorted((o["title"], o["start"][:10]) for o in out["occurrences"])
+        self.assertEqual(seen, [("Daily", "2028-02-28"), ("Daily", "2028-02-29"), ("Last workday", "2028-02-29"),
+                                ("Leap day", "2028-02-29")])
+        # What it cannot expand or resolve is said, not hidden
+        odd = ("BEGIN:VEVENT\r\nUID:o\r\nDTSTART;TZID=Nowhere/Zone:20270105T100000\r\nDURATION:PT1H\r\n"
+               "RRULE:FREQ=DAILY;BYHOUR=10,15\r\nSUMMARY:Odd\r\nEND:VEVENT\r\n")
+        out = run(odd)
+        self.assertEqual(len(out["occurrences"]), 1)
+        self.assertTrue(any("Nowhere/Zone" in w for w in out["warnings"]))
+        self.assertTrue(any("BYHOUR" in w for w in out["warnings"]))
+        self.write(cal__ics="not a calendar\n")
+        code, out = self.run_tool(tool, "cal.ics", "--from", "2027-01-01", "--to", "2027-01-02")
+        self.assertNotEqual(code, 0)
+        self.assertIn("not an iCalendar file", out)
+
     def test_underlined_headings_are_headings(self):
         self.write(a__md="First part\n===========\n\nSecond\n------\n\n[one](#first-part) [two](#second) [no](#third)\n\n- item\n---\n")
         out = self.run_tool("check-markdown-links", "a.md")[1]

@@ -1,0 +1,97 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "read-an-ics-calendar",
+ "version": "1.0.0",
+ "name": "Read an iCalendar file",
+ "kind": "tool",
+ "license": "MIT",
+ "tags": [
+  "calendar",
+  "icalendar",
+  "ics",
+  "caldav",
+  "recurring-events",
+  "meetings"
+ ],
+ "tool": {
+  "usage": "CALENDAR.ics --from YYYY-MM-DD --to YYYY-MM-DD [--tz ZONE] [--json]",
+  "sample": [
+   "calendar.ics",
+   "--from",
+   "2027-01-04",
+   "--to",
+   "2027-01-10",
+   "--tz",
+   "Europe/Madrid"
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "Leer un fichero iCalendar",
+   "purpose": "Lee un fichero iCalendar (.ics) y enumera las ocurrencias de sus eventos dentro de una ventana de fechas. Cada una tiene una clave estable, una revisión que cambia cuando cambia la ocurrencia y si se canceló. Los eventos que se repiten se expanden (RRULE, RDATE, EXDATE, ocurrencias movidas y canceladas) en la zona horaria que declara el fichero, su propio VTIMEZONE incluido. Para saber qué hay en un calendario de cualquier proveedor que exporte iCalendar o sirva CalDAV, sin su API y sin un modelo (calendario, ics, CalDAV, reuniones periódicas, ocurrencias)."
+  }
+ },
+ "family": {
+  "purpose": "Reads an iCalendar file (.ics) and lists the occurrences of its events inside a window of dates. Each one has a stable key, a revision that changes when the occurrence changes, and whether it was cancelled. Repeating events are expanded (RRULE, RDATE, EXDATE, moved and cancelled occurrences) in the time zone the file declares, its own VTIMEZONE included. Use it to know what is on a calendar from any provider that exports iCalendar or serves CalDAV, without its API and without a model (calendar, ics, CalDAV, recurring meetings, occurrences).",
+  "inputs": [
+   "An iCalendar file and a window of dates"
+  ],
+  "outputs": [
+   "The occurrences in the window, each with its key, revision, start and end with offset, title, place and status, and notes on what could not be read"
+  ],
+  "exclusions": [
+   "Writing to a calendar",
+   "Attendees and invitations",
+   "Rules by hour, minute, week number or day of the year"
+  ]
+ },
+ "semantics": [
+  "README.md"
+ ],
+ "procedure": [
+  "tool.py"
+ ],
+ "judgment": [
+  "README.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "`python3` 3.9 or later, with the system's time zone data."
+  }
+ ],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "It prints an error or a note that it could not read part of the file"
+  ],
+  "prohibitions": [
+   "Writing files or using the network"
+  ]
+ },
+ "evidence": {
+  "status": "partial",
+  "scope": "The sample mixes a weekly rule with an excluded date, a moved and a cancelled occurrence, a zone defined only by its VTIMEZONE, UTC, an all-day event and a last-Friday rule, and runs twice in every build. Tests check keys kept by a moved occurrence, revisions, daylight saving time in a VTIMEZONE, the last workday of a month, a leap day, a daily rule since 1970, an unknown zone and an unsupported rule. It has not been compared with the exports of every provider.",
+  "resources": [
+   "expected.txt"
+  ]
+ },
+ "needs": [
+  {
+   "concept": "program",
+   "resolved_by": "tool.py"
+  },
+  {
+   "concept": "expected output of the sample",
+   "resolved_by": "expected.txt"
+  },
+  {
+   "concept": "interpreter",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "README.md"
+ }
+}

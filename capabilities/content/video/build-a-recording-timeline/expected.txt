@@ -1,0 +1,19 @@
+Recording 2027-01-04 10-00-00.mkv, 00:04:12, sha256 3f2a9c1e5b7d
+Speech: microphone 3 segments, desktop audio 5 segments. Screen: 4 frames read, 3 with new text. Read by whisper.cpp with ggml-large-v3-turbo-q5_0.bin (speech); tesseract, spa+eng (screen)
+[00:00:00] screen (frame 000001): Presupuesto Q1 2027 | Partida Importe
+[00:00:01] mark: Presupuesto
+[00:00:02] microphone: Vale, empezamos con el presupuesto del primer trimestre.
+[00:00:08] desktop audio: ¿Y la de viajes se mantiene?
+[00:00:14] screen (frame 000002): Formación 15.000 € | Viajes 8.000 €
+[00:00:21] microphone: La partida de formación baja a doce mil euros.
+[00:00:30] desktop audio: Sí, se mantiene.
+[00:00:34] desktop audio: Sí, se mantiene.
+[00:00:36] desktop audio: Sí, se mantiene.
+[00:01:01] screen (frame 000003): Formación 12.000 €
+[00:01:10] microphone: Lo reviso con Finanzas el jueves.
+[00:01:15] a local model describes (frame 000004): A spreadsheet with a bar chart of two budget lines.
+[00:02:00] paused here
+[00:02:00] resumed here
+[00:03:40] desktop audio: Subtítulos realizados por la comunidad de Amara.org  [over silence]
+check: [00:00:30] desktop audio, the same line three times or more, maybe a loop: "Sí, se mantiene."
+check: [00:03:40] desktop audio, over silence, maybe invented: "Subtítulos realizados por la comunidad de Amara.org"
